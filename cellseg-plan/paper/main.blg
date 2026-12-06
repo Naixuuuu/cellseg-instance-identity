@@ -2,49 +2,59 @@ This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 Reallocating 'name_of_file' (item size: 1) to 9 items.
-The style file: plainnat.bst
+The style file: IEEEtran.bst
 Reallocating 'name_of_file' (item size: 1) to 5 items.
 Reallocating 'name_of_file' (item size: 1) to 18 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
 Database file #1: refs.bib
 Database file #2: refs_related_work.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
 You've used 43 entries,
-            2773 wiz_defined-function locations,
-            784 strings with 13509 characters,
-and the built_in function-call counts, 24596 in all, are:
-= -- 1941
-> -- 2279
-< -- 5
-+ -- 763
-- -- 720
-* -- 2256
-:= -- 4035
-add.period$ -- 143
+            4087 wiz_defined-function locations,
+            998 strings with 15625 characters,
+and the built_in function-call counts, 27213 in all, are:
+= -- 2005
+> -- 1043
+< -- 81
++ -- 518
+- -- 240
+* -- 1294
+:= -- 4161
+add.period$ -- 86
 call.type$ -- 43
-change.case$ -- 359
-chr.to.int$ -- 43
-cite$ -- 86
-duplicate$ -- 899
-empty$ -- 1514
-format.name$ -- 773
-if$ -- 4921
-int.to.chr$ -- 1
-int.to.str$ -- 1
-missing$ -- 43
-newline$ -- 237
-num.names$ -- 172
-pop$ -- 712
+change.case$ -- 44
+chr.to.int$ -- 150
+cite$ -- 43
+duplicate$ -- 2166
+empty$ -- 2257
+format.name$ -- 283
+if$ -- 6274
+int.to.chr$ -- 0
+int.to.str$ -- 43
+missing$ -- 460
+newline$ -- 152
+num.names$ -- 43
+pop$ -- 1218
 preamble$ -- 1
-purify$ -- 316
-quote$ -- 0
-skip$ -- 767
+purify$ -- 0
+quote$ -- 2
+skip$ -- 2055
 stack$ -- 0
-substring$ -- 332
-swap$ -- 51
-text.length$ -- 0
+substring$ -- 455
+swap$ -- 1501
+text.length$ -- 31
 text.prefix$ -- 0
-top$ -- 0
-type$ -- 473
+top$ -- 5
+type$ -- 43
 warning$ -- 0
-while$ -- 147
-width$ -- 0
-write$ -- 563
+while$ -- 73
+width$ -- 45
+write$ -- 398

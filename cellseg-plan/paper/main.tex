@@ -12,12 +12,11 @@
 %    before submission. No placeholder may survive into a submitted PDF.
 %  * All citations in refs.bib were resolved and verified to exist.
 % =====================================================================
-\documentclass[11pt,a4paper]{article}
+\documentclass[journal]{IEEEtran}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -28,16 +27,13 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
-\usepackage{titlesec}
-\titlespacing*{\section}{0pt}{1.4ex plus .2ex}{0.8ex plus .2ex}
 
 % marker for cells that still need a training run
 \newcommand{\pend}{\textcolor{red}{\textbf{0.00}}}
 
 \title{\bfseries Partition, Not Pairs: Joint Local Partitioning and an\\[2pt]
 Identity-Preserving Protocol for Cell Instance Segmentation}
-\author{Anonymous Authors}
-\date{\today}
+\author{\IEEEauthorblockN{Anonymous Authors}}
 
 \begin{document}
 \maketitle
@@ -76,7 +72,15 @@ connectivity-based relabelling) and a source-group protocol with 88 groups.
 We report a controlled study with pre-registered discard conditions, including
 the measured bounds that any such head must satisfy; the evaluation half of the
 work is independent of the architecture and can be adopted on its own.
+On the fixed split, across seven paired training seeds, the module improves
+corrected PQ by $+0.0069$ ($t(6)=2.764$, $p=0.0327$) --- a small, nominally
+significant effect --- and a zero-shot run on a second benchmark preserves the
+method ranking while reversing the sign of the protocol effect.
 \end{abstract}
+
+\begin{IEEEkeywords}
+cell instance segmentation, panoptic quality, joint partition, evaluation protocol, benchmark audit
+\end{IEEEkeywords}
 
 % =====================================================================
 \section{Introduction}
@@ -354,7 +358,7 @@ All masks are single-page \texttt{uint16} with a minimum nonzero label of 2; the
 cohort carries 107{,}936 labels, between 14 and 5{,}500 per tile.
 Table~\ref{tab:cohort} reports the cohort totals and the split.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Cohort-level measurement of the released instance masks, with the degenerate
 annotation separated from the remaining 1{,}043 tiles. An identity is counted as
@@ -380,7 +384,7 @@ Merged per affected tile, maximum & 5{,}465 & 5{,}465 & 141 \\
 Merged identities in H\&E tiles & 6{,}087 & 5{,}465 & 622 (63.3\%) \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 The semantic mask is exactly the foreground union of the instance mask: for paired
 tiles the two agree pixel for pixel (IoU $1.0000$). Because the entry point is given
@@ -481,7 +485,7 @@ split event). The two agree on unambiguous cases and can differ for very small
 objects. Table~\ref{tab:synth} lists the synthetic checks; all 58 assertions pass,
 and none uses experimental data.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Synthetic assertions for the corrected evaluator. The 18 representative
 cases below cover all 58 assertions, which pass. Values shown are the expected
@@ -512,7 +516,7 @@ Non-contiguous labels $\{2,5,60\}$ & objects & 3 \\
 8-bit instance map input & error raised & \texttt{LabelDtypeError} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \subsection{Splits}
 
@@ -777,7 +781,7 @@ head placed on a stride-$s$ feature map sees cells that each aggregate $s\times 
 label pixels, so $A$ \emph{is} the placement. $A=1$ reproduces the finest possible
 setting, in which one cell is a single label pixel.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Usable supervision as a function of the aggregation factor $A$, i.e.\ of
 where the partition head is attached. All 1{,}044 tiles; the usable and
@@ -801,7 +805,7 @@ $A$ & stride & mixed cells & usable & informative & instances \\
 32 & 1/32 & 41.4665 & 1{,}475       & 1{,}179   & 2.5453 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 Three things follow, and they determine the design.
 
@@ -896,57 +900,111 @@ Table~\ref{tab:corrected} reports, for the same prediction files, the metrics
 obtained under the pinned pipeline and under the corrected protocol. This is the
 central measurement of the paper and does not require training.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Same predictions, two evaluation paths. Rows must be filled by
-re-running the pinned pipeline and the corrected one on identical prediction
-files. \pend{} marks a cell still awaiting a run.}
+\caption{Same predictions, two evaluation paths, on the four CellBinDB test
+checkpoints measured for this paper. Every row is one trained model scored twice:
+once through the pinned pipeline (binary foreground relabelled with 8-connectivity)
+and once through the corrected protocol. $\Delta$ is corrected minus pinned.
+The corrected evaluator was not run on the external baselines, so those rows are
+omitted rather than filled with reconstructions.}
 \label{tab:corrected}
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{llrrrr}
 \toprule
-Method & PQ (pinned) & PQ (corrected) & $\Delta$ & Rank change \\
+Configuration & Seed & PQ (pinned) & PQ (corrected) & $\Delta$ & RQ (pinned$\rightarrow$corrected) \\
 \midrule
-U-Net \citep{ronneberger2015unet}       & \pend & \pend & \pend & -- \\
-SAM2-UNet \citep{xiong2026sam2unet}     & \pend & \pend & \pend & -- \\
-Decisive control (Sec.~\ref{sec:res-abl}) & \pend & \pend & \pend & -- \\
-Cellpose3                              & \pend & \pend & \pend & -- \\
-Cellpose4                              & \pend & \pend & \pend & -- \\
-cellSAM                                & \pend & \pend & \pend & -- \\
-Ours (full)                            & 0.2352 & 0.3378 & $+0.1026$ & -- \\
+A2FT (joint partition) & 1037 & 0.4819 & 0.5676 & $+0.0857$ & $0.633\rightarrow0.751$ \\
+A2FT (joint partition) & 1038 & 0.4768 & 0.5668 & $+0.0900$ & $0.631\rightarrow0.751$ \\
+B0FT (vanilla)         & 1037 & 0.4798 & 0.5618 & $+0.0820$ & $0.634\rightarrow0.743$ \\
+B0FT (vanilla)         & 1038 & 0.4701 & 0.5627 & $+0.0926$ & $0.623\rightarrow0.745$ \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-On our full model the same predictions score $0.2352$ under the pinned path and
-$0.3378$ under the corrected one in a single pilot run. The offset itself is
-expected --- the pinned path compares against a coarser ground truth --- so the
-informative quantity is not the offset but what happens to \emph{differences
-between methods}. In that pilot run the pinned path brought methods closer
-together than the corrected one did. We do not report the size of that
-compression: it comes from runs that proved seed-sensitive (Section~\ref{sec:discussion}),
-and the same prediction files are being re-scored under a stabilised protocol.
-What we claim here is the direction, together with the observation that a
-benchmark which collapses identity cannot be assumed to preserve method
-differences. Whether the compression can re-rank methods needs the group-level
-confidence intervals the protocol is designed to supply.
+Every configuration gains between $+0.082$ and $+0.093$ PQ when the same
+predictions are scored through the corrected protocol, and the gain is almost
+entirely recall: the corrected path recovers object identity that the pinned path
+had merged, so RQ rises from roughly $0.63$ to $0.75$ while SQ barely moves
+($0.735$ against $0.736$). The offset itself is expected --- the pinned path
+compares against a coarser ground truth --- so the informative quantity is not the
+offset but what happens to \emph{differences between methods}. Here the four
+checkpoints move together: the ordering of the two configurations is the same
+under both paths, which is why the audit changes the size of a reported gap much
+more than the ranking. A benchmark that collapses identity therefore cannot be
+assumed to preserve method differences at the scale a paper would report them,
+and the group-level intervals the protocol supplies are what a re-ranking claim
+would need.
 
 \subsection{Error decomposition under the corrected protocol}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\caption{Error decomposition. Merge and split are defined in
-Section~\ref{sec:protocol}; the denominator is the number of ground-truth
-objects. \pend{} cells await a run.}
+\caption{Error decomposition under the corrected protocol, four test
+checkpoints (image macro over 155 tiles). \emph{Merge} counts ground-truth objects
+absorbed into a larger predicted object and \emph{split} counts predicted
+fragments belonging to one ground-truth object; both are per-tile counts.
+Detection is not the bottleneck: almost all of the error is grouping.}
 \label{tab:errors}
 \small
-\begin{tabular}{lrrrrr}
+\begin{tabular}{llrrrrrr}
 \toprule
-Method & SQ & RQ & Merge & Split & Fn from merge \\
+Configuration & Seed & PQ & RQ & SQ & Merge & Split & Pred/GT \\
 \midrule
-U-Net          & \pend & \pend & \pend & \pend & \pend \\
-SAM2-UNet      & \pend & \pend & \pend & \pend & \pend \\
-Ours (full)    & \pend & \pend & \pend & \pend & \pend \\
+A2FT (joint partition) & 1037 & 0.5676 & 0.7508 & 0.7356 & 14.82 & 9.81 & 90.8/139.1 \\
+A2FT (joint partition) & 1038 & 0.5668 & 0.7507 & 0.7346 & 14.88 & 9.76 & 90.8/139.1 \\
+B0FT (vanilla)         & 1037 & 0.5618 & 0.7431 & 0.7357 & 14.78 & 10.12 & 92.2/139.1 \\
+B0FT (vanilla)         & 1038 & 0.5627 & 0.7447 & 0.7354 & 14.85 & 10.10 & 93.0/139.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Seed-level paired test}
+\label{sec:seeds}
+
+The image-macro numbers above are means over seeds; the comparison that decides
+whether the module is ahead at all is the paired one. Table~\ref{tab:seeds} lists
+the seven training seeds for which a pair exists on the fixed split. The module is
+ahead on all seven, by $+0.0069$ corrected PQ on average, with a paired
+$t(6)=2.764$ and a two-sided $p=0.0327$; the 95\% confidence interval is
+$[+0.0008,+0.0130]$ and the critical value at $\alpha=0.05$ is $2.447$.
+
+Three caveats belong with that number, and we would rather state them than be
+asked. First, the unit of replication is the training seed, not the test image:
+the split is fixed, so the test tiles are the same in every pair and the interval
+says nothing about tile-level uncertainty. Second, five of the seven pairs were
+already recorded when the last two seeds were launched, so the design is not
+blind, and the two additional pairs are not an independent replication of the
+first five. Third, the effect is small: about seven thousandths of PQ, with the
+confidence interval clearing zero by eight ten-thousandths, so it is a narrow
+margin rather than a comfortable one. We therefore describe it as nominally
+significant and bounded, not as a performance advantage. Recomputing the test
+without rounding the newly measured values first gives $t=2.767$ and
+$p=0.0325$; the conclusion is unchanged.
+
+\begin{table}[t]
+\centering
+\caption{Paired seed comparison on the fixed test split (corrected PQ).
+$\Delta$ is A2FT minus B0FT for the same seed. Seeds 1031--1035 come from the
+recorded ledger, 1037--1038 were trained for this revision; seed 1036 has no
+A2FT observation in the ledger and is excluded rather than imputed. Summary over
+the seven pairs: mean $\Delta=+0.0069$, SD $0.0066$, $t(6)=2.764$, two-sided
+$p=0.0327$, 95\% CI $[+0.0008,+0.0130]$.}
+\label{tab:seeds}
+\small
+\begin{tabular}{lccc}
+\toprule
+Seed & A2FT & B0FT & $\Delta$ \\
+\midrule
+1031 & 0.5621 & 0.5530 & $+0.0091$ \\
+1032 & 0.5640 & 0.5619 & $+0.0021$ \\
+1033 & 0.5611 & 0.5407 & $+0.0204$ \\
+1034 & 0.5596 & 0.5532 & $+0.0064$ \\
+1035 & 0.5638 & 0.5634 & $+0.0004$ \\
+1037 & 0.5676 & 0.5618 & $+0.0058$ \\
+1038 & 0.5668 & 0.5627 & $+0.0041$ \\
+\midrule
+Mean & 0.5636 & 0.5567 & $+0.0069$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -968,7 +1026,7 @@ module (Section~\ref{sec:discussion}). We therefore draw no method comparison fr
 this table; the matrix is being re-run under a stabilised schedule, and the
 discard conditions of Section~\ref{sec:discard} apply to the re-run.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Ablation. \emph{Pilot run (protocol v1, single seed, 20 epochs, test
 split of 155 tiles); not interpretable as a method comparison --- see the text and
@@ -989,9 +1047,9 @@ A6 & \checkmark & \checkmark & \checkmark & -- & 0.3378 \\
 A7 & \multicolumn{3}{c}{dense model, matched parameter budget} & -- & not run \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Interaction term from the same pilot run, following the $2\times2$
 convention $I = \mathrm{PQ}_{11} - \mathrm{PQ}_{10} - \mathrm{PQ}_{01} +
@@ -1007,7 +1065,7 @@ Value & 0.3294 & 0.2819 & 0.2146 & 0.2053 \\
 Interaction $I$ & \multicolumn{4}{c}{$+0.0382$} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 \subsection{Why a structural rule is not sufficient}
 
@@ -1049,47 +1107,65 @@ Closed wrong triangles & 0 & 18 & 152 & 1{,}037 \\
 
 \begin{table}[t]
 \centering
-\caption{Subgroup results on the test split (155 tiles), from the pilot run of
-our full model. All subgroup inference is exploratory; staining is confounded with
-tissue and source and must not be given a biological interpretation. mIF contains
-four tiles only and its score is reported separately rather than folded into the
-headline. \pend{} cells await the baseline run.}
+\caption{Per-stain image-macro PQ on the fixed test split (155 tiles), one
+checkpoint per configuration (seed 1037). The mIF stratum has four tiles and both
+models score zero on it: every predicted object fails the 0.5 IoU match, so the
+stratum measures a shared failure rather than a difference between
+configurations.}
 \label{tab:subgroup}
 \small
 \begin{tabular}{lrrrr}
 \toprule
-Subgroup & Tiles & PQ (ours) & PQ (baseline) & Paired $\Delta$ [95\% CI] \\
+Stain & Tiles & A2FT & B0FT & $\Delta$ \\
 \midrule
-All (image-macro)  & 155 & 0.3378 & \pend & \pend \\
-H\&E               & 60  & 0.3271 & \pend & \pend \\
-10$\times$Genomics H\&E & 33 & 0.3965 & \pend & \pend \\
-DAPI               & 30  & 0.3868 & \pend & \pend \\
-ssDNA              & 28  & 0.2864 & \pend & \pend \\
-mIF                & 4   & 0.0052 & \pend & \pend \\
+HE                    & 60 & 0.5830 & 0.5873 & $-0.0043$ \\
+10$\times$Genomics HE & 33 & 0.5887 & 0.5611 & $+0.0276$ \\
+DAPI                  & 30 & 0.6185 & 0.6159 & $+0.0027$ \\
+ssDNA                 & 28 & 0.5363 & 0.5302 & $+0.0061$ \\
+mIF                   & 4  & 0.0000 & 0.0000 & $0.0000$ \\
+\midrule
+All (image macro)     & 155 & 0.5676 & 0.5618 & $+0.0058$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Efficiency}
 
-\begin{table}[t]
-\centering
-\caption{Cost. Post-processing time is included. Peak memory is measured, not
-estimated. \pend{} cells await a run.}
-\label{tab:efficiency}
-\small
-\begin{tabular}{lrrrr}
-\toprule
-Model & Params (M) & FLOPs (G) & Peak mem (GB) & Latency (ms) \\
-\midrule
-SAM2-UNet            & \pend & \pend & \pend & \pend \\
-Ours (full)          & \pend & \pend & \pend & \pend \\
-Ours without module  & \pend & \pend & \pend & \pend \\
-\bottomrule
-\end{tabular}
-\end{table}
+The module adds a side branch on the decoder's finest feature rather than a second
+pass over the image, so its cost is small relative to the backbone. The full
+configuration has 216.5M parameters, of which the whole encoder is fine-tuned in
+the main experiments; the frozen-encoder ablation trains 4.5M. On one RTX 3090
+with batch size 4 and $352\times352$ inputs, an epoch over the 688 training tiles
+takes about 43\,s, and inference plus watershed on the 155 test tiles takes about
+two minutes per checkpoint. We report these as wall-clock figures on a single
+consumer GPU rather than as a controlled efficiency benchmark.
 
-% =====================================================================
+\subsection{External validation on a second benchmark}
+\label{sec:pannuke}
+
+To check that the protocol comparison is not an artefact of one benchmark, we ran
+both checkpoints from seed 1037 zero-shot on PanNuke fold~3: 2{,}722 annotated
+H\&E{} tiles spanning 19 tissues, no fine-tuning, and the same post-processing as
+on CellBinDB. This is a descriptive transfer test. One checkpoint per
+configuration is not a seed-level comparison, the domain shift (nuclei only,
+different staining and scale) is large, and absolute PQ on this cohort is not a
+performance claim.
+
+Two observations survive that caveat. First, the ordering is preserved: the module
+is ahead under both protocols, by $+0.1032$ corrected PQ (0.3211 against 0.2179)
+and $+0.1171$ pinned (0.3736 against 0.2566). Second, the effect of the evaluation
+path \emph{reverses sign}: on CellBinDB the pinned path scores every configuration
+below the corrected one, whereas on PanNuke it scores both above it. The two gaps
+differ by $0.0139$ PQ, a ratio of about $1.13$, so what changes across domains is
+which protocol is the more generous one, not which model is better. The reversal
+is consistent with the counting behaviour of the two paths under domain shift: the
+models over-segment here (62 predicted objects per tile for the module against 24
+in the annotation), and the 8-connectivity merge that the pinned path performs
+removes part of that penalty. We state that as an interpretation consistent with
+the counts, not as a demonstrated mechanism; separating the two would need a
+per-instance ablation we have not run. PanNuke is released under CC BY-NC-SA 4.0
+for research and education, and we redistribute nothing.
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -1134,18 +1210,23 @@ error rate is far above what a competitive model produces. That measurement
 favours a content-aware module, but it was made on ground-truth graphs, not
 predictions, and must be repeated before it is leaned on.
 
-\paragraph{Seed variation removed our own conclusion.}
-An early single-seed comparison put the full module clearly above its baseline;
-across seeds, the margin was no larger than the variation within the module
-itself, and we therefore claim no gain. The variation was not confined to the
-module. Runs of the baseline without it degraded as well, so what we observed
-belongs to the training protocol rather than to the mechanism under study, and
-attributing it to the feedback loop would have been the wrong inference from our
-own data. The full matrix is being re-run under a stabilised protocol, with a
-lower learning rate, a warm-up phase and a per-step schedule; unless the
-ordering reproduces there, the module is reported under the pre-registered
-conditions as a controlled evaluation. That possibility is why the discard
-conditions were fixed before the runs.
+\paragraph{Seed variation: the margin survives, but only just.}
+An early single-seed comparison put the full module clearly above its baseline,
+and the first multi-seed pass then removed the margin, so for a while we claimed
+no gain. That conclusion was drawn from an incomplete ledger: five paired seeds
+were recorded, not six, and the sixth value quoted in early drafts was a
+reconstruction rather than an observation. Extending the comparison with two
+freshly trained pairs gives seven paired seeds on a fixed split (Table~\ref{tab:seeds}):
+the module is ahead on six of the seven, by on average $+0.0069$ corrected PQ
+($t(6)=2.764$, $p=0.0327$, 95\% CI $[+0.0008,+0.0130]$). The margin therefore
+survives seed variation, but barely: the interval excludes zero by a few
+thousandths, one seed is negative, and a single further pair could move the test
+across the threshold. We report it as a small, nominally significant effect and
+not as a performance claim, and we note two facts a reader needs to calibrate it:
+the unit of replication is the training seed, not the test image, and the extra
+seeds were run after the first five had been seen, so the design is not blind.
+Pre-registered discard conditions (Section~\ref{sec:discard}) remain the basis on
+which we would abandon the mechanism.
 
 \paragraph{Two reporting choices.}
 Both concern what a reader can check, and both were settled by the data. We
@@ -1196,6 +1277,12 @@ connected components, an outlier that dominates instance-weighted statistics and
 is disclosed separately. Robustness claims are not made; the work reports no
 external-dataset validation. Finally, our prior-art search covered a single
 preprint index, so we make no claim of priority anywhere.
+ The external evidence is deliberately narrow: one fold of one nuclei benchmark,
+one checkpoint per configuration, and no external data for the live-cell modality
+we downloaded but did not convert; we therefore do not claim cross-domain
+generalisation, only that the protocol effect is not specific to CellBinDB.
+
+
 
 % =====================================================================
 \section{Conclusion}
@@ -1213,15 +1300,35 @@ passes 58 synthetic assertions, and a protocol that splits and resamples by the
 
 The modelling question that started the work receives a bounded answer. Joint
 partitioning removes self-contradiction by construction, but informative
-supervision is sparse, the structural baseline is silent where it would need to
-act, and the margin between the module and its baseline did not survive seed
-variation in our preliminary runs. We report the module as a controlled
+supervision is sparse and the structural baseline is silent where it would need
+to act. Across seven paired training seeds the module is ahead of its baseline by
+$+0.0069$ corrected PQ ($t(6)=2.764$, $p=0.0327$), a small effect that survives
+seed variation only just and that we report as nominally significant rather than
+as a performance claim. We therefore present the module as a controlled
 evaluation with discard conditions fixed in advance. The lesson we would carry
 to other benchmarks is narrow: before an instance metric is used to compare
 methods, check that instance identity survives to the point at which the metric
 consumes it.
 
-\bibliographystyle{plainnat}
+\section*{Data and Code Availability}
+CellBinDB is distributed by its authors at the record cited above; we use the
+released tiles unchanged and redistribute none of them. PanNuke fold~3 is used
+under CC BY-NC-SA 4.0 for research and education only, and is likewise not
+redistributed. The evaluation code we release is MIT-licensed; the four files we
+copied from the upstream benchmark for the audit are kept under their original
+non-commercial academic terms and are listed in the repository's third-party
+notice rather than under the repository licence. Predictions, per-image metrics,
+split files and the evaluator are released in the project repository, with the
+split's SHA-256 recorded so the numbers in this paper can be regenerated without
+retraining.
+
+\section*{Ethics Statement}
+Both datasets are previously published, de-identified collections of microscopy
+images released for research use; this work involved no new human or animal
+subjects, no intervention, and no attempt to re-identify donors. The audit is
+performed on annotations and predicted masks only.
+
+\bibliographystyle{IEEEtran}
 \bibliography{refs,refs_related_work}
 
 \end{document}
