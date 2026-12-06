@@ -1,0 +1,197 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{kirillov2019panoptic}
+\citation{ma2024multimodality,shi2025cellbindb}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{(1) A study of the ground-truth path.}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{(2) A corrected evaluator and a sensitivity result.}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{(3) A source-group protocol.}{2}{section.1}\protected@file@percent }
+\citation{graham2019hover,stringer2021cellpose}
+\citation{schmidt2018stardist}
+\citation{mendelson2026boundary}
+\citation{lux2020marker,wolf2017learned}
+\citation{wolf2017learned}
+\citation{zhang2025fourcolor}
+\citation{ronneberger2015unet}
+\citation{takikawa2019gated}
+\citation{turaga2009maximin}
+\citation{chen2016recursive,lv2023deepmerge}
+\citation{liang2025ceb}
+\citation{chen2025geo}
+\@writefile{toc}{\contentsline {paragraph}{One negative result.}{3}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scope.}{3}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the architectural change is, and is not.}{3}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{3}{Related Work}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{Semantic-to-instance conversion in microscopy.}{3}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Boundary and relation classification.}{3}{section.2}\protected@file@percent }
+\citation{cheng2022maskformer,yu2022kmax}
+\citation{debrabandere2017discriminative}
+\citation{abbas2021panoptic}
+\citation{perez2017film}
+\citation{lemay2021metadata}
+\citation{yu2019regionnorm}
+\citation{oh2022adain}
+\citation{hou2019dapnet}
+\citation{andreux2020siloed}
+\citation{mittal2026safvit}
+\citation{shi2025cellbindb}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The architectural change, side by side with the conventional pipeline. Left: a one-way path --- the grouping decision is taken outside the network and nothing the network computes is changed by it. Right: a closed loop --- the partition predicted on the features is used to re-average those features, and the prediction is repeated on the result, so the network's own output reshapes the representation on which its next prediction is made. The lower panel records what is \emph  {not} claimed: correction is not guaranteed, global consistency is not proved, and the measured upper bound on the gain over a parameter-free structural rule is small.}}{4}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:loop}{{1}{4}{The architectural change, side by side with the conventional pipeline. Left: a one-way path --- the grouping decision is taken outside the network and nothing the network computes is changed by it. Right: a closed loop --- the partition predicted on the features is used to re-average those features, and the prediction is repeated on the result, so the network's own output reshapes the representation on which its next prediction is made. The lower panel records what is \emph {not} claimed: correction is not guaranteed, global consistency is not proved, and the measured upper bound on the gain over a parameter-free structural rule is small}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Mask embeddings and slot decoding.}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Conditioning, normalisation and metadata.}{4}{section.2}\protected@file@percent }
+\citation{liao2019db}
+\citation{lv2023deepmerge}
+\citation{kirillov2019pointrend}
+\citation{kofler2022blobloss}
+\citation{ma2024multimodality}
+\citation{shi2025cellbindb}
+\citation{lou2023multistream}
+\citation{kirillov2019panoptic}
+\citation{caicedo2019evaluation}
+\citation{reinke2024pitfalls}
+\citation{maierhein2024metricsreloaded}
+\citation{borges2024softdice,fu2026segwithu}
+\citation{maierhein2018rankings}
+\citation{maierhein2020bias}
+\citation{hirling2024metricmisinterpretations}
+\citation{kapoor2023leakage}
+\citation{heil2021reproducibility}
+\citation{xiong2026sam2unet}
+\@writefile{toc}{\contentsline {paragraph}{Post-processing as a learned component.}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Benchmarks and evaluation practice.}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluation practice, reproducibility, and the object of measurement.}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What this paper does not claim.}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Where Instance Identity Is Lost in Evaluation}{6}{section.3}\protected@file@percent }
+\newlabel{sec:audit}{{3}{6}{Where Instance Identity Is Lost in Evaluation}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}What the evaluation code does}{6}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}What the distributed data contains}{6}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Cohort-level measurement of the released instance masks, with the degenerate annotation separated from the remaining 1{,}043 tiles. An identity is counted as merged when it shares an 8-connected component of the foreground with another identity, which is what the pinned entry point computes on the binary mask. ``--'' marks a statistic not defined for a single tile. All values are measured.}}{7}{table.caption.2}\protected@file@percent }
+\newlabel{tab:cohort}{{1}{7}{Cohort-level measurement of the released instance masks, with the degenerate annotation separated from the remaining 1{,}043 tiles. An identity is counted as merged when it shares an 8-connected component of the foreground with another identity, which is what the pinned entry point computes on the binary mask. ``--'' marks a statistic not defined for a single tile. All values are measured}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The degenerate tile}{7}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:degenerate}{{3.3}{7}{The degenerate tile}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}A match at exactly IoU $=0.5$}{7}{subsection.3.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Synthetic assertions for the corrected evaluator. The 18 representative cases below cover all 58 assertions, which pass. Values shown are the expected behaviour, not experimental results.}}{8}{table.caption.3}\protected@file@percent }
+\newlabel{tab:synth}{{2}{8}{Synthetic assertions for the corrected evaluator. The 18 representative cases below cover all 58 assertions, which pass. Values shown are the expected behaviour, not experimental results}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Identity-Preserving Evaluation Protocol}{8}{section.4}\protected@file@percent }
+\newlabel{sec:protocol}{{4}{8}{Identity-Preserving Evaluation Protocol}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Evaluator}{8}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Splits}{8}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Statistics}{9}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Threats to validity}{9}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:threats}{{4.4}{9}{Threats to validity}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Scope of the study.}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Labels and partitions.}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Single dataset.}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Protocol choices.}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}The Group-Feedback Module}{9}{section.5}\protected@file@percent }
+\newlabel{sec:method}{{5}{9}{The Group-Feedback Module}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Motivation}{9}{subsection.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Propagation of false same-instance links. Ground-truth-derived instance graphs, radius-2 linkable pairs, the 1{,}038 tiles that have at least one linkable pair. ``Instances lost'' counts ground-truth instances no longer in their own component. Values are measured simulations, not model results.}}{10}{table.caption.4}\protected@file@percent }
+\newlabel{tab:cascade}{{3}{10}{Propagation of false same-instance links. Ground-truth-derived instance graphs, radius-2 linkable pairs, the 1{,}038 tiles that have at least one linkable pair. ``Instances lost'' counts ground-truth instances no longer in their own component. Values are measured simulations, not model results}{table.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The joint-partition head. (a) A $2\times 2$ window of feature-map cells read as a complete graph $K_4$; the 15 set partitions of four elements are enumerated in a fixed canonical order, and no class can represent a non-transitive grouping. (b) The head emits 15 logits; edge-level same-instance probabilities are recovered by marginalising the class distribution, which makes them consistent by construction. Supervision uses only equality of instance ids, never their magnitude. (c) Why the $K_4$ reading is required: under the four-edge reading three classes merge only a diagonal pair and are indistinguishable from the all-separate class, leaving diagonal contact unconstrained. The correction costs no parameters and no FLOPs; we also report that those three classes occur zero times in this dataset's ground truth.}}{10}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:modpart}{{2}{10}{The joint-partition head. (a) A $2\times 2$ window of feature-map cells read as a complete graph $K_4$; the 15 set partitions of four elements are enumerated in a fixed canonical order, and no class can represent a non-transitive grouping. (b) The head emits 15 logits; edge-level same-instance probabilities are recovered by marginalising the class distribution, which makes them consistent by construction. Supervision uses only equality of instance ids, never their magnitude. (c) Why the $K_4$ reading is required: under the four-edge reading three classes merge only a diagonal pair and are indistinguishable from the all-separate class, leaving diagonal contact unconstrained. The correction costs no parameters and no FLOPs; we also report that those three classes occur zero times in this dataset's ground truth}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Joint partition instead of independent pairs}{10}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A needed correction to the window's adjacency reading.}{10}{figure.caption.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Group re-averaging}{11}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Overlapping-window consistency}{11}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Architecture and components}{11}{subsection.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Re-averaging and the consistency signal. (a) Two passes: pass~1 supplies a grouping hypothesis, features are re-averaged within the predicted groups, and pass~2 produces the output. (b) Why re-averaging can revise a wrong grouping: when two cells are wrongly merged, each absorbs part of the other, so cells declared different become more similar than their features warrant, which pass~2 can revise. Correct groupings survive because their members were already similar. (c) Overlapping windows share cells; measured over 870{,}444 checks the ground-truth agreement is exactly zero disagreement, so model disagreement is pure error. A shared pair is seen by at most two windows and a diagonal pair by only one, which bounds the strength of any such constraint.}}{12}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:modavg}{{3}{12}{Re-averaging and the consistency signal. (a) Two passes: pass~1 supplies a grouping hypothesis, features are re-averaged within the predicted groups, and pass~2 produces the output. (b) Why re-averaging can revise a wrong grouping: when two cells are wrongly merged, each absorbs part of the other, so cells declared different become more similar than their features warrant, which pass~2 can revise. Correct groupings survive because their members were already similar. (c) Overlapping windows share cells; measured over 870{,}444 checks the ground-truth agreement is exactly zero disagreement, so model disagreement is pure error. A shared pair is seen by at most two windows and a diagonal pair by only one, which bounds the strength of any such constraint}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Supervision and why the window size is what it is}{12}{subsection.5.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces The architecture. Blue marks configuration taken from the reference implementation and from prior work that we keep and cite: the appearance- conditioned normalization on the input, the stain-conditioned FiLM modulation of the decoder, the Hiera encoder, the receptive-field blocks and the decoder. Grey marks standard practice. Green marks this work: the Group-Feedback Block and the boundary head, side-attached to a decoder whose encoder is frozen in our runs (full fine-tuning is supported by the code but is not evaluated here). The module is \emph  {side-attached} to the decoder's finest feature ($64@1/4$); the semantic head still reads that feature directly, so the main forward path is unchanged. That feature is the coarsest level at which the labels remain mostly clean --- $1/4$ corresponds to mask stride $4$, i.e.\ aggregation factor $4$, which gives $4.88\%$ mixed cells against $81.49\%$ at the bottleneck --- so it is both the cheapest and the last sufficient level. No upsampling is used. The decoder column is drawn as \texttt  {up1}@$1/16$ $\rightarrow $ \texttt  {up2}@$1/8$ $\rightarrow $ \texttt  {up3}@$1/4$, and the module reads the last of these; the FiLM modulation is drawn in the column's unused $1/32$ slot only for layout, with a dashed arrow to the decoder.}}{13}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:arch}{{4}{13}{The architecture. Blue marks configuration taken from the reference implementation and from prior work that we keep and cite: the appearance- conditioned normalization on the input, the stain-conditioned FiLM modulation of the decoder, the Hiera encoder, the receptive-field blocks and the decoder. Grey marks standard practice. Green marks this work: the Group-Feedback Block and the boundary head, side-attached to a decoder whose encoder is frozen in our runs (full fine-tuning is supported by the code but is not evaluated here). The module is \emph {side-attached} to the decoder's finest feature ($64@1/4$); the semantic head still reads that feature directly, so the main forward path is unchanged. That feature is the coarsest level at which the labels remain mostly clean --- $1/4$ corresponds to mask stride $4$, i.e.\ aggregation factor $4$, which gives $4.88\%$ mixed cells against $81.49\%$ at the bottleneck --- so it is both the cheapest and the last sufficient level. No upsampling is used. The decoder column is drawn as \texttt {up1}@$1/16$ $\rightarrow $ \texttt {up2}@$1/8$ $\rightarrow $ \texttt {up3}@$1/4$, and the module reads the last of these; the FiLM modulation is drawn in the column's unused $1/32$ slot only for layout, with a dashed arrow to the decoder}{figure.caption.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Usable supervision as a function of the aggregation factor $A$, i.e.\ of where the partition head is attached. All 1{,}044 tiles; the usable and informative definitions are unchanged from the text. $A=1$ is the finest setting. A cell is \emph  {mixed} if it contains more than one instance. Every value is measured.}}{14}{table.caption.8}\protected@file@percent }
+\newlabel{tab:scale}{{4}{14}{Usable supervision as a function of the aggregation factor $A$, i.e.\ of where the partition head is attached. All 1{,}044 tiles; the usable and informative definitions are unchanged from the text. $A=1$ is the finest setting. A cell is \emph {mixed} if it contains more than one instance. Every value is measured}{table.caption.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{Where the module is attached, and why there.}{14}{table.caption.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Experiments}{14}{section.6}\protected@file@percent }
+\newlabel{sec:experiments}{{6}{14}{Experiments}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Setup}{14}{subsection.6.1}\protected@file@percent }
+\citation{ronneberger2015unet}
+\citation{xiong2026sam2unet}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Same predictions, two evaluation paths. Rows must be filled by re-running the pinned pipeline and the corrected one on identical prediction files. \textcolor {red}{\textbf  {0.00}}{} marks a cell still awaiting a run.}}{15}{table.caption.9}\protected@file@percent }
+\newlabel{tab:corrected}{{5}{15}{Same predictions, two evaluation paths. Rows must be filled by re-running the pinned pipeline and the corrected one on identical prediction files. \pend {} marks a cell still awaiting a run}{table.caption.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Error decomposition. Merge and split are defined in Section~\ref {sec:protocol}; the denominator is the number of ground-truth objects. \textcolor {red}{\textbf  {0.00}}{} cells await a run.}}{15}{table.caption.10}\protected@file@percent }
+\newlabel{tab:errors}{{6}{15}{Error decomposition. Merge and split are defined in Section~\ref {sec:protocol}; the denominator is the number of ground-truth objects. \pend {} cells await a run}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Corrected evaluation changes what is measured}{15}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:res-corrected}{{6.2}{15}{Corrected evaluation changes what is measured}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Error decomposition under the corrected protocol}{15}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Ablation}{15}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:res-abl}{{6.4}{15}{Ablation}{subsection.6.4}{}}
+\citation{hirling2024metricmisinterpretations}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Ablation. \emph  {Pilot run (protocol v1, single seed, 20 epochs, test split of 155 tiles); not interpretable as a method comparison --- see the text and Section~\ref {sec:discussion}.} A1 is the decisive comparison against the full module (condition D3); A1 and A7 are not yet run.}}{16}{table.caption.11}\protected@file@percent }
+\newlabel{tab:ablation}{{7}{16}{Ablation. \emph {Pilot run (protocol v1, single seed, 20 epochs, test split of 155 tiles); not interpretable as a method comparison --- see the text and Section~\ref {sec:discussion}.} A1 is the decisive comparison against the full module (condition D3); A1 and A7 are not yet run}{table.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Interaction term from the same pilot run, following the $2\times 2$ convention $I = \mathrm  {PQ}_{11} - \mathrm  {PQ}_{10} - \mathrm  {PQ}_{01} + \mathrm  {PQ}_{00}$ with (A5, A2, A4, A0). Reported for completeness and not interpreted, because the pilot run is seed-sensitive.}}{16}{table.caption.12}\protected@file@percent }
+\newlabel{tab:interaction}{{8}{16}{Interaction term from the same pilot run, following the $2\times 2$ convention $I = \mathrm {PQ}_{11} - \mathrm {PQ}_{10} - \mathrm {PQ}_{01} + \mathrm {PQ}_{00}$ with (A5, A2, A4, A0). Reported for completeness and not interpreted, because the pilot run is seed-sensitive}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Why a structural rule is not sufficient}{16}{subsection.6.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}Source-group analysis}{16}{subsection.6.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}Efficiency}{16}{subsection.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion}{16}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{16}{Discussion}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{What the study establishes, and what it does not.}{16}{section.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Limit of a structure-only rule, measured on ground-truth contact graphs. ``Survive'' counts injected wrong links that the rule cannot reject because they lie in at least one triangle.}}{17}{table.caption.13}\protected@file@percent }
+\newlabel{tab:blindspot}{{9}{17}{Limit of a structure-only rule, measured on ground-truth contact graphs. ``Survive'' counts injected wrong links that the rule cannot reject because they lie in at least one triangle}{table.caption.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Subgroup results on the test split (155 tiles), from the pilot run of our full model. All subgroup inference is exploratory; staining is confounded with tissue and source and must not be given a biological interpretation. mIF contains four tiles only and its score is reported separately rather than folded into the headline. \textcolor {red}{\textbf  {0.00}}{} cells await the baseline run.}}{17}{table.caption.14}\protected@file@percent }
+\newlabel{tab:subgroup}{{10}{17}{Subgroup results on the test split (155 tiles), from the pilot run of our full model. All subgroup inference is exploratory; staining is confounded with tissue and source and must not be given a biological interpretation. mIF contains four tiles only and its score is reported separately rather than folded into the headline. \pend {} cells await the baseline run}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{The consequence is for comparisons, not only for absolute scores.}{17}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why the modelling contribution is reported as a bound.}{17}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Seed variation removed our own conclusion.}{17}{section.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Cost. Post-processing time is included. Peak memory is measured, not estimated. \textcolor {red}{\textbf  {0.00}}{} cells await a run.}}{18}{table.caption.15}\protected@file@percent }
+\newlabel{tab:efficiency}{{11}{18}{Cost. Post-processing time is included. Peak memory is measured, not estimated. \pend {} cells await a run}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{Two reporting choices.}{18}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Pre-registered discard conditions}{18}{subsection.7.1}\protected@file@percent }
+\newlabel{sec:discard}{{7.1}{18}{Pre-registered discard conditions}{subsection.7.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations}{18}{section.8}\protected@file@percent }
+\newlabel{sec:limitations}{{8}{18}{Limitations}{section.8}{}}
+\bibstyle{plainnat}
+\bibdata{refs,refs_related_work}
+\bibcite{abbas2021panoptic}{{1}{2021}{{Abbas and Swoboda}}{{}}}
+\bibcite{andreux2020siloed}{{2}{2020}{{Andreux et~al.}}{{Andreux, du~Terrail, Beguier, and Tramel}}}
+\bibcite{borges2024softdice}{{3}{2026}{{Borges et~al.}}{{Borges, Pacheco, and Silva}}}
+\bibcite{caicedo2019evaluation}{{4}{2019}{{Caicedo et~al.}}{{Caicedo, Roth, Goodman, Becker, Karhohs, Broisin, Molnar, McQuin, Singh, Theis, and Carpenter}}}
+\bibcite{chen2025geo}{{5}{2025}{{Chen et~al.}}{{Chen, Chang, Creasey, Sneddon, Gartner, and Liu}}}
+\bibcite{chen2016recursive}{{6}{2016}{{Chen et~al.}}{{Chen, Lin, Wu, and Xiao}}}
+\bibcite{cheng2022maskformer}{{7}{2021}{{Cheng et~al.}}{{Cheng, Schwing, and Kirillov}}}
+\bibcite{debrabandere2017discriminative}{{8}{2017}{{De~Brabandere et~al.}}{{De~Brabandere, Neven, and Van~Gool}}}
+\bibcite{fu2026segwithu}{{9}{2026}{{Fu et~al.}}{{Fu, Wang, Chen, et~al.}}}
+\bibcite{graham2019hover}{{10}{2019}{{Graham et~al.}}{{Graham, Vu, Raza, et~al.}}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusion}{19}{section.9}\protected@file@percent }
+\newlabel{sec:conclusion}{{9}{19}{Conclusion}{section.9}{}}
+\bibcite{heil2021reproducibility}{{11}{2021}{{Heil et~al.}}{{Heil, Hoffman, Markowetz, Lee, Greene, and Hicks}}}
+\bibcite{hirling2024metricmisinterpretations}{{12}{2024}{{Hirling et~al.}}{{Hirling, Tasnadi, Caicedo, Caroprese, Sj{\"o}gren, Aubreville, Koos, and Horvath}}}
+\bibcite{hou2019dapnet}{{13}{2019}{{Hou et~al.}}{{Hou, Liu, Xu, Wang, Ouyang, et~al.}}}
+\bibcite{kapoor2023leakage}{{14}{2023}{{Kapoor and Narayanan}}{{}}}
+\bibcite{kirillov2019panoptic}{{15}{2019}{{Kirillov et~al.}}{{Kirillov, He, Girshick, Rother, and Doll{\'a}r}}}
+\bibcite{kirillov2019pointrend}{{16}{2020}{{Kirillov et~al.}}{{Kirillov, Wu, He, and Girshick}}}
+\bibcite{kofler2022blobloss}{{17}{2022}{{Kofler et~al.}}{{Kofler, Shit, Ezhov, et~al.}}}
+\bibcite{lemay2021metadata}{{18}{2021}{{Lemay et~al.}}{{Lemay, Gros, Vincent, Zhang, and Cohen}}}
+\bibcite{liang2025ceb}{{19}{2025}{{Liang et~al.}}{{Liang, Ding, Zhang, Chen, Zheng, Wang, Zhang, Meng, Weninger, Niemier, Hu, and Chen}}}
+\bibcite{liao2019db}{{20}{2019}{{Liao et~al.}}{{Liao, Wan, Yao, Chen, and Bai}}}
+\bibcite{lou2023multistream}{{21}{2023}{{Lou et~al.}}{{Lou, Yu, Liu, et~al.}}}
+\bibcite{lux2020marker}{{22}{2020}{{Lux and Matula}}{{}}}
+\bibcite{lv2023deepmerge}{{23}{2023}{{Lv et~al.}}{{Lv, Persello, Li, Zhao, and Wang}}}
+\bibcite{ma2024multimodality}{{24}{2024}{{Ma et~al.}}{{Ma, Xie, Ayyadhury, et~al.}}}
+\bibcite{maierhein2018rankings}{{25}{2018}{{Maier-Hein et~al.}}{{Maier-Hein, Eisenmann, Reinke, Onogur, Stankovic, Scholz, Arbel, Bogunovic, Bradley, Carass, et~al.}}}
+\bibcite{maierhein2020bias}{{26}{2020}{{Maier-Hein et~al.}}{{Maier-Hein, Reinke, Kozubek, Martel, Arbel, Eisenmann, Hanbury, Jannin, M{\"u}ller, Onogur, et~al.}}}
+\bibcite{maierhein2024metricsreloaded}{{27}{2024}{{Maier-Hein et~al.}}{{Maier-Hein, Reinke, Godau, Tizabi, Buettner, Christodoulou, Glocker, Isensee, Kleesiek, Kozubek, et~al.}}}
+\bibcite{mendelson2026boundary}{{28}{2026}{{Mendelson et~al.}}{{Mendelson, Francois, Lahav, and Riklin~Raviv}}}
+\bibcite{mittal2026safvit}{{29}{2026}{{Mittal and Rabbani}}{{}}}
+\bibcite{oh2022adain}{{30}{2022}{{Oh and Ye}}{{}}}
+\bibcite{perez2017film}{{31}{2017}{{Perez et~al.}}{{Perez, Strub, de~Vries, Dumoulin, and Courville}}}
+\bibcite{reinke2024pitfalls}{{32}{2024}{{Reinke et~al.}}{{Reinke, Tizabi, Baumgartner, Eisenmann, Heckmann-N{\"o}tzel, Kavur, R{\"a}dsch, Sudre, et~al.}}}
+\bibcite{ronneberger2015unet}{{33}{2015}{{Ronneberger et~al.}}{{Ronneberger, Fischer, and Brox}}}
+\bibcite{schmidt2018stardist}{{34}{2018}{{Schmidt et~al.}}{{Schmidt, Weigert, Broaddus, and Myers}}}
+\bibcite{shi2025cellbindb}{{35}{2025}{{Shi et~al.}}{{Shi, Fan, Deng, Liu, Kang, Li, Guo, Wang, Gong, Liao, Chen, Zhang, and Li}}}
+\bibcite{stringer2021cellpose}{{36}{2021}{{Stringer et~al.}}{{Stringer, Wang, Michaelos, and Pachitariu}}}
+\bibcite{takikawa2019gated}{{37}{2019}{{Takikawa et~al.}}{{Takikawa, Acuna, Jampani, and Fidler}}}
+\bibcite{turaga2009maximin}{{38}{2009}{{Turaga et~al.}}{{Turaga, Briggman, Helmstaedter, Denk, and Seung}}}
+\bibcite{wolf2017learned}{{39}{2017}{{Wolf et~al.}}{{Wolf, Schott, K{\"o}the, and Hamprecht}}}
+\bibcite{xiong2026sam2unet}{{40}{2026}{{Xiong et~al.}}{{Xiong, Wu, Tan, Li, Tang, Chen, Li, Ma, and Li}}}
+\bibcite{yu2022kmax}{{41}{2022}{{Yu et~al.}}{{Yu, Wang, Qiao, Collins, Zhu, Adam, Yuille, and Chen}}}
+\bibcite{yu2019regionnorm}{{42}{2019}{{Yu et~al.}}{{Yu, Guo, Jin, Wu, Chen, Li, Zhang, and Liu}}}
+\bibcite{zhang2025fourcolor}{{43}{2025}{{Zhang et~al.}}{{Zhang, Zhou, Wang, Xiao, Wang, Zhang, and Chen}}}
+\gdef \@abspage@last{22}

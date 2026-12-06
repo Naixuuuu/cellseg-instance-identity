@@ -1,0 +1,66 @@
+{
+  "n_tiles": 1044,
+  "total_gt_instances": 107936,
+  "Q1_contact": {
+    "tiles_with_any_contact": 1,
+    "tiles_fraction_with_contact": 0.0009578544061302681,
+    "total_touch_pairs": 9805,
+    "median_touch_pairs": 0.0,
+    "median_isolated_instances": 78.0,
+    "median_max_neighbours": 0.0,
+    "max_neighbours_observed": 61,
+    "median_contact_groups": 78.0,
+    "median_largest_group": 1.0,
+    "max_largest_group": 287,
+    "mean_group_size": 1.141425908667288
+  },
+  "Q2_cost": {
+    "median_cut_edge_pairs_per_instance": 0.0,
+    "total_cut_edge_pairs": 11842,
+    "tiles_where_cc_loses_instances": 1,
+    "tiles_fraction_where_cc_loses": 0.0009578544061302681,
+    "total_instances_cc_cannot_represent": 5463,
+    "median_lost_fraction": 0.0,
+    "max_lost_fraction": 0.9932727272727273,
+    "median_foreground_frac_in_multi_instance_cc": 0.0
+  },
+  "Q3_transitivity": {
+    "mean_amplification_smaller_group": 1.1193127394636015,
+    "mean_amplification_merged_group": 2.311182950191571,
+    "max_amplification_merged_group": 504
+  },
+  "per_stain": {
+    "DAPI": {
+      "n_tiles": 303,
+      "median_touch_pairs": 0.0,
+      "median_largest_group": 1.0,
+      "tiles_cc_loses": 0,
+      "total_merged_lost": 0,
+      "median_lost_fraction": 0.0
+    },
+    "HE": {
+      "n_tiles": 405,
+      "median_touch_pairs": 0.0,
+      "median_largest_group": 1.0,
+      "tiles_cc_loses": 1,
+      "total_merged_lost": 5463,
+      "median_lost_fraction": 0.0
+    },
+    "mIF": {
+      "n_tiles": 60,
+      "median_touch_pairs": 0.0,
+      "median_largest_group": 1.0,
+      "tiles_cc_loses": 0,
+      "total_merged_lost": 0,
+      "median_lost_fraction": 0.0
+    },
+    "ssDNA": {
+      "n_tiles": 276,
+      "median_touch_pairs": 0.0,
+      "median_largest_group": 1.0,
+      "tiles_cc_loses": 0,
+      "total_merged_lost": 0,
+      "median_lost_fraction": 0.0
+    }
+  }
+}

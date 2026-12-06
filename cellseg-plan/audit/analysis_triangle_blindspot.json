@@ -1,0 +1,37 @@
+{
+  "radius": 2,
+  "rates": {
+    "0.01": {
+      "false_edges": 1575,
+      "false_edges_in_triangle": 0,
+      "survive_pruning_pct": 0.0,
+      "closed_false_triangles": 0,
+      "tiles": 1038,
+      "closed_tri_per_tile": 0.0
+    },
+    "0.05": {
+      "false_edges": 4610,
+      "false_edges_in_triangle": 54,
+      "survive_pruning_pct": 1.1713665943600868,
+      "closed_false_triangles": 18,
+      "tiles": 1038,
+      "closed_tri_per_tile": 0.017341040462427744
+    },
+    "0.10": {
+      "false_edges": 8822,
+      "false_edges_in_triangle": 443,
+      "survive_pruning_pct": 5.021537066424847,
+      "closed_false_triangles": 152,
+      "tiles": 1038,
+      "closed_tri_per_tile": 0.1464354527938343
+    },
+    "0.20": {
+      "false_edges": 17472,
+      "false_edges_in_triangle": 2640,
+      "survive_pruning_pct": 15.10989010989011,
+      "closed_false_triangles": 1037,
+      "tiles": 1038,
+      "closed_tri_per_tile": 0.9990366088631984
+    }
+  }
+}

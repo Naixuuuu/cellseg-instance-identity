@@ -1,0 +1,237 @@
+﻿% =====================================================================
+% narrative_v1.tex
+% Replacement text for the Introduction, the Discussion and the
+% Conclusion of main.tex (three contiguous blocks, one per section).
+%
+% USAGE
+% -----
+% Each block below replaces exactly one section of main.tex and nothing
+% else. The blocks are delimited by "% ==== REPLACE: <section> ====".
+%
+% TWO OBJECTS IN main.tex MUST SURVIVE THE REPLACEMENT UNCHANGED:
+%   * the figure* environment of Figure~\ref{fig:loop} that currently sits
+%     between the Introduction and Section 2 (main.tex lines 184--197).
+%     The last paragraph of the Introduction below refers to it; do not
+%     delete it and do not move it after \section{Related Work}.
+%   * the subsection "\subsection{Pre-registered discard conditions}"
+%     with \label{sec:discard} and items D1--D5 (main.tex lines
+%     1118--1133).  The Discussion below refers to it and closes before
+%     it.  The text of D1--D5 is deliberately not reproduced here: a
+%     condition that is reworded after the runs is no longer
+%     pre-registered.  Place the subsection immediately after the last
+%     Discussion paragraph.
+%
+% Labels used here (sec:intro, sec:discussion, sec:conclusion) already
+% exist in main.tex or are additive, so no other cross-reference moves.
+%
+% No new macro, package or bib key is introduced.  All citations resolve
+% against refs.bib + refs_related_work.bib.  Every number is taken from
+% main.tex; no method-side performance value is quoted (the initial run
+% of training experiments is being repeated under a stabilised
+% schedule).
+% =====================================================================
+
+
+% ==== REPLACE: Introduction ====
+\section{Introduction}
+\label{sec:intro}
+
+Cell-instance segmentation is evaluated with instance-level metrics. Panoptic
+Quality (PQ) \citep{kirillov2019panoptic} matches predicted objects to reference
+objects by intersection-over-union and reports a combined recognition and
+segmentation quality, and microscopy benchmarks that report instance scores
+follow this convention \citep{ma2024multimodality,shi2025cellbindb}. Using such
+a metric presupposes that the reference annotation encodes \emph{which pixels
+belong to which object}. That presupposition is worth checking, because three
+layers can weaken it independently: how a dataset stores identity, how an
+evaluation script loads it, and how the metric consumes what remains.
+
+This paper began as a modelling project and turned into an audit. Our intended
+contribution was a module for the semantic-to-instance step, which turns a
+per-pixel prediction into objects. Preparing its supervision required the
+instance annotation, and that annotation is consumed by the benchmark's own
+evaluation code, so we read that code. The detail is in Section~\ref{sec:audit};
+what mattered to us is that the instance identity the dataset carries does not
+reach the metric. That finding reframed the work. Before asking whether a module
+improves instance separation, one has to establish that instance separation is
+what is being measured, so the audit came before the module, the corrected
+evaluator it implies came next, and the modelling question was taken up again
+under a protocol that preserves identity. We report that study as a controlled
+evaluation rather than as a demonstrated gain.
+
+Reading the code also corrected three of our own judgements, and we record them
+because each changed what we were entitled to conclude. We had taken the
+equality between the semantic mask and the foreground union of the instance mask
+to imply that instances lie in zero-gap contact; it does not license that
+inference, which needs a count of distinct identities sharing a component, and
+that count is what the audit then performed. We had quoted a ratio for object
+area that was in fact a ratio of foreground cover, two quantities a pixel-level
+statistic keeps apart. And we had treated the implementation's non-strict IoU
+comparison as a defect of the panoptic definition, whereas the definition
+requires a strict inequality, so what can be attributed is a property of the
+implementation. Each correction narrows a claim.
+
+We make three contributions and one negative result.
+
+\paragraph{(1) An audit of the ground-truth path.}
+We establish at source level that labels pass through an 8-bit buffer, that
+objects are re-derived as 8-connected components of a binary map, and that the
+released \texttt{-instancemask.tif} files are never read. On the released
+demonstration data the reference and the predictions we inspected are binary.
+Over the full cohort, 232 of 1{,}044 tiles contain touching objects that
+8-connectivity merges, and 6{,}448 instance identities are lost. Because 5{,}465
+of those come from a single file that is not an instance annotation, we report
+the aggregate and the remainder together: 983 identities on 231 tiles, a median
+of two per affected tile. Independently, 39 tiles carry label values above 255,
+which the 8-bit buffer would truncate were the instance masks ever routed
+through it. On the audited path that defect is latent, so we report an exposure,
+not an observed corruption.
+
+\paragraph{(2) A corrected evaluator and a sensitivity result.}
+Our evaluator preserves instance identity, rejects 8-bit label containers
+instead of converting them, performs no connectivity-based relabelling, and
+streams one image at a time; it passes 58 synthetic assertions covering label
+truncation, diagonal contact, fragmented instances, empty reference and
+prediction, pure merge and split, and border truncation. With it we show that
+splitting an object into equal halves gives each half an IoU of exactly 0.50,
+and that the pinned comparison accepts a match at ${\geq}0.5$, so a genuine
+split can be scored as a match. Because the panoptic definition uses a strict
+inequality, this is a property of that implementation, not of the metric.
+
+\paragraph{(3) A source-group protocol.}
+The 1{,}044 tiles resolve into 88 source groups inferred from filenames, and
+they are highly unbalanced: the largest spans 108 tiles. Stain is confounded
+with tissue, species and acquisition source --- mIF appears only in liver, and
+the 200 human tiles come from five groups --- so a stain-conditioned component
+could not be credited with a stain effect. We therefore split by source group,
+resample at the group level for uncertainty, and restrict what stain-conditioned
+components may claim.
+
+\paragraph{One negative result.}
+The module we set out to build receives a bounded answer. Replacing independent
+per-pair decisions with a joint partition over $2\times2$ windows does remove
+self-contradictory groupings by construction, since the 15 set partitions of
+four cells cannot express ``$a{=}b$ and $b{=}c$ but $a{\neq}c$''. What we can
+report, however, are limits. Informative supervision is a small minority of
+windows and its availability depends sharply on where the head is attached, from
+0.005\% to 2.3\%; at the bottleneck 81.49\% of cells mix several instances,
+which makes the question the head is asked ill-posed; a neighbouring pair is
+seen by at most two windows and a diagonal pair by one; and a parameter-free
+structural rule removed none of 1{,}575 injected wrong links at a 1\% error
+rate, so it is silent where a competitive model operates. We attach the head to
+the decoder's finest feature accordingly, and report the module as a controlled
+evaluation with discard conditions fixed in advance. Our preliminary runs show
+the direction of the effect but not its stability: the margin over the baseline
+did not survive seed variation, and the variation was not confined to the
+module. We therefore present no gain.
+
+\paragraph{Scope.}
+These conclusions apply to the repository version, entry point and demonstration
+data we examined. We do not claim that any published number is wrong; that would
+require a traceable chain from version to entry point to prediction files to
+result table, which we do not have.
+
+\paragraph{What the architectural change is, and is not.}
+The one change we make to information flow is drawn in Figure~\ref{fig:loop}:
+the network predicts a grouping, that prediction is used to re-average its own
+features, and the prediction is repeated on the re-averaged features. A
+conventional pipeline is a one-way path from features through a prediction to
+post-processing, with nothing the network computes altered by its own output.
+This is a change of information flow rather than an added component, and we have
+no evidence that it improves results: the measured upper bound on the gain over
+a parameter-free structural rule is small, correction is not guaranteed, and
+global consistency is not proved. The figure states the hypothesis and its
+limits together so that neither can be read without the other.
+
+
+% ==== REPLACE: Discussion ====
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the audit establishes, and what it does not.}
+The audit establishes a narrow fact that can be checked against a version, and
+it deliberately stops short of a broad one. For one pinned commit and one entry
+point, the reference that reaches the metric is a connected-component
+decomposition of a binary mask rather than the released instance labelling; we
+did not execute the official evaluator end to end on the cohort, and we cannot
+say that any published number is wrong. What follows for practice is concrete:
+an evaluator that reports instance metrics should read the instance annotation,
+refuse an 8-bit label container rather than convert it silently, and state
+whether objects were read or re-derived. Two are properties of the code we read;
+the third is what a reader of a reported score needs in order to know which
+object set was scored. That such differences can change conclusions is
+documented for the scores themselves
+\citep{hirling2024metricmisinterpretations}; the artefact we examined sits one
+step earlier, in the code that decides which objects the score ever sees.
+
+\paragraph{The consequence is for comparisons, not only for absolute scores.}
+The offset is expected, because the pinned path compares a prediction against a
+reference that has already merged objects; what matters is the effect on
+differences between methods. In our preliminary runs the corrected protocol did
+not merely raise absolute scores; it also separated methods that the pinned path
+brought closer together. We do not report the size of that effect: it comes from
+runs that proved seed-sensitive, and it is being re-measured. What we claim at
+this stage is the direction. Whether such a compression can re-rank methods
+needs the group-level confidence intervals the protocol is designed to supply.
+
+\paragraph{Why the modelling contribution is reported as a bound.}
+Our own measurements place the limits, and they are why the module is not
+presented as a gain. Informative supervision is a small minority of windows, and
+how much exists depends on the attachment point rather than on the model, so
+``does the head help'' is entangled with ``where does it sit''. Redundancy is at
+most two for an edge-adjacent pair and one for a diagonal pair, which bounds any
+consistency constraint by construction. The parameter-free structural rule
+against which the module must justify itself removed none of 1{,}575 injected
+wrong links at a 1\% error rate: at the error rates a competitive model operates
+at, structure alone carries no signal. That measurement favours a content-aware
+module, but it was made on ground-truth graphs, not predictions, and must be
+repeated before it is leaned on.
+
+\paragraph{Seed variation removed our own conclusion.}
+An early single-seed comparison put the full module clearly above its baseline;
+across seeds, the margin was no larger than the variation within the module
+itself, and we therefore claim no gain. The variation was not confined to the
+module. Runs of the baseline without it degraded as well, so what we observed
+belongs to the training protocol rather than to the mechanism under study, and
+attributing it to the feedback loop would have been the wrong inference from our
+own data. The full matrix is being re-run under a stabilised protocol, with a
+lower learning rate, a warm-up phase and a per-step schedule; unless the
+ordering reproduces there, the module is reported under the pre-registered
+conditions as a controlled evaluation. That possibility is why the discard
+conditions were fixed before the runs.
+
+\paragraph{Two reporting choices.}
+Both concern what a reader can check, and both were settled by the data. We
+report the aggregate and its partition together, because an aggregate dominated
+by one malformed file invites a conclusion about the cohort that the cohort does
+not support; and we disclose the degenerate tile rather than remove it, since
+removing it would make the audit look cleaner without making the benchmark
+cleaner. We also separate an exposure from an observed corruption: the 8-bit
+buffer changes no score on the audited path. The conditions under which the
+module should be abandoned were fixed in advance (Section~\ref{sec:discard}), so
+a null outcome is reported as a result rather than an omission.
+
+
+% ==== REPLACE: Conclusion ====
+\section{Conclusion}
+\label{sec:conclusion}
+
+We audited the ground-truth path of a cell-segmentation benchmark. Its instance
+metric scores re-derived connected components of a binary map rather than the
+released instance labelling; the released instance masks are never read;
+8-connectivity collapses 6{,}448 instance identities over 232 tiles --- 983 of
+them over 231 tiles once a single malformed annotation is set aside --- and an
+8-bit buffer would truncate labels on 39 tiles were those masks routed through
+the same loader. We released an evaluator that preserves instance identity and
+passes 58 synthetic assertions, and a protocol that splits and resamples by the
+88 source groups present.
+
+The modelling question that started the work receives a bounded answer. Joint
+partitioning removes self-contradiction by construction, but informative
+supervision is sparse, the structural baseline is silent where it would need to
+act, and the margin between the module and its baseline did not survive seed
+variation in our preliminary runs. We report the module as a controlled
+evaluation with discard conditions fixed in advance. The lesson we would carry
+to other benchmarks is narrow: before an instance metric is used to compare
+methods, check that instance identity survives to the point at which the metric
+consumes it.

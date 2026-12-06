@@ -1,0 +1,8354 @@
+[
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1074-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1091-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 99,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1092-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1093-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 71,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1161-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1180-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1181-instancemask.tif",
+  "n": 90,
+  "cc4": 90,
+  "cc8": 90,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_123-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1249-instancemask.tif",
+  "n": 46,
+  "cc4": 46,
+  "cc8": 46,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1270-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 80,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1275-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1276-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1278-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1360-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 78,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1445-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1446-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1447-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 71,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1448-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1511-instancemask.tif",
+  "n": 89,
+  "cc4": 89,
+  "cc8": 89,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1512-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 75,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1522-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 80,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1534-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1621-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 64,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1708-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 67,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_1960-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 63,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2232-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2253-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 77,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2396-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 69,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2397-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2409-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2410-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 82,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2752-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 66,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2843-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 79,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_2900-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_3089-instancemask.tif",
+  "n": 97,
+  "cc4": 97,
+  "cc8": 94,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_3102-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_3351-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_3353-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_3609-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 82,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_4112-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_4559-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_5233-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 69,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_548-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_5753-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_811-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_915-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 78,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_916-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 79,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_917-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_986-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__CytAssist_FFPE_Human_Skin_Melanoma_tissue_image_987-instancemask.tif",
+  "n": 53,
+  "cc4": 53,
+  "cc8": 53,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_2075-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_2452-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_2453-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_2797-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_2803-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_3006-instancemask.tif",
+  "n": 94,
+  "cc4": 94,
+  "cc8": 94,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_3109-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_3595-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4005-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4006-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4017-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4094-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 78,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4116-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4117-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 70,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4220-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4224-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4233-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4234-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4315-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4316-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4317-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4326-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4333-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4467-instancemask.tif",
+  "n": 166,
+  "cc4": 166,
+  "cc8": 166,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4571-instancemask.tif",
+  "n": 142,
+  "cc4": 142,
+  "cc8": 140,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4634-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 70,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4674-instancemask.tif",
+  "n": 157,
+  "cc4": 157,
+  "cc8": 156,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4675-instancemask.tif",
+  "n": 96,
+  "cc4": 96,
+  "cc8": 96,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4714-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 81,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4748-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 45,
+  "m8": 14,
+  "diag": 14
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4919-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 86,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4928-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 74,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_4929-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 80,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_5046-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_5270-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 83,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_5274-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 72,
+  "m8": 15,
+  "diag": 15
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_5364-instancemask.tif",
+  "n": 99,
+  "cc4": 99,
+  "cc8": 99,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_5379-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_5602-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_5794-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_6063-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_6093-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 106,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_6407-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_6505-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_6611-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 106,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_6812-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_7341-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_7548-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_7625-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_DAPI__Visium_FFPE_Human_Prostate_IF_image_7749-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_1693-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 55,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_1781-instancemask.tif",
+  "n": 66,
+  "cc4": 66,
+  "cc8": 65,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_1782-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 75,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_1783-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 55,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_1869-instancemask.tif",
+  "n": 70,
+  "cc4": 70,
+  "cc8": 68,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_1946-instancemask.tif",
+  "n": 89,
+  "cc4": 89,
+  "cc8": 87,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_1947-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 82,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2032-instancemask.tif",
+  "n": 96,
+  "cc4": 96,
+  "cc8": 93,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2033-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 72,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2110-instancemask.tif",
+  "n": 94,
+  "cc4": 94,
+  "cc8": 92,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2111-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 97,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2121-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 60,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2196-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2197-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 88,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2198-instancemask.tif",
+  "n": 89,
+  "cc4": 89,
+  "cc8": 89,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2363-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 91,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2373-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 53,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2374-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 69,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2379-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 62,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2451-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 82,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2536-instancemask.tif",
+  "n": 109,
+  "cc4": 109,
+  "cc8": 107,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2620-instancemask.tif",
+  "n": 105,
+  "cc4": 105,
+  "cc8": 104,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2710-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 82,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2727-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 70,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2794-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 71,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_2885-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 58,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_3146-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_3405-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 67,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_3483-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 76,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_3579-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_3738-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 81,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_3826-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_Human_Ovarian_Cancer_Addon_FFPE_he_image_4335-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 56,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1035-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1082-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1170-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1308-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1346-instancemask.tif",
+  "n": 42,
+  "cc4": 42,
+  "cc8": 42,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1436-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1485-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1539-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 49,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1814-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 46,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1859-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1953-instancemask.tif",
+  "n": 44,
+  "cc4": 44,
+  "cc8": 41,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_1988-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 39,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2001-instancemask.tif",
+  "n": 42,
+  "cc4": 42,
+  "cc8": 37,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2045-instancemask.tif",
+  "n": 44,
+  "cc4": 44,
+  "cc8": 42,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2090-instancemask.tif",
+  "n": 46,
+  "cc4": 46,
+  "cc8": 43,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2230-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 50,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2370-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 52,
+  "m8": 6,
+  "diag": 6
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2732-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 66,
+  "m8": 13,
+  "diag": 13
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2779-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 70,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2865-instancemask.tif",
+  "n": 165,
+  "cc4": 165,
+  "cc8": 156,
+  "m8": 9,
+  "diag": 9
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_2914-instancemask.tif",
+  "n": 166,
+  "cc4": 166,
+  "cc8": 164,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_3148-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_3369-instancemask.tif",
+  "n": 89,
+  "cc4": 89,
+  "cc8": 89,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_3562-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_4195-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 60,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_4262-instancemask.tif",
+  "n": 48,
+  "cc4": 48,
+  "cc8": 45,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_4483-instancemask.tif",
+  "n": 150,
+  "cc4": 150,
+  "cc8": 146,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_4530-instancemask.tif",
+  "n": 155,
+  "cc4": 155,
+  "cc8": 154,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_4533-instancemask.tif",
+  "n": 92,
+  "cc4": 92,
+  "cc8": 92,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_475-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 54,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_530-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 78,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_805-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_883-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Lung_Cancer_FFPE_he_image_937-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_1443-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 71,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_2629-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 74,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_2630-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 70,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_2631-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_2632-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_2633-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3464-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3465-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 73,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3580-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3581-instancemask.tif",
+  "n": 66,
+  "cc4": 66,
+  "cc8": 66,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3582-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3644-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3874-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3877-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3929-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_3994-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4048-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4103-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 58,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4164-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 66,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4221-instancemask.tif",
+  "n": 53,
+  "cc4": 53,
+  "cc8": 53,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4275-instancemask.tif",
+  "n": 5500,
+  "cc4": 37,
+  "cc8": 35,
+  "m8": 5465,
+  "diag": 2
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4286-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4338-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4346-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4392-instancemask.tif",
+  "n": 53,
+  "cc4": 53,
+  "cc8": 53,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4513-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 49,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4634-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4635-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4689-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4749-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_5161-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 61,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_5174-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 100,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_920-instancemask.tif",
+  "n": 90,
+  "cc4": 90,
+  "cc8": 89,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476T7-x16940_y8120_w256_h256-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 35,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T7-x19360_y8376_w256_h256-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T7-x19616_y10150_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T7-x21780_y10406_w256_h256-instancemask.tif",
+  "n": 33,
+  "cc4": 33,
+  "cc8": 33,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T7-x21780_y12180_w256_h256-instancemask.tif",
+  "n": 29,
+  "cc4": 29,
+  "cc8": 29,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T7-x21780_y8376_w256_h256-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T7-x22036_y10406_w256_h256-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 35,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x12100_y4060_w256_h256-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x12356_y10150_w256_h256-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x12356_y4060_w256_h256-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x14520_y6090_w256_h256-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 35,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x14776_y10150_w256_h256-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x14776_y10406_w256_h256-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x14776_y4060_w256_h256-instancemask.tif",
+  "n": 44,
+  "cc4": 44,
+  "cc8": 44,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x14776_y4316_w256_h256-instancemask.tif",
+  "n": 42,
+  "cc4": 42,
+  "cc8": 41,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476T8-x16940_y4060_w256_h256-instancemask.tif",
+  "n": 32,
+  "cc4": 32,
+  "cc8": 32,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x16940_y4316_w256_h256-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x17196_y10406_w256_h256-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x7516_y10150_w256_h256-instancemask.tif",
+  "n": 31,
+  "cc4": 31,
+  "cc8": 31,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x7516_y10406_w256_h256-instancemask.tif",
+  "n": 36,
+  "cc4": 36,
+  "cc8": 36,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x7516_y8120_w256_h256-instancemask.tif",
+  "n": 31,
+  "cc4": 31,
+  "cc8": 31,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476T8-x9936_y10406_w256_h256-instancemask.tif",
+  "n": 45,
+  "cc4": 45,
+  "cc8": 45,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x12100_y6346_w256_h256-instancemask.tif",
+  "n": 104,
+  "cc4": 104,
+  "cc8": 104,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x12100_y8376_w256_h256-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x12356_y6346_w256_h256-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 121,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x12356_y8376_w256_h256-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 126,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476U3-x14520_y4060_w256_h256-instancemask.tif",
+  "n": 157,
+  "cc4": 157,
+  "cc8": 156,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476U3-x14520_y6090_w256_h256-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 127,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x14520_y6346_w256_h256-instancemask.tif",
+  "n": 141,
+  "cc4": 141,
+  "cc8": 141,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x14776_y4060_w256_h256-instancemask.tif",
+  "n": 120,
+  "cc4": 120,
+  "cc8": 120,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x14776_y4316_w256_h256-instancemask.tif",
+  "n": 149,
+  "cc4": 149,
+  "cc8": 149,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x14776_y6346_w256_h256-instancemask.tif",
+  "n": 105,
+  "cc4": 105,
+  "cc8": 102,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "DAPI__Y96476U3-x16940_y4060_w256_h256-instancemask.tif",
+  "n": 105,
+  "cc4": 105,
+  "cc8": 105,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x16940_y4316_w256_h256-instancemask.tif",
+  "n": 123,
+  "cc4": 123,
+  "cc8": 123,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x16940_y6346_w256_h256-instancemask.tif",
+  "n": 119,
+  "cc4": 119,
+  "cc8": 119,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x17196_y4060_w256_h256-instancemask.tif",
+  "n": 114,
+  "cc4": 114,
+  "cc8": 114,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x17196_y4316_w256_h256-instancemask.tif",
+  "n": 105,
+  "cc4": 105,
+  "cc8": 105,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x22036_y6090_w256_h256-instancemask.tif",
+  "n": 132,
+  "cc4": 132,
+  "cc8": 132,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U3-x22036_y6346_w256_h256-instancemask.tif",
+  "n": 104,
+  "cc4": 104,
+  "cc8": 104,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U4-x19616_y12180_w256_h256-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U4-x19616_y12436_w256_h256-instancemask.tif",
+  "n": 113,
+  "cc4": 113,
+  "cc8": 113,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U4-x21780_y10406_w256_h256-instancemask.tif",
+  "n": 153,
+  "cc4": 153,
+  "cc8": 153,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U4-x22036_y10150_w256_h256-instancemask.tif",
+  "n": 129,
+  "cc4": 129,
+  "cc8": 127,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "DAPI__Y96476U4-x22036_y10406_w256_h256-instancemask.tif",
+  "n": 128,
+  "cc4": 128,
+  "cc8": 124,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "DAPI__Y96476U4-x24200_y12180_w256_h256-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 130,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476U4-x24200_y12436_w256_h256-instancemask.tif",
+  "n": 99,
+  "cc4": 99,
+  "cc8": 96,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "DAPI__Y96476U4-x24456_y12436_w256_h256-instancemask.tif",
+  "n": 154,
+  "cc4": 154,
+  "cc8": 154,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U4-x24456_y14466_w256_h256-instancemask.tif",
+  "n": 150,
+  "cc4": 150,
+  "cc8": 147,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "DAPI__Y96476U4-x9936_y6090_w256_h256-instancemask.tif",
+  "n": 129,
+  "cc4": 129,
+  "cc8": 128,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476U4-x9936_y6346_w256_h256-instancemask.tif",
+  "n": 150,
+  "cc4": 150,
+  "cc8": 150,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U4-x9936_y8120_w256_h256-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 148,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U4-x9936_y8376_w256_h256-instancemask.tif",
+  "n": 138,
+  "cc4": 138,
+  "cc8": 138,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x12100_y12180_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x12100_y12436_w256_h256-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x12356_y10406_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x12356_y12180_w256_h256-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x16940_y10150_w256_h256-instancemask.tif",
+  "n": 36,
+  "cc4": 36,
+  "cc8": 36,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x16940_y10406_w256_h256-instancemask.tif",
+  "n": 32,
+  "cc4": 32,
+  "cc8": 31,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476U7-x17196_y10150_w256_h256-instancemask.tif",
+  "n": 33,
+  "cc4": 33,
+  "cc8": 33,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x17196_y10406_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x7260_y10150_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x7260_y10406_w256_h256-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 35,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x7260_y6090_w256_h256-instancemask.tif",
+  "n": 44,
+  "cc4": 44,
+  "cc8": 44,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x7516_y10150_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x7516_y6090_w256_h256-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x7516_y6346_w256_h256-instancemask.tif",
+  "n": 46,
+  "cc4": 46,
+  "cc8": 45,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476U7-x9680_y6090_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U7-x9680_y6346_w256_h256-instancemask.tif",
+  "n": 44,
+  "cc4": 44,
+  "cc8": 44,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x12100_y10150_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 58,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "DAPI__Y96476U8-x12356_y10150_w256_h256-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 66,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "DAPI__Y96476U8-x12356_y10406_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 59,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476U8-x14520_y6090_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x14520_y6346_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x14520_y8120_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x14520_y8376_w256_h256-instancemask.tif",
+  "n": 34,
+  "cc4": 34,
+  "cc8": 34,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x14776_y6090_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x14776_y8376_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x5096_y6346_w256_h256-instancemask.tif",
+  "n": 42,
+  "cc4": 42,
+  "cc8": 42,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x7260_y10150_w256_h256-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x7260_y10406_w256_h256-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x7516_y10150_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x7516_y10406_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x7516_y8376_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476U8-x9680_y10406_w256_h256-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 86,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x12100_y4060_w256_h256-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x12100_y4316_w256_h256-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x12356_y4060_w256_h256-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 64,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x12356_y4316_w256_h256-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x14520_y4060_w256_h256-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 70,
+  "m8": 8,
+  "diag": 8
+ },
+ {
+  "f": "DAPI__Y96476V7-x14520_y4316_w256_h256-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 59,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "DAPI__Y96476V7-x14776_y4060_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 58,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "DAPI__Y96476V7-x14776_y4316_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 55,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "DAPI__Y96476V7-x16940_y4060_w256_h256-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 55,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476V7-x16940_y6090_w256_h256-instancemask.tif",
+  "n": 53,
+  "cc4": 53,
+  "cc8": 46,
+  "m8": 7,
+  "diag": 7
+ },
+ {
+  "f": "DAPI__Y96476V7-x17196_y4316_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 48,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "DAPI__Y96476V7-x17196_y6346_w256_h256-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 42,
+  "m8": 7,
+  "diag": 7
+ },
+ {
+  "f": "DAPI__Y96476V7-x4840_y10150_w256_h256-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 34,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476V7-x4840_y10406_w256_h256-instancemask.tif",
+  "n": 18,
+  "cc4": 18,
+  "cc8": 18,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x4840_y12180_w256_h256-instancemask.tif",
+  "n": 33,
+  "cc4": 33,
+  "cc8": 32,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476V7-x4840_y12436_w256_h256-instancemask.tif",
+  "n": 46,
+  "cc4": 46,
+  "cc8": 44,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "DAPI__Y96476V7-x4840_y8376_w256_h256-instancemask.tif",
+  "n": 48,
+  "cc4": 48,
+  "cc8": 44,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "DAPI__Y96476V7-x5096_y10150_w256_h256-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 46,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "DAPI__Y96476V7-x5096_y12436_w256_h256-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x5096_y8376_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 38,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476V7-x7260_y10406_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 48,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "DAPI__Y96476V7-x7260_y6090_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 48,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "DAPI__Y96476V7-x7260_y6346_w256_h256-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 49,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x7260_y8120_w256_h256-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x7516_y10150_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x7516_y10406_w256_h256-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 42,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "DAPI__Y96476V7-x7516_y6090_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x9680_y4060_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V7-x9936_y4060_w256_h256-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 52,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "DAPI__Y96476V7-x9936_y4316_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 56,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "DAPI__Y96476V8-x12100_y12436_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x12100_y6090_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x12100_y6346_w256_h256-instancemask.tif",
+  "n": 45,
+  "cc4": 45,
+  "cc8": 45,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x12356_y6090_w256_h256-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x14520_y6090_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x14776_y14210_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x14776_y14466_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x16940_y6346_w256_h256-instancemask.tif",
+  "n": 32,
+  "cc4": 32,
+  "cc8": 32,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x17196_y6090_w256_h256-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x9680_y6090_w256_h256-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x9680_y6346_w256_h256-instancemask.tif",
+  "n": 66,
+  "cc4": 66,
+  "cc8": 66,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x9936_y12180_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Y96476V8-x9936_y6090_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x14520_y4060_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x14776_y8376_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x16940_y10406_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x17196_y4316_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x17196_y8376_w256_h256-instancemask.tif",
+  "n": 44,
+  "cc4": 44,
+  "cc8": 44,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x19360_y12436_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x19616_y12436_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x4840_y4060_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x4840_y4316_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x4840_y6346_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x7516_y4060_w256_h256-instancemask.tif",
+  "n": 46,
+  "cc4": 46,
+  "cc8": 46,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z96511T3-x7516_y4316_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x10133_y14693_w256_h256-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 127,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x10133_y14949_w256_h256-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x10389_y14693_w256_h256-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x10389_y14949_w256_h256-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x4808_y18596_w256_h256-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x4808_y18852_w256_h256-instancemask.tif",
+  "n": 134,
+  "cc4": 134,
+  "cc8": 134,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x5064_y18596_w256_h256-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z97923Y8-x5064_y18852_w256_h256-instancemask.tif",
+  "n": 129,
+  "cc4": 129,
+  "cc8": 129,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x14356_y14756_w256_h256-instancemask.tif",
+  "n": 236,
+  "cc4": 236,
+  "cc8": 236,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x14356_y15012_w256_h256-instancemask.tif",
+  "n": 200,
+  "cc4": 200,
+  "cc8": 200,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x14612_y14756_w256_h256-instancemask.tif",
+  "n": 194,
+  "cc4": 194,
+  "cc8": 194,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x14612_y15012_w256_h256-instancemask.tif",
+  "n": 198,
+  "cc4": 198,
+  "cc8": 198,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x17671_y13756_w256_h256-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 148,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x17671_y14012_w256_h256-instancemask.tif",
+  "n": 129,
+  "cc4": 129,
+  "cc8": 129,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x17927_y13756_w256_h256-instancemask.tif",
+  "n": 136,
+  "cc4": 136,
+  "cc8": 136,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x17927_y14012_w256_h256-instancemask.tif",
+  "n": 118,
+  "cc4": 118,
+  "cc8": 118,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x18160_y7556_w256_h256-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 127,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x18160_y7812_w256_h256-instancemask.tif",
+  "n": 161,
+  "cc4": 161,
+  "cc8": 161,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x18416_y7556_w256_h256-instancemask.tif",
+  "n": 153,
+  "cc4": 153,
+  "cc8": 153,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__Z98106X7-x18416_y7812_w256_h256-instancemask.tif",
+  "n": 134,
+  "cc4": 134,
+  "cc8": 134,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x13839_y10699_w256_h256-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 78,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x13839_y10955_w256_h256-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 83,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x13968_y6522_w256_h256-instancemask.tif",
+  "n": 128,
+  "cc4": 128,
+  "cc8": 128,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x13968_y6778_w256_h256-instancemask.tif",
+  "n": 141,
+  "cc4": 141,
+  "cc8": 141,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x14095_y10699_w256_h256-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x14095_y10955_w256_h256-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x14224_y6522_w256_h256-instancemask.tif",
+  "n": 136,
+  "cc4": 136,
+  "cc8": 136,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x14224_y6778_w256_h256-instancemask.tif",
+  "n": 154,
+  "cc4": 154,
+  "cc8": 154,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x19291_y7040_w256_h256-instancemask.tif",
+  "n": 139,
+  "cc4": 139,
+  "cc8": 139,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x19291_y7296_w256_h256-instancemask.tif",
+  "n": 110,
+  "cc4": 110,
+  "cc8": 110,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x19547_y7040_w256_h256-instancemask.tif",
+  "n": 99,
+  "cc4": 99,
+  "cc8": 99,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x19547_y7296_w256_h256-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x9663_y10303_w256_h256-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x9663_y10559_w256_h256-instancemask.tif",
+  "n": 108,
+  "cc4": 108,
+  "cc8": 108,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x9919_y10303_w256_h256-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 83,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__liver-x9919_y10559_w256_h256-instancemask.tif",
+  "n": 112,
+  "cc4": 112,
+  "cc8": 112,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x6134_y5066_w256_h256-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x6134_y5322_w256_h256-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x6390_y5066_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x6390_y5322_w256_h256-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 93,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x7944_y5004_w256_h256-instancemask.tif",
+  "n": 107,
+  "cc4": 107,
+  "cc8": 107,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x7944_y5260_w256_h256-instancemask.tif",
+  "n": 225,
+  "cc4": 225,
+  "cc8": 225,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x8200_y5004_w256_h256-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 93,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x8200_y5260_w256_h256-instancemask.tif",
+  "n": 227,
+  "cc4": 227,
+  "cc8": 227,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9404_y9604_w256_h256-instancemask.tif",
+  "n": 70,
+  "cc4": 70,
+  "cc8": 70,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9404_y9860_w256_h256-instancemask.tif",
+  "n": 136,
+  "cc4": 136,
+  "cc8": 136,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9465_y7872_w256_h256-instancemask.tif",
+  "n": 115,
+  "cc4": 115,
+  "cc8": 115,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9465_y8128_w256_h256-instancemask.tif",
+  "n": 123,
+  "cc4": 123,
+  "cc8": 123,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9660_y9604_w256_h256-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9660_y9860_w256_h256-instancemask.tif",
+  "n": 169,
+  "cc4": 169,
+  "cc8": 169,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9721_y7872_w256_h256-instancemask.tif",
+  "n": 126,
+  "cc4": 126,
+  "cc8": 126,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__prostate-x9721_y8128_w256_h256-instancemask.tif",
+  "n": 147,
+  "cc4": 147,
+  "cc8": 147,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x5404_y5975_w256_h256-instancemask.tif",
+  "n": 110,
+  "cc4": 110,
+  "cc8": 110,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x5404_y6231_w256_h256-instancemask.tif",
+  "n": 170,
+  "cc4": 170,
+  "cc8": 170,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x5660_y5975_w256_h256-instancemask.tif",
+  "n": 92,
+  "cc4": 92,
+  "cc8": 92,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x5660_y6231_w256_h256-instancemask.tif",
+  "n": 230,
+  "cc4": 230,
+  "cc8": 230,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x6100_y3854_w256_h256-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x6100_y4110_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x6356_y3854_w256_h256-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x6356_y4110_w256_h256-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x7936_y3140_w256_h256-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 80,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x7936_y3396_w256_h256-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x8192_y3140_w256_h256-instancemask.tif",
+  "n": 114,
+  "cc4": 114,
+  "cc8": 114,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "DAPI__tongue-x8192_y3396_w256_h256-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799998676GI_X7-x11089_y1122_w512_h512-instancemask.tif",
+  "n": 709,
+  "cc4": 709,
+  "cc8": 709,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799998676GI_X7-x11199_y7824_w512_h512-instancemask.tif",
+  "n": 695,
+  "cc4": 695,
+  "cc8": 554,
+  "m8": 141,
+  "diag": 141
+ },
+ {
+  "f": "HE__HH799998676GI_X7-x4760_y18622_w512_h512-instancemask.tif",
+  "n": 560,
+  "cc4": 560,
+  "cc8": 560,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799998676GI_X7-x7139_y387_w512_h512-instancemask.tif",
+  "n": 492,
+  "cc4": 492,
+  "cc8": 492,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799998676GI_X7-x7920_y13013_w512_h512-instancemask.tif",
+  "n": 768,
+  "cc4": 768,
+  "cc8": 768,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_M1-x1536_y9216_w512_h512-instancemask.tif",
+  "n": 97,
+  "cc4": 97,
+  "cc8": 97,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_M1-x2560_y13312_w512_h512-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 64,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_M1-x6144_y15360_w512_h512-instancemask.tif",
+  "n": 66,
+  "cc4": 66,
+  "cc8": 66,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_M1-x6656_y14848_w512_h512-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_M1-x7168_y14336_w512_h512-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_M1-x7168_y8192_w512_h512-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x1536_y6656_w512_h512-instancemask.tif",
+  "n": 107,
+  "cc4": 107,
+  "cc8": 107,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x2560_y12288_w512_h512-instancemask.tif",
+  "n": 146,
+  "cc4": 146,
+  "cc8": 146,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x4608_y10240_w512_h512-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x4608_y11776_w512_h512-instancemask.tif",
+  "n": 180,
+  "cc4": 180,
+  "cc8": 180,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x6144_y10240_w512_h512-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x6144_y8192_w512_h512-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x9216_y13312_w512_h512-instancemask.tif",
+  "n": 114,
+  "cc4": 114,
+  "cc8": 114,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__HH799999356_N5-x9728_y12800_w512_h512-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 121,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799990889_W1-x10159_y12519_w512_h512-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799990889_W1-x15114_y12407_w512_h512-instancemask.tif",
+  "n": 111,
+  "cc4": 111,
+  "cc8": 111,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799990889_W1-x17300_y15482_w512_h512-instancemask.tif",
+  "n": 220,
+  "cc4": 220,
+  "cc8": 220,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799990889_W1-x20851_y11115_w512_h512-instancemask.tif",
+  "n": 340,
+  "cc4": 340,
+  "cc8": 340,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x10752_y8192_w512_h512-instancemask.tif",
+  "n": 92,
+  "cc4": 92,
+  "cc8": 92,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x12800_y7680_w512_h512-instancemask.tif",
+  "n": 123,
+  "cc4": 123,
+  "cc8": 123,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x13824_y8192_w512_h512-instancemask.tif",
+  "n": 116,
+  "cc4": 116,
+  "cc8": 116,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x13824_y9728_w512_h512-instancemask.tif",
+  "n": 111,
+  "cc4": 111,
+  "cc8": 111,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x14336_y10240_w512_h512-instancemask.tif",
+  "n": 115,
+  "cc4": 115,
+  "cc8": 115,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x14336_y10752_w512_h512-instancemask.tif",
+  "n": 125,
+  "cc4": 125,
+  "cc8": 125,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x14336_y12288_w512_h512-instancemask.tif",
+  "n": 129,
+  "cc4": 129,
+  "cc8": 129,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x14336_y13824_w512_h512-instancemask.tif",
+  "n": 142,
+  "cc4": 142,
+  "cc8": 141,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__UK799995432_T6-x14336_y8704_w512_h512-instancemask.tif",
+  "n": 132,
+  "cc4": 132,
+  "cc8": 132,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x14336_y9216_w512_h512-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x14848_y10240_w512_h512-instancemask.tif",
+  "n": 45,
+  "cc4": 45,
+  "cc8": 45,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x14848_y9728_w512_h512-instancemask.tif",
+  "n": 45,
+  "cc4": 45,
+  "cc8": 45,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x6656_y10240_w512_h512-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x6656_y9728_w512_h512-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 35,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x7168_y10240_w512_h512-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 82,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x7168_y10752_w512_h512-instancemask.tif",
+  "n": 70,
+  "cc4": 70,
+  "cc8": 70,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x7168_y11264_w512_h512-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x7168_y8704_w512_h512-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x8192_y9216_w512_h512-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x8192_y9728_w512_h512-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__UK799995432_T6-x9216_y7680_w512_h512-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 78,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x10240_y14336_w512_h512-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 131,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x12288_y13824_w512_h512-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 101,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x13312_y10752_w512_h512-instancemask.tif",
+  "n": 170,
+  "cc4": 170,
+  "cc8": 170,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x13824_y10752_w512_h512-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x13824_y12288_w512_h512-instancemask.tif",
+  "n": 176,
+  "cc4": 176,
+  "cc8": 176,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x7680_y16896_w512_h512-instancemask.tif",
+  "n": 117,
+  "cc4": 117,
+  "cc8": 117,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x9216_y17408_w512_h512-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 75,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x9728_y13824_w512_h512-instancemask.tif",
+  "n": 124,
+  "cc4": 124,
+  "cc8": 124,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X5-x9728_y16896_w512_h512-instancemask.tif",
+  "n": 213,
+  "cc4": 213,
+  "cc8": 213,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X6-x10240_y14848_w512_h512-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X6-x10240_y9216_w512_h512-instancemask.tif",
+  "n": 135,
+  "cc4": 135,
+  "cc8": 135,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X6-x10752_y14848_w512_h512-instancemask.tif",
+  "n": 114,
+  "cc4": 114,
+  "cc8": 114,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X6-x11264_y8704_w512_h512-instancemask.tif",
+  "n": 178,
+  "cc4": 178,
+  "cc8": 177,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__W97727X7-x10240_y10240_w512_h512-instancemask.tif",
+  "n": 162,
+  "cc4": 162,
+  "cc8": 162,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x10240_y16384_w512_h512-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x10752_y10240_w512_h512-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 121,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x10752_y13312_w512_h512-instancemask.tif",
+  "n": 137,
+  "cc4": 137,
+  "cc8": 137,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x11776_y9216_w512_h512-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 106,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x14848_y10240_w512_h512-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 83,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x7680_y15872_w512_h512-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x8192_y15872_w512_h512-instancemask.tif",
+  "n": 119,
+  "cc4": 119,
+  "cc8": 119,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X7-x8192_y16384_w512_h512-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 49,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x10240_y11776_w512_h512-instancemask.tif",
+  "n": 124,
+  "cc4": 124,
+  "cc8": 124,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x10240_y7168_w512_h512-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x10752_y7168_w512_h512-instancemask.tif",
+  "n": 110,
+  "cc4": 110,
+  "cc8": 110,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x11264_y13312_w512_h512-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x11264_y7168_w512_h512-instancemask.tif",
+  "n": 126,
+  "cc4": 126,
+  "cc8": 126,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x13824_y7680_w512_h512-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 93,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x15360_y14848_w512_h512-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 127,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x8704_y7680_w512_h512-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 131,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97727X8-x9728_y11776_w512_h512-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97728Y3-x10752_y19968_w512_h512-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 69,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97728Y3-x7680_y19456_w512_h512-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97728Y3-x9728_y9216_w512_h512-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97933U4-x12411_y10500_w512_h512-instancemask.tif",
+  "n": 370,
+  "cc4": 370,
+  "cc8": 361,
+  "m8": 9,
+  "diag": 9
+ },
+ {
+  "f": "HE__W97933U4-x14715_y12825_w512_h512-instancemask.tif",
+  "n": 472,
+  "cc4": 472,
+  "cc8": 465,
+  "m8": 7,
+  "diag": 7
+ },
+ {
+  "f": "HE__W97937Z5-x15698_y14637_w512_h512-instancemask.tif",
+  "n": 374,
+  "cc4": 374,
+  "cc8": 372,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__W97937Z5-x18915_y4265_w512_h512-instancemask.tif",
+  "n": 505,
+  "cc4": 505,
+  "cc8": 499,
+  "m8": 6,
+  "diag": 6
+ },
+ {
+  "f": "HE__W97937Z5-x8253_y18750_w512_h512-instancemask.tif",
+  "n": 362,
+  "cc4": 362,
+  "cc8": 349,
+  "m8": 13,
+  "diag": 13
+ },
+ {
+  "f": "HE__W97938W4-x11819_y11407_w512_h512-instancemask.tif",
+  "n": 432,
+  "cc4": 432,
+  "cc8": 432,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97938W4-x6380_y13137_w512_h512-instancemask.tif",
+  "n": 459,
+  "cc4": 459,
+  "cc8": 440,
+  "m8": 19,
+  "diag": 19
+ },
+ {
+  "f": "HE__W97939U8-x12288_y10240_w512_h512-instancemask.tif",
+  "n": 104,
+  "cc4": 104,
+  "cc8": 104,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97939U8-x2560_y10240_w512_h512-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 64,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__W97939U8-x2560_y10752_w512_h512-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97939U8-x2560_y12288_w512_h512-instancemask.tif",
+  "n": 32,
+  "cc4": 32,
+  "cc8": 32,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97939U8-x8704_y13824_w512_h512-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 101,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943W4-x11105_y14443_w512_h512-instancemask.tif",
+  "n": 197,
+  "cc4": 197,
+  "cc8": 197,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943W4-x15488_y8778_w512_h512-instancemask.tif",
+  "n": 282,
+  "cc4": 282,
+  "cc8": 282,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943W5-x10240_y16896_w512_h512-instancemask.tif",
+  "n": 119,
+  "cc4": 119,
+  "cc8": 119,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943W5-x15360_y16384_w512_h512-instancemask.tif",
+  "n": 89,
+  "cc4": 89,
+  "cc8": 89,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943W5-x16384_y15360_w512_h512-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943W5-x9216_y15872_w512_h512-instancemask.tif",
+  "n": 90,
+  "cc4": 90,
+  "cc8": 90,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943W8-x14336_y11264_w512_h512-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943X3-x13824_y17408_w512_h512-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 102,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943X3-x16896_y18432_w512_h512-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 84,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__W97943X3-x17920_y16896_w512_h512-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 82,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__W97943X3-x17920_y17408_w512_h512-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 61,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__X97466X7-x12184_y11681_w512_h512-instancemask.tif",
+  "n": 616,
+  "cc4": 616,
+  "cc8": 616,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97655Y7-x10240_y10752_w512_h512-instancemask.tif",
+  "n": 15,
+  "cc4": 15,
+  "cc8": 15,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97655Y7-x10752_y11264_w512_h512-instancemask.tif",
+  "n": 18,
+  "cc4": 18,
+  "cc8": 18,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97655Y7-x9216_y11264_w512_h512-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97655Y7-x9728_y11776_w512_h512-instancemask.tif",
+  "n": 27,
+  "cc4": 27,
+  "cc8": 27,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97655Y7-x9728_y12288_w512_h512-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z3-x14630_y11298_w512_h512-instancemask.tif",
+  "n": 110,
+  "cc4": 110,
+  "cc8": 110,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z3-x16882_y20326_w512_h512-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 131,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z3-x16918_y20842_w512_h512-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z3-x17024_y19696_w512_h512-instancemask.tif",
+  "n": 120,
+  "cc4": 120,
+  "cc8": 120,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x10240_y7168_w512_h512-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x10752_y7168_w512_h512-instancemask.tif",
+  "n": 70,
+  "cc4": 70,
+  "cc8": 70,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x11264_y6656_w512_h512-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x12288_y10752_w512_h512-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x12288_y11264_w512_h512-instancemask.tif",
+  "n": 30,
+  "cc4": 30,
+  "cc8": 30,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x12800_y11264_w512_h512-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x12800_y11776_w512_h512-instancemask.tif",
+  "n": 66,
+  "cc4": 66,
+  "cc8": 66,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x13312_y11264_w512_h512-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x13312_y11776_w512_h512-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 62,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__X97754Z6-x13312_y6144_w512_h512-instancemask.tif",
+  "n": 53,
+  "cc4": 53,
+  "cc8": 53,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x13824_y12800_w512_h512-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x13824_y13312_w512_h512-instancemask.tif",
+  "n": 48,
+  "cc4": 48,
+  "cc8": 48,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x17408_y10240_w512_h512-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x17920_y11776_w512_h512-instancemask.tif",
+  "n": 99,
+  "cc4": 99,
+  "cc8": 99,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z6-x19968_y6656_w512_h512-instancemask.tif",
+  "n": 130,
+  "cc4": 130,
+  "cc8": 130,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x10752_y8192_w512_h512-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x11264_y8192_w512_h512-instancemask.tif",
+  "n": 94,
+  "cc4": 94,
+  "cc8": 94,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x12288_y11776_w512_h512-instancemask.tif",
+  "n": 34,
+  "cc4": 34,
+  "cc8": 34,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x12800_y12288_w512_h512-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x12800_y12800_w512_h512-instancemask.tif",
+  "n": 18,
+  "cc4": 18,
+  "cc8": 18,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x13312_y12288_w512_h512-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 101,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x13312_y12800_w512_h512-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x13312_y7168_w512_h512-instancemask.tif",
+  "n": 30,
+  "cc4": 30,
+  "cc8": 30,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x13824_y12800_w512_h512-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 83,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__X97754Z7-x13824_y13312_w512_h512-instancemask.tif",
+  "n": 143,
+  "cc4": 143,
+  "cc8": 143,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x13824_y7168_w512_h512-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 75,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x14336_y14336_w512_h512-instancemask.tif",
+  "n": 103,
+  "cc4": 103,
+  "cc8": 103,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x14336_y7168_w512_h512-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x15872_y13312_w512_h512-instancemask.tif",
+  "n": 204,
+  "cc4": 204,
+  "cc8": 204,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x17920_y11264_w512_h512-instancemask.tif",
+  "n": 115,
+  "cc4": 115,
+  "cc8": 115,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x17920_y12800_w512_h512-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x17920_y7168_w512_h512-instancemask.tif",
+  "n": 132,
+  "cc4": 132,
+  "cc8": 132,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x19968_y11776_w512_h512-instancemask.tif",
+  "n": 119,
+  "cc4": 119,
+  "cc8": 119,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z7-x20480_y11264_w512_h512-instancemask.tif",
+  "n": 134,
+  "cc4": 134,
+  "cc8": 134,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x10752_y8704_w512_h512-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x10752_y9216_w512_h512-instancemask.tif",
+  "n": 42,
+  "cc4": 42,
+  "cc8": 42,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x11264_y9216_w512_h512-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x11264_y9728_w512_h512-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 73,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "HE__X97754Z8-x11776_y9216_w512_h512-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x12288_y10752_w512_h512-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 79,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__X97754Z8-x12288_y11264_w512_h512-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x15872_y8192_w512_h512-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x15872_y9728_w512_h512-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 83,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x17920_y8704_w512_h512-instancemask.tif",
+  "n": 97,
+  "cc4": 97,
+  "cc8": 97,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x8704_y5120_w512_h512-instancemask.tif",
+  "n": 92,
+  "cc4": 92,
+  "cc8": 92,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97754Z8-x9728_y4608_w512_h512-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 86,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97873Y6-x20992_y13312_w512_h512-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97873Y7-x10893_y9597_w512_h512-instancemask.tif",
+  "n": 180,
+  "cc4": 180,
+  "cc8": 180,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97873Y7-x13989_y20475_w512_h512-instancemask.tif",
+  "n": 96,
+  "cc4": 96,
+  "cc8": 96,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97873Y7-x16891_y11467_w512_h512-instancemask.tif",
+  "n": 320,
+  "cc4": 320,
+  "cc8": 320,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__X97873Y7-x5922_y15623_w512_h512-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Y98979X7-x14767_y17375_w512_h512-instancemask.tif",
+  "n": 398,
+  "cc4": 398,
+  "cc8": 398,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Y98979X7-x15054_y15838_w512_h512-instancemask.tif",
+  "n": 677,
+  "cc4": 677,
+  "cc8": 641,
+  "m8": 36,
+  "diag": 36
+ },
+ {
+  "f": "HE__Y98979X7-x17141_y12304_w512_h512-instancemask.tif",
+  "n": 529,
+  "cc4": 529,
+  "cc8": 529,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Y98979X7-x9111_y14934_w512_h512-instancemask.tif",
+  "n": 435,
+  "cc4": 435,
+  "cc8": 431,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "HE__Z97814W7-x15872_y15360_w512_h512-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 127,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W7-x8192_y13312_w512_h512-instancemask.tif",
+  "n": 124,
+  "cc4": 124,
+  "cc8": 124,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x11264_y7168_w512_h512-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x13824_y8192_w512_h512-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x13824_y8704_w512_h512-instancemask.tif",
+  "n": 89,
+  "cc4": 89,
+  "cc8": 89,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x14336_y12288_w512_h512-instancemask.tif",
+  "n": 118,
+  "cc4": 118,
+  "cc8": 118,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x14848_y10240_w512_h512-instancemask.tif",
+  "n": 108,
+  "cc4": 108,
+  "cc8": 107,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97814W8-x15360_y10240_w512_h512-instancemask.tif",
+  "n": 96,
+  "cc4": 96,
+  "cc8": 96,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x16896_y11264_w512_h512-instancemask.tif",
+  "n": 225,
+  "cc4": 225,
+  "cc8": 225,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x16896_y11776_w512_h512-instancemask.tif",
+  "n": 189,
+  "cc4": 189,
+  "cc8": 189,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x8192_y10240_w512_h512-instancemask.tif",
+  "n": 210,
+  "cc4": 210,
+  "cc8": 210,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x8192_y10752_w512_h512-instancemask.tif",
+  "n": 133,
+  "cc4": 133,
+  "cc8": 133,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x8192_y12800_w512_h512-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 121,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x8704_y10240_w512_h512-instancemask.tif",
+  "n": 137,
+  "cc4": 137,
+  "cc8": 137,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x8704_y9728_w512_h512-instancemask.tif",
+  "n": 151,
+  "cc4": 151,
+  "cc8": 151,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x9216_y9728_w512_h512-instancemask.tif",
+  "n": 135,
+  "cc4": 135,
+  "cc8": 135,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814W8-x9728_y7168_w512_h512-instancemask.tif",
+  "n": 112,
+  "cc4": 112,
+  "cc8": 112,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x10240_y6656_w512_h512-instancemask.tif",
+  "n": 120,
+  "cc4": 120,
+  "cc8": 120,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x11264_y15872_w512_h512-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x11776_y15872_w512_h512-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x13824_y15360_w512_h512-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x15360_y14848_w512_h512-instancemask.tif",
+  "n": 97,
+  "cc4": 97,
+  "cc8": 97,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x16896_y15872_w512_h512-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x17408_y15872_w512_h512-instancemask.tif",
+  "n": 123,
+  "cc4": 123,
+  "cc8": 123,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x17920_y12800_w512_h512-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 121,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x17920_y14848_w512_h512-instancemask.tif",
+  "n": 146,
+  "cc4": 146,
+  "cc8": 146,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x17920_y16384_w512_h512-instancemask.tif",
+  "n": 171,
+  "cc4": 171,
+  "cc8": 171,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x18432_y13824_w512_h512-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x8192_y8192_w512_h512-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x8192_y8704_w512_h512-instancemask.tif",
+  "n": 119,
+  "cc4": 119,
+  "cc8": 119,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x8704_y7680_w512_h512-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814X7-x9216_y7168_w512_h512-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x10240_y19456_w512_h512-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 80,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x10240_y20992_w512_h512-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x10752_y20992_w512_h512-instancemask.tif",
+  "n": 70,
+  "cc4": 70,
+  "cc8": 70,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x11776_y18432_w512_h512-instancemask.tif",
+  "n": 119,
+  "cc4": 119,
+  "cc8": 119,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x11776_y21504_w512_h512-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x12288_y17920_w512_h512-instancemask.tif",
+  "n": 111,
+  "cc4": 111,
+  "cc8": 111,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x12288_y21504_w512_h512-instancemask.tif",
+  "n": 120,
+  "cc4": 120,
+  "cc8": 120,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x12800_y10752_w512_h512-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x12800_y22016_w512_h512-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x13312_y16896_w512_h512-instancemask.tif",
+  "n": 111,
+  "cc4": 111,
+  "cc8": 111,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x13312_y21504_w512_h512-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x13824_y16384_w512_h512-instancemask.tif",
+  "n": 115,
+  "cc4": 115,
+  "cc8": 115,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x14336_y10752_w512_h512-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 35,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x16896_y15360_w512_h512-instancemask.tif",
+  "n": 92,
+  "cc4": 92,
+  "cc8": 92,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x18432_y16896_w512_h512-instancemask.tif",
+  "n": 92,
+  "cc4": 92,
+  "cc8": 92,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y3-x21504_y15360_w512_h512-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x12288_y17920_w512_h512-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 71,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x12800_y18432_w512_h512-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 131,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x14336_y18944_w512_h512-instancemask.tif",
+  "n": 190,
+  "cc4": 190,
+  "cc8": 190,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x15360_y16896_w512_h512-instancemask.tif",
+  "n": 154,
+  "cc4": 154,
+  "cc8": 154,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x15360_y18432_w512_h512-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 148,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x15872_y17408_w512_h512-instancemask.tif",
+  "n": 132,
+  "cc4": 132,
+  "cc8": 132,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x15872_y17920_w512_h512-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 101,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x16384_y17408_w512_h512-instancemask.tif",
+  "n": 135,
+  "cc4": 135,
+  "cc8": 135,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x16896_y16896_w512_h512-instancemask.tif",
+  "n": 142,
+  "cc4": 142,
+  "cc8": 142,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x17408_y16384_w512_h512-instancemask.tif",
+  "n": 126,
+  "cc4": 126,
+  "cc8": 126,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x17920_y15872_w512_h512-instancemask.tif",
+  "n": 104,
+  "cc4": 104,
+  "cc8": 104,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x18944_y15360_w512_h512-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y5-x19456_y15360_w512_h512-instancemask.tif",
+  "n": 109,
+  "cc4": 109,
+  "cc8": 109,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y7-x13442_y17770_w512_h512-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 101,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y7-x14316_y19662_w512_h512-instancemask.tif",
+  "n": 207,
+  "cc4": 207,
+  "cc8": 207,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97814Y7-x6968_y16974_w512_h512-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 85,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97814Y7-x8575_y13821_w512_h512-instancemask.tif",
+  "n": 264,
+  "cc4": 264,
+  "cc8": 264,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x10184_y6620_w512_h512-instancemask.tif",
+  "n": 264,
+  "cc4": 264,
+  "cc8": 264,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x10240_y8192_w512_h512-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 69,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x10752_y8192_w512_h512-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x11776_y11776_w512_h512-instancemask.tif",
+  "n": 70,
+  "cc4": 70,
+  "cc8": 68,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x11776_y12288_w512_h512-instancemask.tif",
+  "n": 142,
+  "cc4": 142,
+  "cc8": 141,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x11776_y16384_w512_h512-instancemask.tif",
+  "n": 122,
+  "cc4": 122,
+  "cc8": 122,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x11776_y5632_w512_h512-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 103,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "HE__Z97914W6-x12288_y16384_w512_h512-instancemask.tif",
+  "n": 118,
+  "cc4": 118,
+  "cc8": 118,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x12288_y8192_w512_h512-instancemask.tif",
+  "n": 128,
+  "cc4": 128,
+  "cc8": 128,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x12800_y13312_w512_h512-instancemask.tif",
+  "n": 165,
+  "cc4": 165,
+  "cc8": 163,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x12800_y15872_w512_h512-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x12800_y6144_w512_h512-instancemask.tif",
+  "n": 102,
+  "cc4": 102,
+  "cc8": 100,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x13262_y11266_w512_h512-instancemask.tif",
+  "n": 207,
+  "cc4": 207,
+  "cc8": 207,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x13312_y6656_w512_h512-instancemask.tif",
+  "n": 149,
+  "cc4": 149,
+  "cc8": 149,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x14268_y13472_w512_h512-instancemask.tif",
+  "n": 356,
+  "cc4": 356,
+  "cc8": 332,
+  "m8": 24,
+  "diag": 24
+ },
+ {
+  "f": "HE__Z97914W6-x14336_y12800_w512_h512-instancemask.tif",
+  "n": 227,
+  "cc4": 227,
+  "cc8": 227,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x14336_y7680_w512_h512-instancemask.tif",
+  "n": 116,
+  "cc4": 116,
+  "cc8": 116,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x14848_y14336_w512_h512-instancemask.tif",
+  "n": 231,
+  "cc4": 231,
+  "cc8": 231,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x15872_y9728_w512_h512-instancemask.tif",
+  "n": 98,
+  "cc4": 98,
+  "cc8": 97,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x16896_y11776_w512_h512-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x16896_y12288_w512_h512-instancemask.tif",
+  "n": 188,
+  "cc4": 188,
+  "cc8": 188,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x16896_y14848_w512_h512-instancemask.tif",
+  "n": 177,
+  "cc4": 177,
+  "cc8": 177,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x4452_y12794_w512_h512-instancemask.tif",
+  "n": 128,
+  "cc4": 128,
+  "cc8": 127,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x5632_y12288_w512_h512-instancemask.tif",
+  "n": 45,
+  "cc4": 45,
+  "cc8": 45,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x6144_y15360_w512_h512-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 125,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x6144_y16384_w512_h512-instancemask.tif",
+  "n": 143,
+  "cc4": 143,
+  "cc8": 139,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "HE__Z97914W6-x6144_y16896_w512_h512-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 83,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x6144_y8704_w512_h512-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 100,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x6144_y9216_w512_h512-instancemask.tif",
+  "n": 165,
+  "cc4": 165,
+  "cc8": 163,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x6144_y9728_w512_h512-instancemask.tif",
+  "n": 184,
+  "cc4": 184,
+  "cc8": 183,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x6656_y13824_w512_h512-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 89,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x6656_y14336_w512_h512-instancemask.tif",
+  "n": 124,
+  "cc4": 124,
+  "cc8": 123,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x6656_y14848_w512_h512-instancemask.tif",
+  "n": 125,
+  "cc4": 125,
+  "cc8": 123,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x6656_y15360_w512_h512-instancemask.tif",
+  "n": 176,
+  "cc4": 176,
+  "cc8": 175,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x6656_y15872_w512_h512-instancemask.tif",
+  "n": 267,
+  "cc4": 267,
+  "cc8": 267,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x6656_y16384_w512_h512-instancemask.tif",
+  "n": 160,
+  "cc4": 160,
+  "cc8": 159,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x6656_y16896_w512_h512-instancemask.tif",
+  "n": 161,
+  "cc4": 161,
+  "cc8": 161,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x7168_y14336_w512_h512-instancemask.tif",
+  "n": 116,
+  "cc4": 116,
+  "cc8": 114,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W6-x7168_y6144_w512_h512-instancemask.tif",
+  "n": 100,
+  "cc4": 100,
+  "cc8": 100,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x7168_y7680_w512_h512-instancemask.tif",
+  "n": 120,
+  "cc4": 120,
+  "cc8": 120,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x7168_y8192_w512_h512-instancemask.tif",
+  "n": 122,
+  "cc4": 122,
+  "cc8": 122,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x7168_y8704_w512_h512-instancemask.tif",
+  "n": 115,
+  "cc4": 115,
+  "cc8": 115,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x7680_y15360_w512_h512-instancemask.tif",
+  "n": 130,
+  "cc4": 130,
+  "cc8": 129,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x7680_y16384_w512_h512-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 131,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x7680_y16896_w512_h512-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 80,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x8192_y15872_w512_h512-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x8704_y11776_w512_h512-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 105,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x8746_y10566_w512_h512-instancemask.tif",
+  "n": 262,
+  "cc4": 262,
+  "cc8": 262,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x9216_y11776_w512_h512-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 148,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x9216_y16896_w512_h512-instancemask.tif",
+  "n": 115,
+  "cc4": 115,
+  "cc8": 115,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x9216_y5632_w512_h512-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 118,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "HE__Z97914W6-x9216_y8192_w512_h512-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x9728_y15360_w512_h512-instancemask.tif",
+  "n": 98,
+  "cc4": 98,
+  "cc8": 98,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x9728_y15872_w512_h512-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 131,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W6-x9728_y8704_w512_h512-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 82,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "HE__Z97914W6-x9728_y9728_w512_h512-instancemask.tif",
+  "n": 130,
+  "cc4": 130,
+  "cc8": 129,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W6-x9794_y8386_w512_h512-instancemask.tif",
+  "n": 486,
+  "cc4": 486,
+  "cc8": 426,
+  "m8": 60,
+  "diag": 60
+ },
+ {
+  "f": "HE__Z97914W7-x10240_y5632_w512_h512-instancemask.tif",
+  "n": 124,
+  "cc4": 124,
+  "cc8": 124,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W7-x10240_y6144_w512_h512-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 92,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W7-x10240_y6656_w512_h512-instancemask.tif",
+  "n": 116,
+  "cc4": 116,
+  "cc8": 116,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W7-x10240_y7168_w512_h512-instancemask.tif",
+  "n": 149,
+  "cc4": 149,
+  "cc8": 149,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W7-x10240_y7680_w512_h512-instancemask.tif",
+  "n": 145,
+  "cc4": 145,
+  "cc8": 144,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W7-x11776_y15872_w512_h512-instancemask.tif",
+  "n": 156,
+  "cc4": 156,
+  "cc8": 156,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W7-x13312_y11264_w512_h512-instancemask.tif",
+  "n": 152,
+  "cc4": 152,
+  "cc8": 151,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W7-x16384_y13824_w512_h512-instancemask.tif",
+  "n": 272,
+  "cc4": 272,
+  "cc8": 272,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W7-x17920_y9728_w512_h512-instancemask.tif",
+  "n": 156,
+  "cc4": 156,
+  "cc8": 151,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "HE__Z97914W7-x9216_y9728_w512_h512-instancemask.tif",
+  "n": 168,
+  "cc4": 168,
+  "cc8": 162,
+  "m8": 6,
+  "diag": 6
+ },
+ {
+  "f": "HE__Z97914W7-x9728_y12800_w512_h512-instancemask.tif",
+  "n": 116,
+  "cc4": 116,
+  "cc8": 115,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W7-x9728_y5632_w512_h512-instancemask.tif",
+  "n": 111,
+  "cc4": 111,
+  "cc8": 110,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "HE__Z97914W7-x9728_y6144_w512_h512-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 145,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "HE__Z97914W7-x9728_y9216_w512_h512-instancemask.tif",
+  "n": 146,
+  "cc4": 146,
+  "cc8": 146,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "HE__Z97914W7-x9728_y9728_w512_h512-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 104,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "HE__Z97914W8-x11526_y13815_w512_h512-instancemask.tif",
+  "n": 349,
+  "cc4": 349,
+  "cc8": 302,
+  "m8": 47,
+  "diag": 47
+ },
+ {
+  "f": "HE__Z97914W8-x14270_y11858_w512_h512-instancemask.tif",
+  "n": 470,
+  "cc4": 470,
+  "cc8": 439,
+  "m8": 31,
+  "diag": 31
+ },
+ {
+  "f": "mIF__X98655X5-x10240_y15360_w256_h256-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x10496_y14592_w256_h256-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 79,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "mIF__X98655X5-x10496_y15360_w256_h256-instancemask.tif",
+  "n": 88,
+  "cc4": 88,
+  "cc8": 88,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x10496_y16896_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 57,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "mIF__X98655X5-x10731_y17602_w256_h256-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x10752_y15616_w256_h256-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x10752_y15872_w256_h256-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 69,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "mIF__X98655X5-x10752_y17664_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 50,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x10752_y17920_w256_h256-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 53,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x11008_y15104_w256_h256-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x11776_y14592_w256_h256-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 53,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x12032_y17408_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 39,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x12288_y14080_w256_h256-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x12288_y17408_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x12288_y17920_w256_h256-instancemask.tif",
+  "n": 53,
+  "cc4": 53,
+  "cc8": 52,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x12800_y9728_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 56,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x13312_y9216_w256_h256-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 84,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x13312_y9472_w256_h256-instancemask.tif",
+  "n": 103,
+  "cc4": 103,
+  "cc8": 103,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x13515_y8897_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x13568_y11008_w256_h256-instancemask.tif",
+  "n": 66,
+  "cc4": 66,
+  "cc8": 65,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x14848_y15616_w256_h256-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 64,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "mIF__X98655X5-x14848_y15872_w256_h256-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x16086_y11228_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x17152_y13568_w256_h256-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x7680_y18688_w256_h256-instancemask.tif",
+  "n": 48,
+  "cc4": 48,
+  "cc8": 48,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x7936_y18944_w256_h256-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x7936_y19200_w256_h256-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 71,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "mIF__X98655X5-x7936_y19456_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x8192_y18944_w256_h256-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x8704_y17408_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 62,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x8704_y17664_w256_h256-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 91,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "mIF__X98655X5-x8704_y17920_w256_h256-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x8960_y17408_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x8960_y17664_w256_h256-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 57,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x8960_y17920_w256_h256-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 71,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x8960_y18432_w256_h256-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 68,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9216_y15872_w256_h256-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9216_y16640_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9216_y18176_w256_h256-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 69,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9472_y16896_w256_h256-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9472_y17920_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9728_y17664_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9728_y18176_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__X98655X5-x9984_y16384_w256_h256-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 48,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__X98655X5-x9984_y16896_w256_h256-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__Z99997Z8-x20224_y17408_w256_h256-instancemask.tif",
+  "n": 285,
+  "cc4": 285,
+  "cc8": 284,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__Z99997Z8-x21504_y14848_w256_h256-instancemask.tif",
+  "n": 295,
+  "cc4": 295,
+  "cc8": 295,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__Z99998Z8-x10496_y8192_w256_h256-instancemask.tif",
+  "n": 230,
+  "cc4": 230,
+  "cc8": 230,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__Z99998Z8-x11520_y13056_w256_h256-instancemask.tif",
+  "n": 270,
+  "cc4": 270,
+  "cc8": 270,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__Z99999Y8-x13824_y11008_w256_h256-instancemask.tif",
+  "n": 157,
+  "cc4": 157,
+  "cc8": 157,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__Z99999Y8-x13824_y11520_w256_h256-instancemask.tif",
+  "n": 215,
+  "cc4": 215,
+  "cc8": 215,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__Z99999Y8-x14080_y11520_w256_h256-instancemask.tif",
+  "n": 211,
+  "cc4": 211,
+  "cc8": 210,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__Z99999Z8-x11776_y14848_w256_h256-instancemask.tif",
+  "n": 234,
+  "cc4": 234,
+  "cc8": 231,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "mIF__Z99999Z8-x12032_y14336_w256_h256-instancemask.tif",
+  "n": 264,
+  "cc4": 264,
+  "cc8": 261,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "mIF__Z99999Z8-x7936_y14080_w256_h256-instancemask.tif",
+  "n": 390,
+  "cc4": 390,
+  "cc8": 389,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__Z99999Z8-x9216_y13312_w256_h256-instancemask.tif",
+  "n": 350,
+  "cc4": 350,
+  "cc8": 349,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "mIF__ZU511-x10077_y11316_w256_h256-instancemask.tif",
+  "n": 37,
+  "cc4": 37,
+  "cc8": 37,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__ZU511-x11085_y11187_w256_h256-instancemask.tif",
+  "n": 35,
+  "cc4": 35,
+  "cc8": 35,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__ZU511-x14328_y5880_w256_h256-instancemask.tif",
+  "n": 25,
+  "cc4": 25,
+  "cc8": 25,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "mIF__ZU511-x16457_y17527_w256_h256-instancemask.tif",
+  "n": 24,
+  "cc4": 24,
+  "cc8": 24,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799998926YI_Y8-x6917_y21587_w256_h256-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799998926YI_Y8-x6917_y21843_w256_h256-instancemask.tif",
+  "n": 117,
+  "cc4": 117,
+  "cc8": 117,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799998926YI_Y8-x7173_y21587_w256_h256-instancemask.tif",
+  "n": 113,
+  "cc4": 113,
+  "cc8": 113,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799998926YI_Y8-x7173_y21843_w256_h256-instancemask.tif",
+  "n": 110,
+  "cc4": 110,
+  "cc8": 110,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999089GI_U8-x14385_y9256_w256_h256-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 121,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999089GI_U8-x14385_y9512_w256_h256-instancemask.tif",
+  "n": 112,
+  "cc4": 112,
+  "cc8": 112,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999089GI_U8-x14641_y9256_w256_h256-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 148,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999089GI_U8-x14641_y9512_w256_h256-instancemask.tif",
+  "n": 153,
+  "cc4": 153,
+  "cc8": 153,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x15016_y15492_w256_h256-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x15016_y15748_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x15272_y15492_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x15272_y15748_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x17613_y13909_w256_h256-instancemask.tif",
+  "n": 88,
+  "cc4": 88,
+  "cc8": 88,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x17613_y14165_w256_h256-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x17869_y13909_w256_h256-instancemask.tif",
+  "n": 107,
+  "cc4": 107,
+  "cc8": 107,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999164YO_W4-x17869_y14165_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999238YI_V8-x14382_y13178_w256_h256-instancemask.tif",
+  "n": 114,
+  "cc4": 114,
+  "cc8": 114,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999238YI_V8-x14382_y13434_w256_h256-instancemask.tif",
+  "n": 193,
+  "cc4": 193,
+  "cc8": 193,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999238YI_V8-x14638_y13178_w256_h256-instancemask.tif",
+  "n": 119,
+  "cc4": 119,
+  "cc8": 119,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999238YI_V8-x14638_y13434_w256_h256-instancemask.tif",
+  "n": 162,
+  "cc4": 162,
+  "cc8": 162,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999240YI_U4-x12235_y8957_w256_h256-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999240YI_U4-x12235_y9213_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999240YI_U4-x12491_y8957_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999240YI_U4-x12491_y9213_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999241YI_U5-x13606_y5243_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999241YI_U5-x13606_y5499_w256_h256-instancemask.tif",
+  "n": 139,
+  "cc4": 139,
+  "cc8": 139,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999241YI_U5-x13862_y5243_w256_h256-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 86,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999241YI_U5-x13862_y5499_w256_h256-instancemask.tif",
+  "n": 153,
+  "cc4": 153,
+  "cc8": 153,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999244YI_U5-x10202_y15315_w256_h256-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999244YI_U5-x10202_y15571_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 61,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999244YI_U5-x10458_y15315_w256_h256-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999244YI_U5-x10458_y15571_w256_h256-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 66,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x15097_y2897_w256_h256-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 49,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x15097_y3153_w256_h256-instancemask.tif",
+  "n": 36,
+  "cc4": 36,
+  "cc8": 36,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x15353_y2897_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x15353_y3153_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x4336_y11545_w256_h256-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x4336_y11801_w256_h256-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x4592_y11545_w256_h256-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x4592_y11801_w256_h256-instancemask.tif",
+  "n": 96,
+  "cc4": 96,
+  "cc8": 96,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x4941_y13493_w256_h256-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x4941_y13749_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x5197_y13493_w256_h256-instancemask.tif",
+  "n": 46,
+  "cc4": 46,
+  "cc8": 46,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999269YO_X8-x5197_y13749_w256_h256-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999451GI_V6-x13228_y4095_w256_h256-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999451GI_V6-x13228_y4351_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999451GI_V6-x13484_y4095_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999451GI_V6-x13484_y4351_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999455GI_W7-x8065_y12660_w256_h256-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999455GI_W7-x8065_y12916_w256_h256-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999455GI_W7-x8321_y12660_w256_h256-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999455GI_W7-x8321_y12916_w256_h256-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 75,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x11983_y2259_w256_h256-instancemask.tif",
+  "n": 34,
+  "cc4": 34,
+  "cc8": 34,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x11983_y2515_w256_h256-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x12239_y2259_w256_h256-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 64,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x12239_y2515_w256_h256-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x9604_y3552_w256_h256-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 49,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x9604_y3808_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x9860_y3552_w256_h256-instancemask.tif",
+  "n": 27,
+  "cc4": 27,
+  "cc8": 27,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999464GI_V4-x9860_y3808_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999623YI_X5-x15586_y7574_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999623YI_X5-x15586_y7830_w256_h256-instancemask.tif",
+  "n": 40,
+  "cc4": 40,
+  "cc8": 40,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999623YI_X5-x15842_y7574_w256_h256-instancemask.tif",
+  "n": 48,
+  "cc4": 48,
+  "cc8": 48,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999623YI_X5-x15842_y7830_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999843GI_Y4-x19127_y14258_w256_h256-instancemask.tif",
+  "n": 31,
+  "cc4": 31,
+  "cc8": 31,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999843GI_Y4-x19127_y14514_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999843GI_Y4-x19383_y14258_w256_h256-instancemask.tif",
+  "n": 24,
+  "cc4": 24,
+  "cc8": 24,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999843GI_Y4-x19383_y14514_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x6488_y8785_w256_h256-instancemask.tif",
+  "n": 109,
+  "cc4": 109,
+  "cc8": 109,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x6488_y9041_w256_h256-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x6744_y8785_w256_h256-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x6744_y9041_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x6890_y17809_w256_h256-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 71,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x6890_y18065_w256_h256-instancemask.tif",
+  "n": 50,
+  "cc4": 50,
+  "cc8": 50,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x7146_y17809_w256_h256-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8-x7146_y18065_w256_h256-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_27_69-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 86,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_27_72-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 64,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_28_68-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 80,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_28_71-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_28_73-instancemask.tif",
+  "n": 49,
+  "cc4": 49,
+  "cc8": 49,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_66-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_67-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_68-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 78,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_69-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 71,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_70-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_71-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 69,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_72-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 63,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_29_73-instancemask.tif",
+  "n": 66,
+  "cc4": 66,
+  "cc8": 64,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_33_65-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 50,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_33_66-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 62,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_33_67-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 79,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_33_68-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_34_62-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 77,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_34_64-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_34_65-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_34_66-instancemask.tif",
+  "n": 70,
+  "cc4": 70,
+  "cc8": 70,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_34_67-instancemask.tif",
+  "n": 67,
+  "cc4": 67,
+  "cc8": 67,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_58-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_59-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 59,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_60-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 71,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_61-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 80,
+  "m8": 2,
+  "diag": 2
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_62-instancemask.tif",
+  "n": 68,
+  "cc4": 68,
+  "cc8": 67,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_63-instancemask.tif",
+  "n": 64,
+  "cc4": 64,
+  "cc8": 64,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_64-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_65-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 73,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_35_66-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 82,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_57-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 56,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_58-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_59-instancemask.tif",
+  "n": 107,
+  "cc4": 107,
+  "cc8": 107,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_60-instancemask.tif",
+  "n": 97,
+  "cc4": 97,
+  "cc8": 97,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_61-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 70,
+  "m8": 8,
+  "diag": 8
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_62-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_63-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 106,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_36_64-instancemask.tif",
+  "n": 100,
+  "cc4": 100,
+  "cc8": 100,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_37_56-instancemask.tif",
+  "n": 79,
+  "cc4": 79,
+  "cc8": 79,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_37_57-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_37_58-instancemask.tif",
+  "n": 115,
+  "cc4": 115,
+  "cc8": 115,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_37_59-instancemask.tif",
+  "n": 96,
+  "cc4": 96,
+  "cc8": 96,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_37_63-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 93,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_38_72-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_38_73-instancemask.tif",
+  "n": 127,
+  "cc4": 127,
+  "cc8": 127,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_38_74-instancemask.tif",
+  "n": 139,
+  "cc4": 139,
+  "cc8": 138,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_39_54-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_39_55-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_39_56-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 78,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_39_57-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 75,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_39_58-instancemask.tif",
+  "n": 88,
+  "cc4": 88,
+  "cc8": 88,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_39_59-instancemask.tif",
+  "n": 69,
+  "cc4": 69,
+  "cc8": 69,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_39_60-instancemask.tif",
+  "n": 95,
+  "cc4": 95,
+  "cc8": 95,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_41_55-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 101,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_41_58-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 86,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_41_59-instancemask.tif",
+  "n": 98,
+  "cc4": 98,
+  "cc8": 98,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_42_53-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_42_54-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_42_70-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_43_52-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 73,
+  "m8": 7,
+  "diag": 7
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_43_53-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 69,
+  "m8": 6,
+  "diag": 6
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_44_52-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 74,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_44_53-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 67,
+  "m8": 6,
+  "diag": 6
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_50_50-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 64,
+  "m8": 13,
+  "diag": 13
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_50_51-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_50_52-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_50_53-instancemask.tif",
+  "n": 89,
+  "cc4": 89,
+  "cc8": 78,
+  "m8": 11,
+  "diag": 11
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_50_54-instancemask.tif",
+  "n": 110,
+  "cc4": 110,
+  "cc8": 99,
+  "m8": 11,
+  "diag": 11
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_53_50-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 83,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_59_49-instancemask.tif",
+  "n": 88,
+  "cc4": 88,
+  "cc8": 82,
+  "m8": 6,
+  "diag": 6
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_59_51-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_59_52-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 80,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_59_53-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 66,
+  "m8": 10,
+  "diag": 10
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_60_82-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 61,
+  "m8": 11,
+  "diag": 11
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_61_51-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 74,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_64_74-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 78,
+  "m8": 8,
+  "diag": 8
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_65_57-instancemask.tif",
+  "n": 74,
+  "cc4": 74,
+  "cc8": 71,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_65_58-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 70,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_67_64-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 72,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_63-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 86,
+  "m8": 5,
+  "diag": 5
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_64-instancemask.tif",
+  "n": 82,
+  "cc4": 82,
+  "cc8": 70,
+  "m8": 12,
+  "diag": 12
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_65-instancemask.tif",
+  "n": 88,
+  "cc4": 88,
+  "cc8": 88,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_66-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_67-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 71,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_69-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_70-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 80,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_71-instancemask.tif",
+  "n": 125,
+  "cc4": 125,
+  "cc8": 125,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_68_73-instancemask.tif",
+  "n": 133,
+  "cc4": 133,
+  "cc8": 133,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_70_67-instancemask.tif",
+  "n": 76,
+  "cc4": 76,
+  "cc8": 76,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_70_68-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_70_69-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 86,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_70_70-instancemask.tif",
+  "n": 72,
+  "cc4": 72,
+  "cc8": 72,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_70_71-instancemask.tif",
+  "n": 84,
+  "cc4": 84,
+  "cc8": 84,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_70_72-instancemask.tif",
+  "n": 85,
+  "cc4": 85,
+  "cc8": 85,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_72_71-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_72_72-instancemask.tif",
+  "n": 83,
+  "cc4": 83,
+  "cc8": 83,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_73_67-instancemask.tif",
+  "n": 105,
+  "cc4": 105,
+  "cc8": 105,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_73_68-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999864GO_W8_73_69-instancemask.tif",
+  "n": 87,
+  "cc4": 87,
+  "cc8": 87,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999876GO_V8-x8075_y16231_w256_h256-instancemask.tif",
+  "n": 233,
+  "cc4": 233,
+  "cc8": 233,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999876GO_V8-x8075_y16487_w256_h256-instancemask.tif",
+  "n": 272,
+  "cc4": 272,
+  "cc8": 272,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999876GO_V8-x8331_y16231_w256_h256-instancemask.tif",
+  "n": 225,
+  "cc4": 225,
+  "cc8": 225,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__HH799999876GO_V8-x8331_y16487_w256_h256-instancemask.tif",
+  "n": 210,
+  "cc4": 210,
+  "cc8": 210,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98127U4-x10963_y8023_w256_h256-instancemask.tif",
+  "n": 130,
+  "cc4": 130,
+  "cc8": 130,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98127U4-x10963_y8279_w256_h256-instancemask.tif",
+  "n": 131,
+  "cc4": 131,
+  "cc8": 131,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98127U4-x11219_y8023_w256_h256-instancemask.tif",
+  "n": 180,
+  "cc4": 180,
+  "cc8": 180,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98127U4-x11219_y8279_w256_h256-instancemask.tif",
+  "n": 139,
+  "cc4": 139,
+  "cc8": 139,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x10862_y7824_w256_h256-instancemask.tif",
+  "n": 52,
+  "cc4": 52,
+  "cc8": 52,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x10862_y8080_w256_h256-instancemask.tif",
+  "n": 33,
+  "cc4": 33,
+  "cc8": 33,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x11118_y7824_w256_h256-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x11118_y8080_w256_h256-instancemask.tif",
+  "n": 44,
+  "cc4": 44,
+  "cc8": 44,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x12823_y14227_w256_h256-instancemask.tif",
+  "n": 130,
+  "cc4": 130,
+  "cc8": 130,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x12823_y14483_w256_h256-instancemask.tif",
+  "n": 130,
+  "cc4": 130,
+  "cc8": 130,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x13079_y14227_w256_h256-instancemask.tif",
+  "n": 124,
+  "cc4": 124,
+  "cc8": 124,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__W98432V3-x13079_y14483_w256_h256-instancemask.tif",
+  "n": 154,
+  "cc4": 154,
+  "cc8": 154,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98471Y3-x10169_y10227_w256_h256-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98471Y3-x10169_y10483_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98471Y3-x9913_y10227_w256_h256-instancemask.tif",
+  "n": 41,
+  "cc4": 41,
+  "cc8": 41,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98471Y3-x9913_y10483_w256_h256-instancemask.tif",
+  "n": 54,
+  "cc4": 54,
+  "cc8": 54,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x16883_y15021_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 60,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x16883_y15277_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x17139_y15021_w256_h256-instancemask.tif",
+  "n": 62,
+  "cc4": 62,
+  "cc8": 62,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x17139_y15277_w256_h256-instancemask.tif",
+  "n": 55,
+  "cc4": 55,
+  "cc8": 55,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x22687_y14505_w256_h256-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 71,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x22687_y14761_w256_h256-instancemask.tif",
+  "n": 73,
+  "cc4": 73,
+  "cc8": 73,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x22943_y14505_w256_h256-instancemask.tif",
+  "n": 78,
+  "cc4": 78,
+  "cc8": 78,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98659Z5-x22943_y14761_w256_h256-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10032_y11405_w256_h256-instancemask.tif",
+  "n": 164,
+  "cc4": 164,
+  "cc8": 164,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10032_y11661_w256_h256-instancemask.tif",
+  "n": 168,
+  "cc4": 168,
+  "cc8": 168,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10151_y9176_w256_h256-instancemask.tif",
+  "n": 159,
+  "cc4": 159,
+  "cc8": 159,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10151_y9432_w256_h256-instancemask.tif",
+  "n": 132,
+  "cc4": 132,
+  "cc8": 132,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10407_y9176_w256_h256-instancemask.tif",
+  "n": 113,
+  "cc4": 113,
+  "cc8": 113,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10407_y9432_w256_h256-instancemask.tif",
+  "n": 157,
+  "cc4": 157,
+  "cc8": 157,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10546_y10381_w256_h256-instancemask.tif",
+  "n": 287,
+  "cc4": 287,
+  "cc8": 287,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10546_y10637_w256_h256-instancemask.tif",
+  "n": 266,
+  "cc4": 266,
+  "cc8": 266,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10802_y10381_w256_h256-instancemask.tif",
+  "n": 240,
+  "cc4": 240,
+  "cc8": 240,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x10802_y10637_w256_h256-instancemask.tif",
+  "n": 242,
+  "cc4": 242,
+  "cc8": 242,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x9776_y11405_w256_h256-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 148,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__X98668W8-x9776_y11661_w256_h256-instancemask.tif",
+  "n": 148,
+  "cc4": 148,
+  "cc8": 148,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x8350_y5096_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x8350_y5352_w256_h256-instancemask.tif",
+  "n": 58,
+  "cc4": 58,
+  "cc8": 58,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x8606_y5096_w256_h256-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x8606_y5352_w256_h256-instancemask.tif",
+  "n": 56,
+  "cc4": 56,
+  "cc8": 56,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x9070_y11417_w256_h256-instancemask.tif",
+  "n": 43,
+  "cc4": 43,
+  "cc8": 43,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x9070_y11673_w256_h256-instancemask.tif",
+  "n": 107,
+  "cc4": 107,
+  "cc8": 107,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x9326_y11417_w256_h256-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U5-x9326_y11673_w256_h256-instancemask.tif",
+  "n": 104,
+  "cc4": 104,
+  "cc8": 104,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U6-x16387_y14478_w256_h256-instancemask.tif",
+  "n": 37,
+  "cc4": 37,
+  "cc8": 37,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U6-x16387_y14734_w256_h256-instancemask.tif",
+  "n": 38,
+  "cc4": 38,
+  "cc8": 38,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U6-x16643_y14478_w256_h256-instancemask.tif",
+  "n": 183,
+  "cc4": 183,
+  "cc8": 183,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U6-x16643_y14734_w256_h256-instancemask.tif",
+  "n": 101,
+  "cc4": 101,
+  "cc8": 101,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U6-x18342_y15188_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98386U6-x18342_y15444_w256_h256-instancemask.tif",
+  "n": 60,
+  "cc4": 60,
+  "cc8": 59,
+  "m8": 1,
+  "diag": 1
+ },
+ {
+  "f": "ssDNA__Y98386U6-x18598_y15188_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 47,
+  "m8": 4,
+  "diag": 4
+ },
+ {
+  "f": "ssDNA__Y98386U6-x18598_y15444_w256_h256-instancemask.tif",
+  "n": 57,
+  "cc4": 57,
+  "cc8": 57,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98397V8-x14530_y7678_w256_h256-instancemask.tif",
+  "n": 121,
+  "cc4": 121,
+  "cc8": 121,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98397V8-x14530_y7934_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98397V8-x14786_y7678_w256_h256-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98397V8-x14786_y7934_w256_h256-instancemask.tif",
+  "n": 125,
+  "cc4": 125,
+  "cc8": 125,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x13330_y11706_w256_h256-instancemask.tif",
+  "n": 42,
+  "cc4": 42,
+  "cc8": 42,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x13330_y11962_w256_h256-instancemask.tif",
+  "n": 53,
+  "cc4": 53,
+  "cc8": 50,
+  "m8": 3,
+  "diag": 3
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x13586_y11706_w256_h256-instancemask.tif",
+  "n": 14,
+  "cc4": 14,
+  "cc8": 14,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x13586_y11962_w256_h256-instancemask.tif",
+  "n": 36,
+  "cc4": 36,
+  "cc8": 36,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x19476_y5772_w256_h256-instancemask.tif",
+  "n": 61,
+  "cc4": 61,
+  "cc8": 61,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x19476_y6028_w256_h256-instancemask.tif",
+  "n": 77,
+  "cc4": 77,
+  "cc8": 77,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x19732_y5772_w256_h256-instancemask.tif",
+  "n": 86,
+  "cc4": 86,
+  "cc8": 86,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Y98987Z4-x19732_y6028_w256_h256-instancemask.tif",
+  "n": 80,
+  "cc4": 80,
+  "cc8": 80,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x6997_y5678_w256_h256-instancemask.tif",
+  "n": 110,
+  "cc4": 110,
+  "cc8": 110,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x6997_y5934_w256_h256-instancemask.tif",
+  "n": 230,
+  "cc4": 230,
+  "cc8": 230,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x7253_y5678_w256_h256-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 106,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x7253_y5934_w256_h256-instancemask.tif",
+  "n": 184,
+  "cc4": 184,
+  "cc8": 184,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x8351_y6463_w256_h256-instancemask.tif",
+  "n": 112,
+  "cc4": 112,
+  "cc8": 112,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x8351_y6719_w256_h256-instancemask.tif",
+  "n": 47,
+  "cc4": 47,
+  "cc8": 47,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x8607_y6463_w256_h256-instancemask.tif",
+  "n": 158,
+  "cc4": 158,
+  "cc8": 158,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98103Z7-x8607_y6719_w256_h256-instancemask.tif",
+  "n": 91,
+  "cc4": 91,
+  "cc8": 91,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98105W5-x4114_y12237_w256_h256-instancemask.tif",
+  "n": 93,
+  "cc4": 93,
+  "cc8": 93,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98105W5-x4114_y12493_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98105W5-x4370_y12237_w256_h256-instancemask.tif",
+  "n": 59,
+  "cc4": 59,
+  "cc8": 59,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98105W5-x4370_y12493_w256_h256-instancemask.tif",
+  "n": 51,
+  "cc4": 51,
+  "cc8": 51,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x10024_y15352_w256_h256-instancemask.tif",
+  "n": 88,
+  "cc4": 88,
+  "cc8": 88,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x10024_y15608_w256_h256-instancemask.tif",
+  "n": 71,
+  "cc4": 71,
+  "cc8": 71,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15087_y11785_w256_h256-instancemask.tif",
+  "n": 118,
+  "cc4": 118,
+  "cc8": 118,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15087_y12041_w256_h256-instancemask.tif",
+  "n": 118,
+  "cc4": 118,
+  "cc8": 118,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15153_y13890_w256_h256-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15153_y14146_w256_h256-instancemask.tif",
+  "n": 63,
+  "cc4": 63,
+  "cc8": 63,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15343_y11785_w256_h256-instancemask.tif",
+  "n": 75,
+  "cc4": 75,
+  "cc8": 75,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15343_y12041_w256_h256-instancemask.tif",
+  "n": 139,
+  "cc4": 139,
+  "cc8": 139,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15409_y13890_w256_h256-instancemask.tif",
+  "n": 81,
+  "cc4": 81,
+  "cc8": 81,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x15409_y14146_w256_h256-instancemask.tif",
+  "n": 19,
+  "cc4": 19,
+  "cc8": 19,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x18158_y14410_w256_h256-instancemask.tif",
+  "n": 126,
+  "cc4": 126,
+  "cc8": 126,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x18158_y14666_w256_h256-instancemask.tif",
+  "n": 133,
+  "cc4": 133,
+  "cc8": 133,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x18414_y14410_w256_h256-instancemask.tif",
+  "n": 118,
+  "cc4": 118,
+  "cc8": 118,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x18414_y14666_w256_h256-instancemask.tif",
+  "n": 106,
+  "cc4": 106,
+  "cc8": 106,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x9649_y13636_w256_h256-instancemask.tif",
+  "n": 149,
+  "cc4": 149,
+  "cc8": 149,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x9649_y13892_w256_h256-instancemask.tif",
+  "n": 90,
+  "cc4": 90,
+  "cc8": 90,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x9768_y15352_w256_h256-instancemask.tif",
+  "n": 90,
+  "cc4": 90,
+  "cc8": 90,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x9768_y15608_w256_h256-instancemask.tif",
+  "n": 39,
+  "cc4": 39,
+  "cc8": 39,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x9905_y13636_w256_h256-instancemask.tif",
+  "n": 65,
+  "cc4": 65,
+  "cc8": 65,
+  "m8": 0,
+  "diag": 0
+ },
+ {
+  "f": "ssDNA__Z98801V5-x9905_y13892_w256_h256-instancemask.tif",
+  "n": 112,
+  "cc4": 112,
+  "cc8": 112,
+  "m8": 0,
+  "diag": 0
+ }
+]

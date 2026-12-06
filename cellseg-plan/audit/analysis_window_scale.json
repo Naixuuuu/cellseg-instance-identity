@@ -1,0 +1,167 @@
+{
+  "s1_k2": {
+    "stride": 1,
+    "k": 2,
+    "coverage_px": 2,
+    "n_valid_windows": 17958928,
+    "all_same_pct": 99.96448006250708,
+    "two_plus_pct": 0.03551993749292831,
+    "ambiguous_pct": 0.0,
+    "mean_distinct_instances": 1.0008066739841042,
+    "max_distinct": 4
+  },
+  "s1_k3": {
+    "stride": 1,
+    "k": 3,
+    "coverage_px": 3,
+    "n_valid_windows": 15058800,
+    "all_same_pct": 99.95957845246633,
+    "two_plus_pct": 0.04042154753366802,
+    "ambiguous_pct": 0.0,
+    "mean_distinct_instances": 1.0017009987515606,
+    "max_distinct": 9
+  },
+  "s1_k4": {
+    "stride": 1,
+    "k": 4,
+    "coverage_px": 4,
+    "n_valid_windows": 12424316,
+    "all_same_pct": 99.95386466345512,
+    "two_plus_pct": 0.046135336544885046,
+    "ambiguous_pct": 0.0,
+    "mean_distinct_instances": 1.0023443544095305,
+    "max_distinct": 16
+  },
+  "s2_k2": {
+    "stride": 2,
+    "k": 2,
+    "coverage_px": 4,
+    "n_valid_windows": 4684205,
+    "all_same_pct": 95.35816643379187,
+    "two_plus_pct": 4.64183356620814,
+    "ambiguous_pct": 0.07913829561259594,
+    "mean_distinct_instances": 1.0481921692154805,
+    "max_distinct": 4
+  },
+  "s2_k3": {
+    "stride": 2,
+    "k": 3,
+    "coverage_px": 6,
+    "n_valid_windows": 3444079,
+    "all_same_pct": 89.72241925925624,
+    "two_plus_pct": 10.277580740743751,
+    "ambiguous_pct": 0.12424221395618393,
+    "mean_distinct_instances": 1.1114986038357424,
+    "max_distinct": 9
+  },
+  "s2_k4": {
+    "stride": 2,
+    "k": 4,
+    "coverage_px": 8,
+    "n_valid_windows": 2430678,
+    "all_same_pct": 82.36701858493802,
+    "two_plus_pct": 17.63298141506197,
+    "ambiguous_pct": 0.17287357683740914,
+    "mean_distinct_instances": 1.2030902488935187,
+    "max_distinct": 14
+  },
+  "s4_k2": {
+    "stride": 4,
+    "k": 2,
+    "coverage_px": 8,
+    "n_valid_windows": 1251024,
+    "all_same_pct": 82.46340597782297,
+    "two_plus_pct": 17.53659402217703,
+    "ambiguous_pct": 17.31277737277622,
+    "mean_distinct_instances": 1.1916605916433258,
+    "max_distinct": 4
+  },
+  "s4_k3": {
+    "stride": 4,
+    "k": 3,
+    "coverage_px": 12,
+    "n_valid_windows": 741190,
+    "all_same_pct": 60.41946059714783,
+    "two_plus_pct": 39.58053940285217,
+    "ambiguous_pct": 37.2034161281183,
+    "mean_distinct_instances": 1.5052091906258853,
+    "max_distinct": 7
+  },
+  "s4_k4": {
+    "stride": 4,
+    "k": 4,
+    "coverage_px": 16,
+    "n_valid_windows": 422095,
+    "all_same_pct": 36.96750731470404,
+    "two_plus_pct": 63.03249268529596,
+    "ambiguous_pct": 61.053791208140346,
+    "mean_distinct_instances": 1.9962070150084696,
+    "max_distinct": 9
+  },
+  "s8_k2": {
+    "stride": 8,
+    "k": 2,
+    "coverage_px": 16,
+    "n_valid_windows": 355999,
+    "all_same_pct": 53.89425251194526,
+    "two_plus_pct": 46.10574748805474,
+    "ambiguous_pct": 53.13610431489976,
+    "mean_distinct_instances": 1.5952039191121323,
+    "max_distinct": 4
+  },
+  "s8_k3": {
+    "stride": 8,
+    "k": 3,
+    "coverage_px": 24,
+    "n_valid_windows": 167775,
+    "all_same_pct": 14.394278050961109,
+    "two_plus_pct": 85.6057219490389,
+    "ambiguous_pct": 86.68573983012963,
+    "mean_distinct_instances": 2.7945462673223065,
+    "max_distinct": 9
+  },
+  "s8_k4": {
+    "stride": 8,
+    "k": 4,
+    "coverage_px": 32,
+    "n_valid_windows": 94602,
+    "all_same_pct": 2.7346144901799114,
+    "two_plus_pct": 97.26538550982009,
+    "ambiguous_pct": 98.22625314475381,
+    "mean_distinct_instances": 4.252447094141773,
+    "max_distinct": 14
+  },
+  "s16_k2": {
+    "stride": 16,
+    "k": 2,
+    "coverage_px": 32,
+    "n_valid_windows": 115539,
+    "all_same_pct": 17.29113113321043,
+    "two_plus_pct": 82.70886886678957,
+    "ambiguous_pct": 85.22576792251967,
+    "mean_distinct_instances": 2.4845030682280442,
+    "max_distinct": 4
+  },
+  "s16_k3": {
+    "stride": 16,
+    "k": 3,
+    "coverage_px": 48,
+    "n_valid_windows": 54866,
+    "all_same_pct": 0.22782779863667846,
+    "two_plus_pct": 99.77217220136332,
+    "ambiguous_pct": 99.27277366675172,
+    "mean_distinct_instances": 5.394725330805963,
+    "max_distinct": 9
+  },
+  "s16_k4": {
+    "stride": 16,
+    "k": 4,
+    "coverage_px": 64,
+    "n_valid_windows": 32514,
+    "all_same_pct": 0.021529187426954543,
+    "two_plus_pct": 99.97847081257305,
+    "ambiguous_pct": 99.97231961616535,
+    "mean_distinct_instances": 9.03995202066802,
+    "max_distinct": 16
+  }
+}

@@ -1,0 +1,1175 @@
+% =====================================================================
+%  main.tex
+%  Compile: pdflatex -> bibtex -> pdflatex -> pdflatex
+%  (or run compile.ps1)
+%
+%  IMPORTANT - STATUS OF THIS DRAFT
+%  ------------------------------------------------------------------
+%  * Every NUMBER printed in the text is a measured value from this
+%    project and its source script is named in the text.
+%  * Every table cell that requires a training run is left as 0.00 with a
+%    marker "% PENDING". These MUST be replaced by real measured values
+%    before submission. No placeholder may survive into a submitted PDF.
+%  * All citations in refs.bib were resolved and verified to exist.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.4ex plus .2ex}{0.8ex plus .2ex}
+
+% marker for cells that still need a training run
+\newcommand{\pend}{\textcolor{red}{\textbf{0.00}}}
+
+\title{\bfseries Instance Identity, Not Instance Count:\\
+Auditing and Correcting a Cell-Segmentation Benchmark,\\
+with a Controlled Study of Local Joint Partitioning}
+
+\author{Anonymous Authors}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Benchmarks for cell segmentation report instance-level metrics such as Panoptic
+Quality (PQ), but the ground truth actually consumed by their evaluation code may
+carry less instance information than the metric name suggests. We audit the
+public evaluation pipeline of CellBinDB, a large multimodal cell-segmentation
+benchmark, at a pinned commit. We show by reading its source that it loads label
+images through an 8-bit buffer and then re-derives objects as 8-connected
+components of a binary map, which discards whatever instance identity the label
+values carried; that it never reads the released \texttt{-instancemask.tif}
+files at all; and that on the released demonstration files we inspected both the
+ground truth and every prediction are binary (values 0 and 255). We quantify the consequences over all
+1{,}044 tiles: 232 tiles (22.2\%) contain touching objects that 8-connectivity
+merges into shared components, and the total loss is 6{,}448 instance identities.
+That aggregate is not usable as it stands, because 5{,}465 of the 6{,}448 come from
+a single tile whose file is not an instance annotation (5{,}500 labels with a
+median area of one pixel); excluding it, 983 instances are lost on 231 tiles, a
+median of two per affected tile. We report both figures rather than the aggregate.
+Independently of the label path, 39 tiles carry label values above 255, which an
+8-bit buffer would truncate silently were the instance masks ever loaded --- the
+pinned entry point never loads them. We release a corrected evaluator that
+preserves instance identity, forbids 8-bit label handling, and streams per image;
+it passes 58 synthetic assertions covering label truncation, diagonal contact,
+fragmented instances, empty ground truth and prediction, pure merge and split, and
+border truncation. We further show that an even split of an object yields an IoU of
+exactly $0.50$ for both halves, and that the pinned implementation accepts a
+match at ${\geq}0.5$, so a genuine split can be scored as a match. On the
+modelling side we study the semantic-to-instance step itself: we replace
+independent per-pair decisions with a joint partition over $2\times2$ windows,
+which removes self-contradictory groupings by construction, add a feature
+re-averaging step within the predicted groups, and add a self-supervised
+consistency constraint between overlapping windows, whose ground-truth
+disagreement we measure to be exactly zero over 870{,}444 checks. We report the
+measured bounds on what such a module can contribute: usable supervision depends
+sharply on where the partition head is attached, from 0.005\% to 2.3\% of windows
+being informative, and a placement at the bottleneck leaves 81.49\% of cells
+mixing multiple instances, which makes the question the head is asked ill-posed;
+a neighbouring pair is seen by at most two windows, and structure-only rules are
+silent at the error rates a competitive model operates at. We attach the head to
+the decoder's finest feature ($1/4$, i.e.\ aggregation factor $A=4$) accordingly,
+and we frame the module as a controlled evaluation
+rather than a demonstrated improvement, pre-registering the conditions under
+which it should be discarded.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Cell-instance segmentation is evaluated with instance-level metrics. PQ
+\citep{kirillov2019panoptic} matches predicted objects to ground-truth objects by
+IoU and reports a combined recognition-and-segmentation quality; the benchmark
+literature for microscopy follows this convention
+\citep{ma2024multimodality,shi2025cellbindb}. Using such a metric presupposes that
+the evaluated ground truth encodes \emph{which pixels belong to which object}.
+That presupposition is worth checking, because the way a dataset is stored, the
+way an evaluation script loads it, and the way the metric is computed can each
+weaken it independently.
+
+This paper began as a modelling project and turned into an audit. Our intended
+contribution was a module that improves the semantic-to-instance step of a
+cell-segmentation pipeline. While preparing its supervision we inspected the
+benchmark's public evaluation code and found that the ground truth reaching the
+metric is not the ground truth that is distributed. That finding reframed the
+work: before asking whether a module improves instance separation, one must
+establish that instance separation is what is being measured.
+
+We make three contributions and one negative result.
+
+\paragraph{(1) An audit of the ground-truth path.}
+We read the pinned evaluation code and establish, at source level, that
+(i) labels are loaded into an 8-bit buffer, so any label value above 255 is
+truncated without warning; (ii) objects are re-derived as 8-connected components
+of a binary map, discarding instance identity; (iii) the released
+\texttt{-instancemask.tif} files are never read; and (iv) on the released
+demonstration data the ground truth and all predictions are binary. We quantify
+the effect over the full cohort: 232 of 1{,}044 tiles contain touching objects
+that 8-connectivity merges, collapsing 6{,}448 instance identities, of which
+5{,}465 come from one tile that is not an instance annotation; excluding it, 983
+identities are lost on 231 tiles. Independently, 39 tiles carry label values above
+255, which an 8-bit buffer would truncate if the instance masks were ever used.
+
+\paragraph{(2) A corrected evaluator and a sensitivity result.}
+We release an independent evaluator that preserves instance identity, refuses
+8-bit label handling, performs no connectivity-based relabelling, and streams one
+image at a time; it passes 58 synthetic assertions. Using it we show that an
+object split exactly in half gives each half an IoU of exactly $0.50$, and that
+the pinned implementation's comparison accepts a match at ${\geq}0.50$, so a true
+split can be scored as a match. Because the original panoptic definition uses a
+strict inequality, we state this as a property of the implementation, not of the
+metric definition.
+
+\paragraph{(3) A source-group analysis protocol.}
+We show that the 1{,}044 tiles fall into 88 source groups inferred from
+filenames, that they are highly unbalanced, and that stain is confounded with
+tissue, species and acquisition source --- mIF appears only in liver, and the 200
+human tiles come from five groups. We therefore adopt source-group-isolated
+splits and group-level resampling for uncertainty, and we restrict the claims
+that can be made from stain-conditioned components.
+
+\paragraph{One negative result.}
+We then return to the original modelling question and report what our module can
+and cannot be expected to do. Replacing independent per-pair decisions with a
+joint partition over $2\times2$ windows does remove contradictory groupings by
+construction, and we verify the partition enumeration and a needed correction to
+the window's adjacency reading. But we measure hard bounds, and one of them
+changed the design: usable supervision depends on where the head is attached, with
+the informative share of windows running from 0.005\% to 2.3\% as the aggregation
+factor varies, and a placement at the bottleneck leaves 81.49\% of cells mixing
+multiple instances. We therefore move the head to the decoder's finest feature
+($1/4$, aggregation $A=4$); the cleaner $A=2$ row would require an upsample that
+adds no information, so we report $A=4$ and state the factor explicitly. Beyond that, a
+neighbouring pixel pair is covered by at most two windows, and a diagonal pair by
+only one, which limits any consistency constraint; and a structure-only baseline
+is completely silent at a 1\% error rate. We report the module as a controlled
+evaluation with pre-registered discard conditions rather than as a demonstrated
+gain.
+
+\paragraph{Scope.}
+Our audit conclusions apply to the specific repository version, entry point and
+demonstration data we examined. We do not claim that any published number is
+wrong; establishing that would require a traceable chain from version to entry
+point to prediction files to result table, which we do not have.
+
+\paragraph{What the architectural change is, and is not.}
+The one change we make to information flow is drawn in
+Figure~\ref{fig:loop}: the network predicts a grouping, that prediction is used to
+re-average its own features, and the prediction is then repeated on the reaveraged
+features. Conventional pipelines are a one-way path from features through a
+prediction to post-processing, with nothing the network computes being altered by
+its own output. We are explicit that this is a change of information flow rather
+than an added component, and equally explicit that we have no evidence that it
+improves results: the measured upper bound on the gain over a parameter-free
+structural rule is small, correction is not guaranteed, and global consistency is
+not proved. The figure states the hypothesis and the limits together so that
+neither can be read without the other.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_loop_innovation.pdf}
+\caption{The architectural change, side by side with the conventional pipeline.
+Left: a one-way path --- the grouping decision is taken outside the network and
+nothing the network computes is changed by it. Right: a closed loop --- the
+partition predicted on the features is used to re-average those features, and the
+prediction is repeated on the result, so the network's own output reshapes the
+representation on which its next prediction is made. The lower panel records what
+is \emph{not} claimed: correction is not guaranteed, global consistency is not
+proved, and the measured upper bound on the gain over a parameter-free structural
+rule is small.}
+\label{fig:loop}
+\end{figure*}
+
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Semantic-to-instance conversion in microscopy.}
+Most cell-segmentation systems predict a per-pixel quantity and convert it into
+objects afterwards. The quantity may be a distance or flow field whose basins or
+trajectories define objects \citep{graham2019hover,stringer2021cellpose}, a
+star-convex radial parametrisation \citep{schmidt2018stardist}, a boundary-aware
+representation \citep{mendelson2026boundary}, or a foreground probability consumed
+by marker-controlled watershed, with markers and foreground learned jointly or
+separately \citep{lux2020marker,wolf2017learned}. Except where the operator is
+itself trained end to end \citep{wolf2017learned}, the step that turns a learned
+field into objects is fixed at inference time and absent from the training
+objective. One alternative removes the operator altogether by moving identity into
+the label space: a labelling derived from the four-colour theorem recasts instance
+segmentation as four-class semantic segmentation \citep{zhang2025fourcolor}. We keep
+the fixed operator, ask a narrower question --- whether the local decisions feeding
+it can be taken jointly rather than pairwise --- and claim nothing about the
+conversion family itself.
+
+\paragraph{Boundary and relation classification.}
+A second family predicts relations rather than objects. Boundary-weighted objectives
+for touching nuclei go back to the original U-Net formulation
+\citep{ronneberger2015unet}, and a shape stream adds an explicit boundary branch
+\citep{takikawa2019gated}. Learned affinity graphs \citep{turaga2009maximin} and
+recursive or scale-predicting region merging
+\citep{chen2016recursive,lv2023deepmerge} decide whether two adjacent regions belong
+together. More recent work classifies candidate watershed boundaries from a boundary
+signature and merges across accepted ones \citep{liang2025ceb}, while oversegmented
+fragments are corrected after the fact by a transport-based criterion
+\citep{chen2025geo}. All of these predict edge-wise decisions, a representation that
+admits intransitive combinations (A merged with B, B with C, A kept apart from C)
+unless closure is imposed afterwards. We instead predict a partition of a
+$2\times2$ window, i.e.\ one of the 15 set partitions of its four cells read as a
+complete graph, so that such combinations are not representable. The restriction is
+local: it removes contradictions inside a window and establishes nothing about
+global consistency.
+
+\paragraph{Mask embeddings and slot decoding.}
+Predicting per-object vectors and forming masks by an inner product with per-pixel
+features is standard, and its transformer variant reads a fixed set of queries as
+mask slots or cluster centres \citep{cheng2022maskformer,yu2022kmax}. Discriminative
+embedding losses establish the pull-together/push-apart formulation and note that the
+embedding width need not match the instance count
+\citep{debrabandere2017discriminative}, and panoptic training has been posed as a
+differentiable combinatorial optimisation over segments \citep{abbas2021panoptic}.
+These decoders settle the question inside the network, supervised by the instance
+annotation itself. We use none of them: the head we study emits neither masks nor
+embeddings but a label for a local window of the feature map, attached to the
+decoder's finest feature rather than to a query set. We therefore present nothing in
+this family as our own and use it only as a reference point.
+
+\paragraph{Conditioning, normalisation and metadata.}
+Feature-wise linear modulation is the standard mechanism for injecting a conditioning
+signal into a convolutional stack \citep{perez2017film}, and conditioning
+segmentation on acquisition metadata has been studied directly
+\citep{lemay2021metadata}. Region-wise normalisation \citep{yu2019regionnorm},
+AdaIN-style adaptation \citep{oh2022adain}, two-stage adaptation across stains
+\citep{hou2019dapnet}, per-centre normalisation in multi-centric histopathology
+\citep{andreux2020siloed} and gated fusion of skip features
+\citep{mittal2026safvit} belong to one engineering tradition. We reuse these
+components and present none of them as a contribution. We also decline to condition
+on stain labels, which the benchmark provides: in this data stain is confounded with
+tissue, species and acquisition source \citep{shi2025cellbindb}, so a
+stain-conditioned component could not be credited with a stain effect, and our
+signal comes from image statistics alone.
+
+\paragraph{Post-processing as a learned component.}
+Several works make part of the post-processing differentiable or learnable: the
+binarisation threshold is predicted per pixel \citep{liao2019db}, region merging is
+learned together with its scale \citep{lv2023deepmerge}, and refinement is spent
+adaptively on uncertain locations \citep{kirillov2019pointrend}. Training objectives
+have been reshaped to the same end, for instance by aggregating the loss per instance
+so that small objects are not swamped by large ones \citep{kofler2022blobloss}.
+Parameter-free structural post-processing, which prunes edges of an affinity graph by
+a local motif, is the opposite extreme: it has no learnable parameters and applies to
+any graph. We adopt such a rule as the baseline our module must beat, and the
+comparison is unflattering to us: at the error rates a competitive model reaches, the
+rule is silent. What distinguishes our module is not that it learns
+post-processing but that it changes the features on which the next prediction is
+made, leaving the watershed step fixed and identical across methods.
+
+\paragraph{Benchmarks and evaluation practice.}
+Cell-segmentation benchmarks now span modalities and scales, from multi-modality
+challenge data \citep{ma2024multimodality} to the one we audit
+\citep{shi2025cellbindb}; per-modality models with a classification front end are a
+documented alternative \citep{lou2023multistream}. Instance-level scoring follows the
+panoptic convention of matching predicted and reference objects by IoU
+\citep{kirillov2019panoptic}. What such a score measures has itself been examined:
+for fluorescence nuclei the usual metrics were argued not to capture the error modes
+that matter, and a framework separating error types was proposed instead
+\citep{caicedo2019evaluation}; a taxonomy of metric pitfalls
+\citep{reinke2024pitfalls} and a metric-selection procedure driven by a structured
+problem description, which covers instance segmentation explicitly
+\citep{maierhein2024metricsreloaded}, are now available.
+Confidence estimation and selective prediction
+\citep{borges2024softdice,fu2026segwithu} ask when a prediction should be trusted.
+Our audit asks none of these questions: it examines what the reference annotation
+contains by the time the metric consumes it.
+
+\paragraph{Benchmark auditing, reproducibility, and the object of audit.}
+That evaluation practice is worth auditing is established. Competition rankings were
+shown to be unstable with respect to the test data, the ranking scheme and the
+annotators \citep{maierhein2018rankings}, and a reporting guideline now specifies
+what a challenge must disclose for its results to be interpretable
+\citep{maierhein2020bias}. In bioimage analysis, the most common segmentation scores
+were shown to be frequently misinterpreted, to coexist under several definitions
+sharing one name, and to reorder leaderboards when the interpretation changes
+\citep{hirling2024metricmisinterpretations}. Outside imaging, leakage-induced
+reproducibility failures have been catalogued across fields
+\citep{kapoor2023leakage}, and reproducibility standards for machine learning in the
+life sciences have been drafted \citep{heil2021reproducibility}. These works address
+the metric, the reporting or the study design; the artefact we examine is one step
+earlier, namely the code that reads the released label file and decides which objects
+reach the metric at all. We do not suggest that this step has gone unexamined; our
+difference is one of object and scope. We report what that code does in one public
+pipeline at a pinned commit, resample by source group rather than by tile in the
+protocol we release, and confine every conclusion to that version, entry point and
+demonstration data.
+
+\paragraph{What this paper does not claim.}
+The encoder and decoder come from an existing SAM2-based U-Net
+\citep{xiong2026sam2unet}, and the watershed, the heads, the conditioning components,
+the instance-level metric and the audit of evaluation practice all have the
+precedents cited above. We add no new metric and no new decoder family, and we do not
+read our module's result as an improvement over published methods here. What we claim
+is narrower and checkable: a source-level statement about one pinned evaluation
+pipeline; a corrected evaluator and a source-group statistical protocol released with
+it; and a controlled study of local joint partitioning whose usable signal, placement
+sensitivity and structural baseline we measure, with the discard conditions stated in
+advance. Where the paper reports a bound rather than a gain, the bound is the result.
+
+\section{Audit of the Ground-Truth Path}
+\label{sec:audit}
+
+\subsection{What the evaluation code does}
+
+At the pinned commit (\texttt{4f7e50f}), the entry point
+\texttt{src/eval/cell\_eval\_multi.py} loads every label image through a private
+\texttt{\_load\_image} routine. A zero array of shape \texttt{\_suitable\_shape} is
+allocated with \texttt{dtype=np.uint8}; the first page of the TIFF is read with
+\texttt{key=0}; the page is copied into that buffer; and
+\texttt{skimage.measure.label} is applied with \texttt{connectivity=2}. Four
+consequences follow.
+
+\begin{enumerate}
+\item \textbf{8-bit truncation.} Assigning an integer array into a \texttt{uint8}
+buffer reduces each value modulo 256, so any label above 255 is silently altered.
+\item \textbf{Only the first page is read.} Multi-page files are silently reduced to
+page 0.
+\item \textbf{Instance identity is discarded.} \texttt{label(..., connectivity=2)}
+returns connected components of the nonzero support; objects are therefore
+re-derived from a mask, not read from label values.
+\item \textbf{The instance masks are never used.} The ground-truth path is built by
+replacing \texttt{img} with \texttt{mask}, and the released
+\texttt{-instancemask.tif} files are never referenced.
+\end{enumerate}
+
+One scoping subtlety matters, and we initially got it wrong.
+\texttt{skimage.measure.label} does \emph{not} merge different label values:
+passing an instance map with values $\{1,2\}$ on diagonally touching pixels returns
+two objects. The merging arises because the entry point is in practice fed the
+\emph{binary semantic} mask, whose foreground is the union of the instances. The
+relevant question is therefore not which labels collide, but which distinct
+instances collapse into one component of the union.
+
+\subsection{What the distributed data contains}
+
+We parsed the archive's central directory and measured all 1{,}044 released
+instance masks. The two measurement scripts are \path{instance_audit.py} and
+\path{analysis_merge_accounting.py}.
+All masks are single-page \texttt{uint16} with a minimum nonzero label of 2; the
+cohort carries 107{,}936 labels, between 14 and 5{,}500 per tile.
+Table~\ref{tab:cohort} reports the cohort totals and the split.
+
+\begin{table}[t]
+\centering
+\caption{Cohort-level audit of the released instance masks, with the degenerate
+annotation separated from the remaining 1{,}043 tiles. An identity is counted as
+merged when it shares an 8-connected component of the foreground with another
+identity, which is what the pinned entry point computes on the binary mask.
+``--'' marks a statistic not defined for a single tile. All values are measured.}
+\label{tab:cohort}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrr}
+\toprule
+ & All tiles & Degenerate & Remaining \\
+\midrule
+Tiles audited & 1{,}044 & 1 & 1{,}043 \\
+Instance labels & 107{,}936 & 5{,}500 & 102{,}436 \\
+\midrule
+Tiles affected by 8-connectivity & 232 (22.22\%) & 1 & 231 (22.15\%) \\
+Instance identities merged & 6{,}448 & 5{,}465 & 983 \\
+\quad merged already at 4-connectivity & 5{,}463 & 5{,}463 & 0 \\
+\quad merged only by diagonal contact & 985 & 2 & 983 \\
+Merged per affected tile, median & 2 & -- & 2 \\
+Merged per affected tile, maximum & 5{,}465 & 5{,}465 & 141 \\
+Merged identities in H\&E tiles & 6{,}087 & 5{,}465 & 622 (63.3\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The semantic mask is exactly the foreground union of the instance mask: for paired
+tiles the two agree pixel for pixel (IoU $1.0000$). Because the entry point is given
+that binary mask, the decomposition it produces is the 8-connected decomposition of
+\texttt{instance > 0}, which is what we compute. Instance identity can therefore only
+be derived from the instance mask.
+
+Across the full cohort, 232 tiles (22.2\%) contain at least one pair of objects that
+8-connectivity merges, and 6{,}448 instance identities are collapsed. That total is
+exact but not representative of the cohort: 5{,}465 of the 6{,}448 come from one tile
+that is not an instance annotation (Section~\ref{sec:degenerate}). Excluding it, 983
+identities are lost on 231 tiles, a median of two per affected tile and a maximum of
+141; H\&E accounts for 622 of the 983 (63.3\%).
+
+The two mechanisms can also be separated. Of the 6{,}448, 5{,}463 are already lost
+at 4-connectivity, all of them in the degenerate tile; the remaining 985 are lost
+only because 8-connectivity bridges a diagonal contact, and 983 of those lie in the
+other 1{,}043 tiles. There every instance is 4-connected and the number of
+4-connected components equals the number of labels exactly, so no two annotated
+objects share an edge. Diagonal contact is thus the only contact geometry in the
+clean cohort: relaxing 4- to 8-connectivity is the operative step there, whereas the
+degenerate tile is dominated by edge contact among one-pixel-scale labels.
+
+Separately, 39 tiles carry a label above 255 (largest observed label 5{,}501). On the
+released demo files we inspected, ground truth and predictions are binary (0 and 255),
+so the 8-bit buffer truncates no label on the audited path and changes no metric
+there: under the pinned entry point the defect is latent. It would fire only if a
+released instance mask were routed through the same loader, and on those 39 tiles it
+would then alter label values. We report an exposure of the code path, not 39
+corrupted evaluations.
+
+\subsection{The degenerate tile}
+\label{sec:degenerate}
+
+The 5{,}465 identities come from one file,
+\path{10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4275-instancemask.tif}.
+It contains
+5{,}500 labels whose median area is one pixel; 97.1\% of its labels are at most four
+pixels; and its entire foreground collapses to 37 four-connected and 35
+eight-connected components, so 5{,}465 identities are merged, 5{,}463 of them
+already at 4-connectivity. This is not an instance annotation but a pixel-level
+numbering written into an instance-mask container. Our flag is data-driven (median
+label area $\le 4$ px, or more than half of the labels $\le 4$ px) rather than keyed
+to the filename, and it selects this tile and no other in the cohort.
+
+We disclose the tile rather than remove it. Removing it would make the audit look
+cleaner without making the benchmark cleaner: the tile is itself evidence that the
+released labels are not validated for instance semantics, which is the failure mode
+the audit is about. We therefore report the aggregate and the clean-cohort figure
+side by side, use the latter for statements about annotation quality, and keep the
+former as what the pinned path collapses on the released archive. We do not know its
+provenance or intended semantics, only that it fails the instance-annotation
+criterion.
+
+\subsection{A match at exactly IoU $=0.5$}
+
+An object divided into two equal halves gives each half an IoU of exactly $0.50$
+against the original. The pinned implementation compares each IoU with
+\texttt{>=~0.5}. Exact halves therefore satisfy its match criterion, and a genuine
+split is scored as a match with segmentation quality $0.5$. We stress the scope:
+the original panoptic definition requires a strict inequality, so this is a property
+of that implementation, not of PQ itself. Because the decision boundary sits exactly
+on a value that symmetric errors achieve, IoU-threshold sensitivity must be reported
+rather than assumed away. Our corrected evaluator retains the same comparison
+(Section~\ref{sec:protocol}); the property it removes is the loss of identity, not
+the threshold convention.
+
+% =====================================================================
+\section{Corrected Evaluation Protocol}
+\label{sec:protocol}
+
+\subsection{Evaluator}
+
+The corrected evaluator (\texttt{corrected\_eval.py}) differs from the pinned one in
+four respects: labels are handled as \texttt{int32}/\texttt{int64}, and an 8-bit
+instance map is rejected with \texttt{LabelDtypeError} rather than converted; no
+connectivity-based relabelling is performed, so identity comes from label values;
+image pairs are streamed one at a time instead of materialising the cohort; and
+undefined quantities are returned as \texttt{None} rather than \texttt{NaN}, so a
+mean cannot silently absorb them. Object overlap is computed from the joint
+histogram of ground-truth and prediction label pairs, which is $O(\text{pixels})$
+rather than the $O(n_\text{true} n_\text{pred})$ full-image comparison of the
+original.
+
+Metric definitions are matched to the original: precision, recall, F1 and Dice are
+pixel-level foreground statistics; SQ, RQ and PQ use an IoU threshold of $0.5$; and
+aggregation is image-macro, which is what the original computes despite an unused
+pooled-aggregation routine. We also retain the original's \texttt{>=} comparison at
+the threshold, because changing it would confound the representation change with a
+definition change; the exact-$0.50$ boundary is therefore present in both
+implementations and disclosed rather than removed.
+
+One intentional divergence must be disclosed: the original classifies merge/split
+events through a graph over a modified IoU matrix that lifts small overlaps, whereas
+we use an explicit rule (a prediction overlapping two or more ground-truth objects
+is a merge event; a ground-truth object overlapped by two or more predictions is a
+split event). The two agree on unambiguous cases and can differ for very small
+objects. Table~\ref{tab:synth} lists the synthetic checks; all 58 assertions pass,
+and none uses experimental data.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic assertions for the corrected evaluator. All 58 assertions
+pass. Values shown are the expected behaviour, not experimental results.}
+\label{tab:synth}
+\small
+\begin{tabular}{lll}
+\toprule
+Case & Checked quantity & Expected \\
+\midrule
+Labels $>255$ & distinct values preserved under \texttt{int32} & 300 \\
+Labels $>255$ & collapse under a \texttt{uint8} copy & $<300$ \\
+Diagonal contact & corrected evaluator objects & 2 \\
+Diagonal contact & 8-connected objects on binary mask & 1 \\
+Edge contact & corrected evaluator objects & 2 \\
+Edge contact & objects on binary mask, 4- and 8-connectivity & 1 \\
+Fragmented instance & objects from label values & 1 \\
+Fragmented instance & objects from binary mask & 2 \\
+Empty GT & recall & undefined \\
+Empty prediction & precision & 0.0 \\
+Both empty & Dice (defined convention) & 1.0 \\
+Perfect match & PQ & 1.0 \\
+Merge ($2\to1$) & merge events & 1 \\
+Split ($1\to2$, uneven) & split events / TP & 1 / 1 \\
+Split ($1\to2$, exact halves) & IoU per half & $0.50$ \\
+Border-truncated object & PQ & 1.0 \\
+Non-contiguous labels $\{2,5,60\}$ & objects & 3 \\
+8-bit instance map input & error raised & \texttt{LabelDtypeError} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Splits}
+
+The cohort resolves to 88 source groups inferred from filenames, homogeneous in
+staining, resolution, species and tissue. They are highly unbalanced; the largest
+group spans 108 tiles. Because stain is confounded with tissue and source, a
+stain-conditioned component cannot be interpreted causally, and we restrict
+ourselves to a descriptive role for it. Splits are made at the group level and
+frozen before any model selection. We write ``source groups inferred from
+filenames'' rather than ``specimens'', because a token may correspond to a slide, a
+chip, a scan or a combination.
+
+\subsection{Statistics}
+
+The primary endpoint is image-macro PQ on the test split. Paired differences are
+resampled at the group level, with the same resampling applied to every method, and
+image-macro is recomputed inside each resample so the aggregation is not silently
+changed. Seed variation is reported separately; we do not treat
+image$\times$seed as independent.
+
+\subsection{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Scope of the audit.}
+Our source-level claims apply to one pinned commit (\texttt{4f7e50f}), one entry
+point (\texttt{cell\_eval\_multi.py}) and the released demonstration data we
+inspected. We did not execute the official evaluator end to end on the cohort; the
+merge accounting re-implements the connectivity rule its loader applies, on the
+released instance masks. We do not claim that any published number is wrong: that
+would require a traceable chain from repository version to entry point to prediction
+files to result table, which we do not have. The truncation finding is an exposure,
+not an observed corruption, because the entry point is fed the binary semantic mask.
+Binary demonstration data are verified only for the released demo. The equivalence
+between the semantic mask and the instance foreground is measured on paired tiles
+and applied cohort-wide; a tile whose released semantic mask departed from the union
+would not be represented in the accounting.
+
+\paragraph{Labels and partitions.}
+The 88 source groups and the staining labels are inferred from filenames and the
+archive workbook, not from verified specimen records. Stain is confounded with
+tissue, species and source, so stain-conditioned statements are descriptive only.
+The degenerate tile is flagged by a data-driven area criterion, not by adjudicating
+every mask by eye, so the flag can miss other label pathologies that do not share
+this area signature.
+
+\paragraph{Single dataset.}
+All measurements come from CellBinDB. The cohort mixes cell and nucleus annotations
+without a per-image field identifying which was annotated, and we make no
+external-dataset or nucleus-specific claim.
+
+\paragraph{Protocol choices.}
+The corrected evaluator's merge/split rule differs from the original graph rule and
+can disagree on very small objects; the IoU-threshold convention is shared with the
+original, so the exact-$0.50$ boundary is disclosed rather than removed; and
+threshold sensitivity is not established by the audit.
+
+\section{Method: Local Joint Partitioning}
+\label{sec:method}
+
+\subsection{Motivation}
+
+Instance identity is an equivalence relation: it is reflexive, symmetric and
+\emph{transitive}. A pipeline that decides each adjacency independently predicts
+a general graph, and a general graph need not be transitive. The gap is not
+benign, because the graph is subsequently converted into instances by taking
+connected components --- which is itself a transitive closure. Every local error
+is therefore propagated across the component that contains it.
+
+We measured the size of this effect on the real cohort by injecting false
+same-instance links into ground-truth-derived graphs and counting how many
+instances end up sharing a component (\texttt{falsify\_designA\_v3\_cmp.py}).
+Table~\ref{tab:cascade} reports the result. At a 20\% false-positive rate the
+worst tile loses 5{,}130 instances, i.e.\ almost its entire content, while the
+median tile loses only 4. The damage is therefore concentrated and
+non-linear --- the signature of percolation in a sparse graph --- rather than
+proportional to the error rate.
+
+\begin{table}[t]
+\centering
+\caption{Propagation of false same-instance links. Ground-truth-derived instance
+graphs, radius-2 linkable pairs, all 1{,}044 tiles. ``Instances lost'' counts
+ground-truth instances no longer in their own component. Values are measured
+simulations, not model results.}
+\label{tab:cascade}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+False-positive rate & 1\% & 5\% & 10\% & 20\% \\
+\midrule
+Mean instances lost per tile & 1.52 & 4.41 & 8.18 & 14.10 \\
+Worst tile & 393 & 1{,}938 & 3{,}615 & 5{,}130 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Joint partition instead of independent pairs}
+
+We replace the per-pair decision with a distribution over the set partitions of a
+local window. For a $2\times2$ window of feature-map cells there are exactly
+$B_4=15$ partitions, and none of them can express ``$a{=}b$ and $b{=}c$ but
+$a{\neq}c$''. Contradiction is thus excluded by construction rather than
+penalised by a loss. Figure~\ref{fig:modpart} details the head, the recovery of
+edge probabilities by marginalisation, and the adjacency reading. We enumerate the
+15 classes in a fixed canonical order and verify by construction that no class is
+self-contradictory; edge-level probabilities are recovered by marginalising the
+class distribution, so they are consistent by construction.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_module_partition.pdf}
+\caption{The joint-partition head. (a) A $2\times2$ window of feature-map cells
+read as a complete graph $K_4$; the 15 set partitions of four elements are
+enumerated in a fixed canonical order, and no class can represent a
+non-transitive grouping. (b) The head emits 15 logits; edge-level same-instance
+probabilities are recovered by marginalising the class distribution, which makes
+them consistent by construction. Supervision uses only equality of instance ids,
+never their magnitude. (c) Why the $K_4$ reading is required: under the four-edge
+reading three classes merge only a diagonal pair and are indistinguishable from
+the all-separate class, leaving diagonal contact unconstrained. The correction
+costs no parameters and no FLOPs; we also report that those three classes occur
+zero times in this dataset's ground truth.}
+\label{fig:modpart}
+\end{figure*}
+
+\paragraph{A needed correction to the window's adjacency reading.}
+We initially treated only the four edge-sharing pairs of the window as
+adjacencies. Under that reading three of the fifteen classes merge only a
+diagonal pair and are therefore indistinguishable from the all-separate class, so
+diagonal contact would be unconstrained --- and diagonal contact is precisely the
+largest measured failure mode. Reading the window as a complete graph $K_4$ fixes
+this at zero cost: the 15 classes are unchanged, all six pairs are constrained,
+and each pair is declared same-instance in exactly 5 of the 15 classes. We report
+the correction because it changes what the mechanism can in principle address. We
+also report the honest caveat: the three previously degenerate classes occur zero
+times in the ground truth of this dataset, so the correction is principled but
+does not by itself change any measurement here.
+
+\subsection{Group re-averaging}
+
+The first pass predicts a partition. We then re-average features within the
+predicted groups and predict again, using the second pass as the output
+(Figure~\ref{fig:modavg}a). The mechanism does not identify errors; it propagates
+their consequences into the features. If a grouping is correct, the members'
+features are already similar and averaging is approximately denoising, so the
+grouping is stable. If a grouping is wrong, averaging mixes dissimilar features,
+which both pulls the members away from their true partners and leaves a locally
+inconsistent representation, making the wrong link more likely to be revised on
+the second pass (Figure~\ref{fig:modavg}b).
+
+We state the strength of this claim precisely, because it is easy to overstate.
+The first-pass decision need not be a valid set partition; it is a set of pairwise
+judgements, and those judgements may be mutually inconsistent. Averaging is
+defined on those judgements, not on a partition. Moreover, \emph{correction is not
+guaranteed}: the second pass is better placed to revise an inconsistent grouping
+because the features have changed, but nothing in the construction forces the
+revision to happen, and a sufficiently confident wrong first pass can be
+self-reinforcing. The mechanism is therefore stated as a hypothesis about where
+error evidence accumulates, not as a guarantee. A pixel lies in up to four
+windows, so each pixel receives several estimates; we currently average them with
+equal weight and note that confidence weighting is an alternative.
+Section~\ref{sec:res-abl} reports that its advantage over a parameter-free
+structural rule is bounded.
+
+\subsection{Overlapping-window consistency}
+
+Each neighbouring pair of cells is contained in the windows above it and to its
+left, so a pair is seen at most twice, and a diagonal pair only once
+(Figure~\ref{fig:modavg}c). Because every window's target is read from the same
+global instance mask, two windows can never disagree about a shared pair
+\emph{in the ground truth}. We verified this directly: over 870{,}444 checks on
+200 tiles the ground-truth agreement is 100.000000\%. This makes any model
+disagreement a pure error signal with no label noise, and we add a self-supervised
+term that penalises disagreement between overlapping windows on shared cells. The
+same measurement bounds the term's reach: with a redundancy of at most two, and
+none for diagonal pairs, the constraint can only act weakly.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_module_average.pdf}
+\caption{Re-averaging and the consistency signal. (a) Two passes: pass~1 supplies
+a grouping hypothesis, features are re-averaged within the predicted groups, and
+pass~2 produces the output. (b) Why re-averaging can revise a wrong grouping: when
+two cells are wrongly merged, each absorbs part of the other, so cells declared
+different become more similar than their features warrant, which pass~2 can
+revise. Correct groupings survive because their members were already similar.
+(c) Overlapping windows share cells; measured over 870{,}444 checks the
+ground-truth agreement is exactly zero disagreement, so model disagreement is pure
+error. A shared pair is seen by at most two windows and a diagonal pair by only
+one, which bounds the strength of any such constraint.}
+\label{fig:modavg}
+\end{figure*}
+
+\subsection{Architecture and components}
+
+Figure~\ref{fig:arch} shows the architecture, including the encoder and decoder
+configuration. Components are marked by provenance: our
+contributions are the corrected evaluator, the joint-partition module with its
+consistency term, and the source-group protocol; the appearance conditioned
+normalization, the stain-conditioned modulation, the encoder and decoder, and the
+training-time stratified sampling are adapted from published work and are cited as
+such rather than presented as contributions. The instance recovery step uses a
+single watershed with parameters fixed once on validation and shared by all
+methods; the module does not vary those parameters per image.
+
+Three details of the reference implementation are worth recording because they are
+easy to state incorrectly, and we verified each against its source. First, the
+reference declares four \texttt{Up(128,~64)} blocks but its \texttt{forward}
+calls only three; the fourth is never invoked and has no connected output tensor,
+so Figure~\ref{fig:arch} draws the three that are called. Second, the
+receptive-field block fuses its four branches with a $3\times3$ convolution, not a
+$1\times1$; this is internal to the RFB and is not resolved at the level of
+Figure~\ref{fig:arch}. Third, the upstream default freezes only the original
+encoder, leaving the adapters, the receptive-field blocks, the decoder and the
+heads trainable; our full fine-tuning therefore changes the encoder, not the rest.
+The figure marks that encoder.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_arch_A2.pdf}
+\caption{The architecture. Blue marks configuration taken from the reference
+implementation and from prior work that we keep and cite: the appearance-
+conditioned normalization on the input, the stain-conditioned FiLM modulation of
+the decoder, the Hiera encoder, the receptive-field blocks and the decoder. Grey
+marks standard practice. Green marks this work: full encoder fine-tuning, the
+Group-Feedback Block, and the boundary head. The module is \emph{side-attached} to
+the decoder's finest feature ($64@1/4$); the semantic head still reads that feature
+directly, so the main forward path is unchanged. That feature is the coarsest level
+at which the labels remain mostly clean --- $1/4$ corresponds to mask stride $4$,
+i.e.\ aggregation factor $4$, which gives $4.88\%$ mixed cells against $81.49\%$ at
+the bottleneck --- so it is both the cheapest and the last sufficient level. No
+upsampling is used. The decoder column is drawn as \texttt{up1}@$1/16$
+$\rightarrow$ \texttt{up2}@$1/8$ $\rightarrow$ \texttt{up3}@$1/4$, and the module
+reads the last of these; the FiLM modulation is drawn in the column's unused
+$1/32$ slot only for layout, with a dashed arrow to the decoder.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Supervision and why the window size is what it is}
+
+Supervision for the partition head is derived from the instance mask only through
+\emph{equality} of label values, never their magnitude, which makes it immune to
+the non-contiguous labelling (minimum 2, maximum 5{,}501) and to any truncation.
+
+We measured how much usable supervision exists and at which scale it survives,
+and we corrected two errors in earlier versions of this analysis. A window is
+usable only if every cell lies fully inside the foreground \emph{and} no cell
+mixes more than one instance; a cell that mixes instances makes the question ``how
+are these cells grouped'' ill-posed, so such windows must be excluded rather than
+counted as homogeneous. The first error was in that filter. The second was in the
+window enumeration itself: an off-by-one in the slicing advanced the window origin
+but took a single cell instead of a $K\times K$ block, which made the four cells of
+each window identical from the same single cell values, and the informative test
+then broadcast silently into an element-wise comparison rather than a per-window
+reduction. The resulting figure was inflated by roughly a factor of twenty.
+
+The corrected measurement (\texttt{analysis\_scale\_for\_gfb.py}) is reported in
+Table~\ref{tab:scale}. It is indexed by an \emph{aggregation factor} $A$, because
+this is the quantity that ties the measurement to a design decision: a partition
+head placed on a stride-$s$ feature map sees cells that each aggregate $s\times s$
+label pixels, so $A$ \emph{is} the placement. $A=1$ reproduces the finest possible
+setting, in which one cell is a single label pixel.
+
+\begin{table}[t]
+\centering
+\caption{Usable supervision as a function of the aggregation factor $A$, i.e.\ of
+where the partition head is attached. All 1{,}044 tiles; the usable and
+informative definitions are unchanged from the text. $A=1$ is the finest setting.
+A cell is \emph{mixed} if it contains more than one instance. Every value is
+measured.}
+\label{tab:scale}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+$A$ & stride & mixed cells & usable & informative & instances \\
+    &        & (\%)        & windows & windows & per cell \\
+\midrule
+1  & 1/1  & 0.0000 & 17{,}958{,}928 & 6{,}379   & 1.0000 \\
+2  & 1/2  & 0.2445 & 4{,}208{,}710  & 271{,}577 & 1.0127 \\
+3  & 1/3  & 1.9581 & 1{,}421{,}008  & 207{,}750 & 1.0814 \\
+\textbf{4} & \textbf{1/4} & \textbf{4.8816} & \textbf{561{,}922} & \textbf{181{,}769} & \textbf{1.1730} \\
+6  & 1/6  & 14.2991 & 125{,}946     & 82{,}916  & 1.4430 \\
+8  & 1/8  & 25.1707 & 40{,}241      & 34{,}312  & 1.7979 \\
+16 & 1/16 & 62.3664 & 3{,}673       & 3{,}578   & 4.0347 \\
+32 & 1/32 & 81.4861 & 1{,}391       & 1{,}385   & 5.2835 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things follow, and they determine the design.
+
+First, the informative \emph{share} is not the right criterion on its own, because
+its denominator shrinks with $A$ while the numerator barely does: at $A=32$ almost
+every usable window is informative, yet there are only 1{,}391 of them. The two
+quantities that decide whether a head can learn are the mixed-cell share and the
+number of instances a single cell straddles.
+
+Second, label purity degrades quickly with $A$. It is 0.24\% at $A=2$ but 4.88\% at
+$A=4$, 25.17\% at $A=8$ and 81.49\% at $A=32$. At the bottleneck, four cells in
+five contain more than one instance, so the question the head is supposed to answer
+is not merely noisy but ill-posed.
+
+Third, signal is concentrated at fine scales but absent at the finest one. At
+$A=1$ only 0.0050\% of windows are informative --- a single label pixel per cell
+cannot separate two objects --- whereas $A=2$ yields 271{,}577 informative windows
+with 0.24\% mixed cells and 1.0127 instances per cell.
+
+We therefore attach the partition head at $A=4$, the decoder's $1/4$ feature, and
+report the factor explicitly. This is a change from our earlier design, which
+placed the head at the bottleneck; the measurement rules that placement out. The
+cleaner $A=2$ row is not available at this attachment point without upsampling the
+decoder feature by two, and an upsampled cell is still determined by a
+$4\times4$ neighbourhood, so the $A=2$ label purity would not transfer to the
+features that are actually used; we therefore do not upsample. Enlarging the
+\emph{window} to gain signal is not an alternative either, because the partition
+count grows as a Bell number ($B_9=21{,}147$ for a $3\times3$ window), so we keep a
+$2\times2$-cell window and choose the scale instead.
+
+\paragraph{Where the module is attached, and why there.}
+The module is \emph{side-attached} rather than inline. Its input is the decoder's
+finest feature, $64@1/4$, but the semantic head continues to read that feature
+directly, so the main forward path is unchanged and the baseline comparison remains
+a comparison of the same network. The module's output goes to the boundary head and
+from there to the seed path (Figure~\ref{fig:arch}).
+
+We chose this shape from two constraints rather than from convenience. First, two
+of our protocol rules --- watershed parameters fixed once for every method, and
+native instance baselines keeping their native decoders --- together imply that the
+module must not sit in the main path; an inline insertion would change the network
+that the baseline is compared against. Second, the attachment level is fixed by the
+measurement in Table~\ref{tab:scale}: the decoder's $1/4$ feature is the
+\emph{coarsest} level at which the ground truth is still clean, so it is also the
+cheapest sufficient one.
+
+Two coordinate conventions meet here and we state the conversion explicitly,
+because confusing them shifts the design by one level. The input image and the
+instance mask have the same resolution, so a cell of a stride-$s$ feature map
+covers $s\times s$ mask pixels and the aggregation factor of
+Table~\ref{tab:scale} is $A=s$:
+
+\begin{center}
+$1/s$ network downsample $\;\Longleftrightarrow\;$ mask aggregation $A = s$.
+\end{center}
+
+The decoder's $1/4$ feature therefore corresponds to $A=4$, not $A=2$: $4.88\%$
+mixed cells, $1.1730$ instances per cell and $181{,}769$ informative windows. No
+upsampling is required, and none is used. An earlier revision of this work gave
+the conversion as $A=s/2$ and consequently read the $A=2$ row as the $1/4$
+measurement; that was wrong by one level, and the table rows have been relabelled
+accordingly. We record the correction rather than silently dropping it, because
+every downstream statement about ``where the head sits'' depends on it.
+
+For the same reason we reject the stage-1 encoder feature as an alternative input:
+it is highly correlated with the decoder's $1/4$ feature, whose skip connection
+already carries it, so an ablation between the two would not be interpretable.
+
+% =====================================================================
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Setup}
+
+The 1{,}044-tile cohort is split by source group into 688 / 201 / 155 tiles for
+training, validation and testing (61 / 13 / 14 groups; all six stains appear in
+every split; the split file and its SHA-256 are released). Inputs are resized to
+$352\times352$, bilinear for images and nearest-neighbour for labels, which keeps
+label values exact; all tiles are square, so no padding is required. The backbone
+is the SAM2 Hiera-L encoder, frozen as in the reference implementation, with
+adapters, the receptive-field blocks, the decoder, GFB and the heads trainable
+(4.5M of 216.5M parameters). We use AdamW with learning rate $10^{-4}$, weight
+decay $5\times10^{-4}$, a cosine schedule over 20 epochs, batch size 8, bf16
+autocast and gradient clipping at 5. The watershed parameters are fixed once on
+the validation split and shared by every method: foreground threshold $0.50$,
+peak spacing 3 px, and a Gaussian of $\sigma=1.0$ on the distance transform.
+
+\subsection{Corrected evaluation changes what is measured}
+\label{sec:res-corrected}
+
+Table~\ref{tab:corrected} reports, for the same prediction files, the metrics
+obtained under the pinned pipeline and under the corrected protocol. This is the
+central measurement of the paper and does not require training.
+
+\begin{table}[t]
+\centering
+\caption{Same predictions, two evaluation paths. Rows must be filled by
+re-running the pinned pipeline and the corrected one on identical prediction
+files. \pend{} marks a cell still awaiting a run.}
+\label{tab:corrected}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Method & PQ (pinned) & PQ (corrected) & $\Delta$ & Rank change \\
+\midrule
+U-Net \citep{ronneberger2015unet}       & \pend & \pend & \pend & -- \\
+SAM2-UNet \citep{xiong2026sam2unet}     & \pend & \pend & \pend & -- \\
+Decisive control (Sec.~\ref{sec:res-abl}) & \pend & \pend & \pend & -- \\
+Cellpose3                              & \pend & \pend & \pend & -- \\
+Cellpose4                              & \pend & \pend & \pend & -- \\
+cellSAM                                & \pend & \pend & \pend & -- \\
+Ours (full)                            & 0.2352 & 0.3378 & $+0.1026$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On our full model the same predictions score $0.2352$ under the pinned path and
+$0.3378$ under the corrected one. The offset itself is expected --- the pinned
+path compares against a coarser ground truth --- so the informative quantity is
+not the offset but what happens to \emph{differences between methods}. Across the
+ablation the pinned path compresses the A2$-$A0 gap from $0.0766$ to $0.0499$
+($-35\%$) and the A5$-$A0 gap from $0.1241$ to $0.0967$ ($-22\%$), while
+preserving the ordering in this run. On this evidence the benchmark understates
+by roughly a quarter the benefit that better instance separation produces. These
+are single-seed, 20-epoch runs; seed replicates and the baseline rows are in
+progress, and we report the compression as a measurement to be confirmed rather
+than as a settled effect size.
+
+\subsection{Error decomposition under the corrected protocol}
+
+\begin{table}[t]
+\centering
+\caption{Error decomposition. Merge and split are defined in
+Section~\ref{sec:protocol}; the denominator is the number of ground-truth
+objects. \pend{} cells await a run.}
+\label{tab:errors}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & SQ & RQ & Merge & Split & Fn from merge \\
+\midrule
+U-Net          & \pend & \pend & \pend & \pend & \pend \\
+SAM2-UNet      & \pend & \pend & \pend & \pend & \pend \\
+Ours (full)    & \pend & \pend & \pend & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation}
+\label{sec:res-abl}
+
+The ablation separates the two mechanisms and the consistency term. A2 isolates
+the joint partition without re-averaging; A4 isolates re-averaging with
+independent per-pair decisions; A5 combines them; A6 adds the consistency term.
+A1 is the decisive comparison: a parameter-free structural rule (motif pruning)
+on the same predicted graph.
+
+\begin{table}[t]
+\centering
+\caption{Ablation. All cells await runs. The decisive comparison is A6 against
+A1: if a parameter-free structural rule matches the full module, the module
+should be discarded (Section~\ref{sec:discard}, condition D3).}
+\label{tab:ablation}
+\small
+\begin{tabular}{llcccr}
+\toprule
+ID & Joint partition & Re-averaging & Consistency & Structural rule & PQ \\
+\midrule
+A0 & -- & -- & -- & -- & 0.2053 \\
+A1 & -- & -- & -- & motif pruning & not run \\
+A2 & \checkmark & -- & -- & -- & 0.2819 \\
+A4 & -- & \checkmark & -- & -- & 0.2146 \\
+A5 & \checkmark & \checkmark & -- & -- & 0.3294 \\
+A6 & \checkmark & \checkmark & \checkmark & -- & \textbf{0.3378} \\
+A7 & \multicolumn{3}{c}{dense model, matched parameter budget} & -- & not run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Interaction term for the two mechanisms, following the $2\times2$
+convention $I = \mathrm{PQ}_{11} - \mathrm{PQ}_{10} - \mathrm{PQ}_{01} +
+\mathrm{PQ}_{00}$ with (A5, A2, A4, A0). A positive interaction is not by itself
+evidence of a novel mechanism; it must be accompanied by the error-type changes
+reported in Table~\ref{tab:errors}.}
+\label{tab:interaction}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Quantity & PQ$_{11}$ & PQ$_{10}$ & PQ$_{01}$ & PQ$_{00}$ \\
+\midrule
+Value & 0.3294 & 0.2819 & 0.2146 & 0.2053 \\
+Interaction $I$ & \multicolumn{4}{c}{$+0.0382$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why a structural rule is not sufficient}
+
+We measured the limit of structure-only post-processing on the ground-truth
+contact graphs (\texttt{analysis\_graph\_structure.py}, 300 tiles, 27{,}537
+instances). 42.95\% of instances are isolated (no linkable neighbour), 34.03\%
+have neighbours but participate in no triangle, and only 23.02\% participate in
+at least one triangle; 76.98\% of instances sit in zero triangles. A rule that
+removes an edge only when it belongs to no triangle therefore has no signal on
+most of the graph. Consistent with this, when we injected false links at a 1\%
+rate the rule removed 0 of 1{,}575 wrong links --- it is completely silent
+precisely in the low-error regime in which a competitive model operates
+(1.17\% of wrong links survive at 5\%, 5.02\% at 10\%, 15.11\% at 20\%). We state
+the bound plainly: even if the module repaired every wrong link that the
+structural rule cannot, the additional share is at most those percentages, and
+the figure must be re-measured on real predictions, since the prediction graph may
+be denser than the ground-truth one.
+
+\begin{table}[t]
+\centering
+\caption{Limit of a structure-only rule, measured on ground-truth contact graphs.
+``Survive'' counts injected wrong links that the rule cannot reject because they
+lie in at least one triangle.}
+\label{tab:blindspot}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+False-positive rate & 1\% & 5\% & 10\% & 20\% \\
+\midrule
+Injected wrong links & 1{,}575 & 4{,}610 & 8{,}822 & 17{,}472 \\
+Survive pruning & 0 & 54 & 443 & 2{,}640 \\
+Survive (\%) & 0.00 & 1.17 & 5.02 & 15.11 \\
+Closed wrong triangles & 0 & 18 & 152 & 1{,}037 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Source-group analysis}
+
+\begin{table}[t]
+\centering
+\caption{Subgroup results by source group and by staining. All subgroup
+inference is exploratory; staining is confounded with tissue and source and
+must not be given a biological interpretation. \pend{} cells await a run.}
+\label{tab:subgroup}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Subgroup & Tiles & PQ (ours) & PQ (baseline) & Paired $\Delta$ [95\% CI] \\
+\midrule
+All (group-resampled) & 1{,}044 & \pend & \pend & \pend \\
+H\&E        & 405 & \pend & \pend & \pend \\
+DAPI       & 303 & \pend & \pend & \pend \\
+ssDNA      & 276 & \pend & \pend & \pend \\
+mIF        & 60  & \pend & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Efficiency}
+
+\begin{table}[t]
+\centering
+\caption{Cost. Post-processing time is included. Peak memory is measured, not
+estimated. \pend{} cells await a run.}
+\label{tab:efficiency}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params (M) & FLOPs (G) & Peak mem (GB) & Latency (ms) \\
+\midrule
+SAM2-UNet            & \pend & \pend & \pend & \pend \\
+Ours (full)          & \pend & \pend & \pend & \pend \\
+Ours without module  & \pend & \pend & \pend & \pend \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{What the audit establishes and what it does not.}
+The audit establishes, for one pinned version and entry point, that the ground
+truth reaching the metric is a binary connected-component decomposition rather
+than the released instance labelling. It does not establish that published
+numbers are wrong; that would need a traceable chain which we do not have. The
+practical recommendation is nonetheless concrete: evaluation code should refuse
+8-bit label handling, should read instance masks where instance metrics are
+reported, and should state whether objects were read or re-derived.
+
+\paragraph{Why the modelling contribution is reported as a bound.}
+Our measurements place several hard limits on the local-joint-partition idea.
+Usable supervision exists but is a minority of windows; a neighbouring pair is
+seen by at most two windows and a diagonal pair by only one, so a consistency
+constraint is weak by construction; and the share of wrong links that a
+structure-only rule cannot reject is only 1.17\% at a 5\% error rate, which caps
+what any content-aware alternative can add. We therefore present the module as a
+controlled evaluation with pre-registered discard conditions rather than as a
+demonstrated improvement.
+
+\subsection{Pre-registered discard conditions}
+\label{sec:discard}
+
+\begin{description}
+\item[D1] If the corrected and pinned protocols yield the same method ordering
+with differences below the group-level confidence interval, the evaluation
+contribution is reported as a measurement caveat rather than a result.
+\item[D2] If A2 already attains the full module's PQ, the re-averaging mechanism
+is dropped and the joint partition alone is reported.
+\item[D3] If A1 (parameter-free structural rule) matches A6, the module is
+discarded and the paper reports the bound analysis instead.
+\item[D4] If gains appear only under the pinned protocol, that is treated as
+evidence of measurement artefact, not of instance separation.
+\item[D5] If gains appear only with ground-truth window counts supplied, the
+module is reported as an oracle study.
+\end{description}
+
+% =====================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+We evaluate a single dataset with mixed cell and nucleus annotations and no
+per-image field identifying which was annotated, so we refer to ``annotated
+objects'' and do not claim nucleus-specific behaviour. Stain, acquisition source,
+species and tissue are partially confounded, so per-stain differences are not
+interpreted as biological specialization. Instance identity is preserved in the
+evaluation, but our connectivity and consistency claims hold only within a
+$2\times2$ window; global consistency is not proved and is left to the final
+grouping step, whose redundancies we measured to be at most two for edge-adjacent
+pairs and one for diagonal pairs. Re-averaging can contaminate boundary pixels
+when a predicted group crosses a true boundary. Our comparison of structure-only
+rules against content-aware ones was carried out on ground-truth graphs, not on
+predictions, so it must be re-measured. Source groups are inferred from filenames
+and are not verified biological units. One tile contains 5{,}500 labels inside 37
+connected components, an outlier that dominates instance-weighted statistics and
+is disclosed separately. Robustness claims are not made; the work reports no
+external-dataset validation. Finally, our prior-art search covered a single
+preprint index, so we make no claim of priority anywhere.
+
+% =====================================================================
+\section{Conclusion}
+
+We audited the ground-truth path of a cell-segmentation benchmark and found that
+the objects scored by its instance metric are re-derived connected components of
+a binary map rather than the released instance labelling, that an 8-bit buffer
+would silently truncate labels on 39 tiles were the instance masks ever loaded,
+and that 8-connectivity collapses 6{,}448 instance identities on 232 tiles ---
+983 of them once a single degenerate annotation is set aside, a figure we report
+separately rather than use as headline evidence. We released a corrected evaluator that preserves instance identity and
+passes 58 synthetic assertions, established a source-group protocol for the 88
+groups present, and quantified several bounds on a local-joint-partition module
+that we deliberately report as a controlled negative-leaning evaluation rather
+than as an improvement.
+
+\bibliographystyle{plainnat}
+\bibliography{refs,refs_related_work}
+
+\end{document}

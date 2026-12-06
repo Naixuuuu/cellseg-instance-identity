@@ -1,0 +1,99 @@
+{
+  "n_tiles": 1044,
+  "linkable_pairs_total": {
+    "1": 19180,
+    "2": 87237
+  },
+  "grid": {
+    "1|0.00": {
+      "median_instances_lost": 0.0,
+      "mean_instances_lost": 6.176245210727969,
+      "total_instances_lost": 6448,
+      "median_lost_fraction": 0.0,
+      "median_largest_component": 1.0,
+      "max_largest_component": 362,
+      "tiles_with_any_loss": 232
+    },
+    "1|0.01": {
+      "median_instances_lost": 0.0,
+      "mean_instances_lost": 0.3955938697318008,
+      "total_instances_lost": 413,
+      "median_lost_fraction": 0.0,
+      "median_largest_component": 1.0,
+      "max_largest_component": 5,
+      "tiles_with_any_loss": 232
+    },
+    "1|0.05": {
+      "median_instances_lost": 0.0,
+      "mean_instances_lost": 1.1024904214559388,
+      "total_instances_lost": 1151,
+      "median_lost_fraction": 0.0,
+      "median_largest_component": 1.0,
+      "max_largest_component": 12,
+      "tiles_with_any_loss": 232
+    },
+    "1|0.10": {
+      "median_instances_lost": 0.0,
+      "mean_instances_lost": 1.9693486590038314,
+      "total_instances_lost": 2056,
+      "median_lost_fraction": 0.0,
+      "median_largest_component": 1.0,
+      "max_largest_component": 27,
+      "tiles_with_any_loss": 232
+    },
+    "1|0.20": {
+      "median_instances_lost": 0.0,
+      "mean_instances_lost": 3.57088122605364,
+      "total_instances_lost": 3728,
+      "median_lost_fraction": 0.0,
+      "median_largest_component": 1.0,
+      "max_largest_component": 110,
+      "tiles_with_any_loss": 232
+    },
+    "2|0.00": {
+      "median_instances_lost": 19.0,
+      "mean_instances_lost": 39.85249042145594,
+      "total_instances_lost": 41606,
+      "median_lost_fraction": 0.2348345588235294,
+      "median_largest_component": 4.0,
+      "max_largest_component": 390,
+      "tiles_with_any_loss": 1038
+    },
+    "2|0.01": {
+      "median_instances_lost": 1.0,
+      "mean_instances_lost": 1.5086206896551724,
+      "total_instances_lost": 1575,
+      "median_lost_fraction": 0.013157894736842105,
+      "median_largest_component": 2.0,
+      "max_largest_component": 7,
+      "tiles_with_any_loss": 1038
+    },
+    "2|0.05": {
+      "median_instances_lost": 1.0,
+      "mean_instances_lost": 4.387931034482759,
+      "total_instances_lost": 4581,
+      "median_lost_fraction": 0.017241379310344827,
+      "median_largest_component": 2.0,
+      "max_largest_component": 38,
+      "tiles_with_any_loss": 1038
+    },
+    "2|0.10": {
+      "median_instances_lost": 2.0,
+      "mean_instances_lost": 8.136973180076629,
+      "total_instances_lost": 8495,
+      "median_lost_fraction": 0.02564102564102564,
+      "median_largest_component": 2.0,
+      "max_largest_component": 196,
+      "tiles_with_any_loss": 1038
+    },
+    "2|0.20": {
+      "median_instances_lost": 4.0,
+      "mean_instances_lost": 14.015325670498084,
+      "total_instances_lost": 14632,
+      "median_lost_fraction": 0.047847985347985345,
+      "median_largest_component": 2.0,
+      "max_largest_component": 340,
+      "tiles_with_any_loss": 1038
+    }
+  }
+}

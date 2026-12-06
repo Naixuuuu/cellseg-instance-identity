@@ -1,0 +1,25 @@
+{
+  "n_tiles": 1044,
+  "all_windows": 127695380,
+  "all_foreground_windows": 17958928,
+  "distinct_classes_global": 12,
+  "classes_occurring": 12,
+  "tiles_with_more_than_one_class": 1,
+  "tiles_with_two_instances_in_a_window": 232,
+  "class_histogram": {
+    "0": 17952549,
+    "14": 3766,
+    "3": 617,
+    "6": 516,
+    "1": 238,
+    "5": 235,
+    "2": 216,
+    "9": 215,
+    "13": 159,
+    "4": 151,
+    "7": 143,
+    "12": 123
+  },
+  "per_tile_distinct_class_median": 1.0,
+  "per_tile_distinct_class_max": 12
+}

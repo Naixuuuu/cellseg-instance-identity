@@ -1,0 +1,93 @@
+{
+  "0.0-0.1": {
+    "tiles": 275,
+    "all_windows": 16610579,
+    "usable": 713624,
+    "informative": 532926,
+    "usable_pct": 4.296201836191261,
+    "informative_pct_of_usable": 74.678822461128,
+    "informative_pct_of_all": 3.2083529418209924
+  },
+  "0.1-0.2": {
+    "tiles": 231,
+    "all_windows": 5877223,
+    "usable": 722739,
+    "informative": 605190,
+    "usable_pct": 12.297287341317489,
+    "informative_pct_of_usable": 83.73562240310818,
+    "informative_pct_of_all": 10.297210093950834
+  },
+  "0.2-0.4": {
+    "tiles": 393,
+    "all_windows": 6729865,
+    "usable": 1661994,
+    "informative": 1480336,
+    "usable_pct": 24.695799990044378,
+    "informative_pct_of_usable": 89.06987630520929,
+    "informative_pct_of_all": 21.996518503714412
+  },
+  "0.4-0.6": {
+    "tiles": 85,
+    "all_windows": 1517653,
+    "usable": 619626,
+    "informative": 586547,
+    "usable_pct": 40.827909937251796,
+    "informative_pct_of_usable": 94.66145707249211,
+    "informative_pct_of_all": 38.64829443884735
+  },
+  "0.6-0.8": {
+    "tiles": 1,
+    "all_windows": 65025,
+    "usable": 38293,
+    "informative": 38293,
+    "usable_pct": 58.88965782391388,
+    "informative_pct_of_usable": 100.0,
+    "informative_pct_of_all": 58.88965782391388
+  },
+  "0.8-1.0": {
+    "tiles": 59,
+    "all_windows": 951611,
+    "usable": 924222,
+    "informative": 923848,
+    "usable_pct": 97.12182814196137,
+    "informative_pct_of_usable": 99.9595335319869,
+    "informative_pct_of_all": 97.08252636844257
+  },
+  "ALL": {
+    "tiles": 1044,
+    "all_windows": 31751956,
+    "usable": 4680498,
+    "informative": 4167140,
+    "usable_pct": 14.740817857016431,
+    "informative_pct_of_usable": 89.03197907573083,
+    "informative_pct_of_all": 13.124041870050462
+  },
+  "stain_HE": {
+    "tiles": 405,
+    "all_windows": 21445525,
+    "usable": 1762051,
+    "informative": 1500213,
+    "informative_pct_of_all": 6.99545942568438
+  },
+  "stain_DAPI": {
+    "tiles": 303,
+    "all_windows": 4887087,
+    "usable": 1082131,
+    "informative": 942703,
+    "informative_pct_of_all": 19.289670922576168
+  },
+  "stain_mIF": {
+    "tiles": 60,
+    "all_windows": 967740,
+    "usable": 934298,
+    "informative": 933913,
+    "informative_pct_of_all": 96.50453634240601
+  },
+  "stain_ssDNA": {
+    "tiles": 276,
+    "all_windows": 4451604,
+    "usable": 902018,
+    "informative": 790311,
+    "informative_pct_of_all": 17.75339855027536
+  }
+}

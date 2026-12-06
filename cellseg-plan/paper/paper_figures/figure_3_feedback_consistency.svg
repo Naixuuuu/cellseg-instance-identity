@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192mm" height="84mm" viewBox="0 0 1600 700"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#202830"/></marker></defs><rect width="1600" height="700" fill="white"/>
+<path d="M495,30 L495,671" stroke="#D0D5DA" stroke-width="2" fill="none"/>
+<path d="M1060,30 L1060,671" stroke="#D0D5DA" stroke-width="2" fill="none"/>
+<text x="25" y="42" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="start" font-weight="700" fill="#202830">(a) Two-pass refinement</text>
+<rect x="30" y="80" width="430" height="61" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="245.0" y="117.5" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#202830">Features F</text>
+<path d="M245,141 L245,177" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="184" width="430" height="61" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="245.0" y="221.5" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#202830">Pass 1: 15-class distribution</text>
+<path d="M245,245 L245,281" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="288" width="430" height="61" rx="8" stroke="#26734D" fill="#F0F6FB" stroke-width="2"/>
+<text x="245.0" y="325.5" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#202830">Within-group feature averaging</text>
+<path d="M245,349 L245,385" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="392" width="430" height="61" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="245.0" y="429.5" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#202830">Updated features</text>
+<path d="M245,453 L245,489" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="30" y="496" width="430" height="61" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="245.0" y="533.5" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#202830">Pass 2: final prediction</text>
+<text x="245" y="626" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="400" fill="#202830">Pass 1 provides a regrouping plan</text>
+<text x="525" y="42" font-family="Arial, Helvetica, sans-serif" font-size="23" text-anchor="start" font-weight="700" fill="#202830">(b) Pairwise inconsistency example</text>
+<rect x="535" y="115" width="125" height="77" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="597.5" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="30" text-anchor="middle" font-weight="700" fill="#202830">1</text>
+<rect x="711" y="115" width="125" height="77" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="773.5" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="30" text-anchor="middle" font-weight="700" fill="#202830">2</text>
+<rect x="887" y="115" width="125" height="77" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="949.5" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="30" text-anchor="middle" font-weight="700" fill="#202830">3</text>
+<path d="M660,150 L704,150" stroke="#26734D" stroke-width="3" fill="none"/>
+<path d="M836,150 L880,150" stroke="#26734D" stroke-width="3" fill="none"/>
+<text x="682" y="132" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#202830">same</text>
+<text x="858" y="132" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#202830">same</text>
+<path d="M598,201 L598,242" stroke="#626970" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M598,242 L950,242" stroke="#626970" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<path d="M950,242 L950,201" stroke="#626970" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<text x="775" y="272" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="400" fill="#202830">different</text>
+<path d="M595,288 L595,340" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="514" y="355" width="166" height="57" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="597.0" y="390.5" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">mean(1,2)</text>
+<path d="M774,288 L774,340" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="693" y="355" width="166" height="57" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="776.0" y="390.5" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">mean(1,2,3)</text>
+<path d="M953,288 L953,340" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="872" y="355" width="166" height="57" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="955.0" y="390.5" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">mean(2,3)</text>
+<text x="775" y="445" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="400" fill="#202830">Average: F′_i = (1/|S_i|) Σ_{j∈S_i} F_j</text>
+<text x="775" y="472" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="400" fill="#202830">Shared feature 2 mixes into both endpoints</text>
+<text x="775" y="493" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="400" fill="#202830">Pass 2 reassesses the updated features</text>
+<text x="775" y="562" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#202830">Illustrative pairwise decisions;</text>
+<text x="775" y="592" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="700" fill="#202830">not a valid partition</text>
+<text x="775" y="635" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="400" fill="#202830">Correction is not guaranteed</text>
+<text x="1085" y="42" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="start" font-weight="700" fill="#202830">(c) Overlapping windows</text>
+<rect x="1140" y="117" width="106" height="106" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1246" y="117" width="106" height="106" rx="0" stroke="#626970" fill="#EDF4FA" stroke-width="1.5"/>
+<rect x="1352" y="117" width="106" height="106" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1140" y="223" width="106" height="106" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1246" y="223" width="106" height="106" rx="0" stroke="#626970" fill="#EDF4FA" stroke-width="1.5"/>
+<rect x="1352" y="223" width="106" height="106" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1135" y="112" width="222" height="222" rx="0" stroke="#28649A" fill="none" stroke-width="4"/>
+<rect x="1240" y="107" width="222" height="232" rx="0" stroke="#26734D" fill="none" stroke-width="4" stroke-dasharray="10 7"/>
+<circle cx="1299" cy="170" r="8" fill="#202830" stroke="white" stroke-width="2"/>
+<circle cx="1299" cy="276" r="8" fill="#202830" stroke="white" stroke-width="2"/>
+<path d="M1299,178 L1299,267" stroke="#202830" stroke-width="3" fill="none"/>
+<text x="1295" y="377" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">Two shared cells</text>
+<text x="1295" y="416" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="400" fill="#202830">Horizontally adjacent 2×2 windows</text>
+<text x="1295" y="470" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">Ground-truth consistency check</text>
+<text x="1295" y="513" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="middle" font-weight="700" fill="#202830">Scope: 200 images</text>
+<text x="1295" y="555" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="400" fill="#202830">Check the relation of the two shared cells</text>
+<text x="1295" y="627" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="400" fill="#202830">Prediction disagreement → consistency loss</text>
+</svg>

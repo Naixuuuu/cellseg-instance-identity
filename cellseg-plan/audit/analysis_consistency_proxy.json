@@ -1,0 +1,27 @@
+{
+  "note": "PROXY diagnostic: shape features, not deep features, not a trained net",
+  "stride": 2,
+  "window": 2,
+  "n_train_windows": 209808,
+  "n_eval_windows": 269711,
+  "window_accuracy": 0.9862482434902544,
+  "majority_baseline": 0.9598904012072181,
+  "macro_f1": 0.4894546419399465,
+  "eval_class_histogram": {
+    "0": 258893,
+    "6": 2463,
+    "3": 2100,
+    "1": 1626,
+    "9": 1620,
+    "2": 1487,
+    "5": 1454,
+    "13": 23,
+    "7": 19,
+    "12": 17,
+    "4": 9
+  },
+  "instances_with_5plus_windows": 160,
+  "gt_within_instance_agreement": 0.9601575636688742,
+  "pred_within_instance_agreement": 0.96491090263429,
+  "share_unanimous_instances": 0.05
+}

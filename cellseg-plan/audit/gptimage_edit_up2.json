@@ -1,0 +1,7 @@
+{
+  "out": "cellseg-plan/figures\\gptimage\\unet_arch_v3.png",
+  "edit_from": "cellseg-plan/figures\\gptimage\\unet_arch_v2.png",
+  "size": "1536x1024",
+  "quality": "high",
+  "prompt": "Edit this architecture diagram. Change ONLY the three blocks in the right-hand blue decoder column, which currently contain a duplicated label. In the edited image the decoder column must read, from TOP to BOTTOM: first block 'up3' with '64 @ 1/8'; second block 'up2' with '64 @ 1/16'; third block 'up1' with '64 @ 1/32'. At present the middle and the bottom blocks are both labelled 'up2' with '64 @ 1/16'; the bottom block must instead read 'up1' and '64 @ 1/32'. Keep the same font, size, weight and alignment as the other block labels in the figure. Preserve every other element of the image exactly: all arrows, all colours, all positions, the green GFB box, the dashed 'why 1/4, not 1/32' box, the legend, the column headings, and both side modules. Do not move, add, remove or restyle anything else."
+}

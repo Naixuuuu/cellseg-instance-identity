@@ -1,0 +1,72 @@
+{
+  "n_images": 1044,
+  "dtypes": {
+    "uint16": 1044
+  },
+  "label_min_values": {
+    "2": 1044
+  },
+  "total_labels": 107936,
+  "images_with_label_gt255": 39,
+  "max_label_observed": 5501,
+  "images_with_diag_contact": 232,
+  "images_where_8conn_merges_instances": 232,
+  "total_instances_merged_by_8conn": 6448,
+  "images_with_fragmented_instances": 0,
+  "total_fragmented_instances": 0,
+  "labels_per_image": {
+    "min": 14,
+    "median": 78.0,
+    "max": 5500
+  },
+  "fg_fraction": {
+    "min": 0.008808135986328125,
+    "median": 0.20550537109375,
+    "max": 0.948944091796875
+  },
+  "n_source_groups": 88,
+  "n_stain_values": {
+    "DAPI": 303,
+    "HE": 405,
+    "mIF": 60,
+    "ssDNA": 276
+  },
+  "n_data_sources": {
+    "10×Genomics": 200,
+    "Experimental data": 844
+  },
+  "per_stain": {
+    "DAPI": {
+      "n_images": 303,
+      "labels_median": 72.0,
+      "fg_median": 0.2376251220703125,
+      "images_with_diag_contact": 57,
+      "instances_merged_by_8conn": 148,
+      "n_source_groups": 16
+    },
+    "HE": {
+      "n_images": 405,
+      "labels_median": 92.0,
+      "fg_median": 0.07122421264648438,
+      "images_with_diag_contact": 112,
+      "instances_merged_by_8conn": 6087,
+      "n_source_groups": 39
+    },
+    "mIF": {
+      "n_images": 60,
+      "labels_median": 66.5,
+      "fg_median": 0.9245758056640625,
+      "images_with_diag_contact": 24,
+      "instances_merged_by_8conn": 36,
+      "n_source_groups": 6
+    },
+    "ssDNA": {
+      "n_images": 276,
+      "labels_median": 76.5,
+      "fg_median": 0.2294769287109375,
+      "images_with_diag_contact": 39,
+      "instances_merged_by_8conn": 177,
+      "n_source_groups": 27
+    }
+  }
+}

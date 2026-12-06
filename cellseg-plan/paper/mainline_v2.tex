@@ -1,0 +1,167 @@
+% =====================================================================
+%  mainline_v2.tex  --  new front matter (Abstract + Introduction)
+%  Narrative: challenge -> component -> contribution, following the
+%  structure of the TGRS papers we borrow from, applied to what is
+%  actually implemented and measured in this repository.
+%
+%  IMPORTANT: every component named here exists in the code base and has
+%  measured numbers in docs/RESULTS.md. The frequency-decoupled pyramid is
+%  a design direction, not a claimed result, and appears only as such.
+%
+%  Compile standalone:  pdflatex mainline_v2.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\pend}{\textcolor{red}{\textbf{0.00}}}
+\title{\bfseries Partition, Not Pairs: Joint Local Partitioning and an\\[2pt]
+Identity-Preserving Protocol for Cell Instance Segmentation}
+\author{Anonymous Authors}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cell instance segmentation is decided in two places that are usually studied
+separately: the step that turns pixels into objects, and the evaluation that
+judges the objects. We show that both can fail to represent instance identity,
+and that the failures compound. \textbf{First, the decision space:} predicting
+each adjacent pair independently produces a general graph, which need not be
+transitive, and the connected-component step that follows is itself a transitive
+closure, so one wrong edge is propagated along an entire chain --- on the
+benchmark we study, a 20\% edge-error rate costs the worst tile 5{,}130 of its
+5{,}500 instances, while a parameter-free structural rule rejects none of the
+errors at the 1\% rate a competitive model actually operates at. \textbf{Second,
+the evaluation:} the public evaluation path loads instance masks through an
+8-bit buffer, never reads the released \texttt{-instancemask.tif} files, and
+re-derives objects as 8-connected components of a binary map; over all 1{,}044
+tiles this collapses 6{,}448 instance identities (232 tiles; 983 over 231 once a
+single malformed annotation is set aside), and the pinned path lowers every
+method by 0.07--0.12 PQ while compressing the differences between them.
+\textbf{Third, the attachment point:} we measure how much supervision a grouping
+head can draw on as a function of where it sits, from 0.005\% to 2.3\% of windows
+being informative, with 81.49\% of cells mixing several instances at the
+bottleneck --- which makes the question such a head is asked ill-posed there.
+We propose a head that predicts a \emph{partition} rather than independent edges:
+for every $2\times2$ window it outputs a distribution over the 15 set partitions
+of four cells, an output space in which ``$a{=}b$ and $b{=}c$ but
+$a{\neq}c$'' cannot be represented. Edge probabilities are recovered by
+marginalisation, and the posterior is used to compute the exact expected
+within-group feature mean, which is written back as a zero-initialised residual
+before the partition is predicted a second time. Alongside it we release an
+identity-preserving evaluator (58 synthetic assertions; no 8-bit containers; no
+connectivity-based relabelling) and a source-group protocol with 88 groups.
+We report a controlled study with pre-registered discard conditions, including
+the measured bounds that any such head must satisfy; the evaluation half of the
+work is independent of the architecture and can be adopted on its own.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Instance segmentation of microscopy images is judged by object-level metrics, and
+object-level metrics presuppose that the reference annotation encodes which pixels
+belong to which cell \citep{kirillov2019panoptic,shi2025cellbindb}. That
+presupposition can fail at the moment the network decides which pixels are the
+same cell, and again at the moment the benchmark consumes the annotation. We study
+the two failures together, on a public multimodal benchmark, and show that the
+second one changes the comparison that the first one is trying to win.
+
+\paragraph{A. Per-pair decisions cannot be transitive, and closure amplifies the
+violation.}
+The dominant recipe predicts, for each adjacent pair of pixels or superpixels,
+whether the two belong to the same object, then takes connected components. The
+decision space is the set of general graphs, which strictly contains graphs that
+are not transitive; the component step is a transitive closure, so it silently
+invents the edges the classifier failed to predict and propagates every local error
+along the component that contains it. The resulting damage is percolation rather
+than noise. On the benchmark we study, injecting false same-instance edges at a
+20\% rate costs the worst tile 5{,}130 of its 5{,}500 instances while the median
+tile loses four. A parameter-free structural rule --- reject an edge that lies in
+no triangle --- removes none of 1{,}575 injected errors at a 1\% rate: exactly
+where a competitive model operates, structure alone carries no signal. The gap is
+not in the classifier's accuracy but in the object it is asked to predict.
+
+\paragraph{B. Predicting a partition removes the contradiction by construction.}
+Four cells admit exactly $B_4=15$ set partitions, and none of them can express
+$a{=}b$ together with $b{=}c$ and $a{\neq}c$. A head whose output is a single
+partition therefore cannot produce a grouping that the closure step would have to
+repair. Read as a complete graph $K_4$ --- all six pairs adjacent, including the
+two diagonals --- the window constrains every pair, which matters because diagonal
+contact is the dominant measured failure of the benchmark's own evaluation path.
+We enumerate the 15 classes in a fixed canonical order, recover edge marginals by
+marginalisation, and show that independent thresholding of those marginals need not
+preserve transitivity: the discrete partition must be chosen as a whole.
+
+\paragraph{C. Where the head sits decides what it can learn.}
+A partition head only sees as much identity as its feature map retains. We measure
+the trade-off directly over all 1{,}044 tiles: at aggregation factor $A=1$ only
+0.0050\% of windows are informative; at $A=2$ there are 271{,}577 informative
+windows with 0.2445\% mixed cells; by $A=32$ (the bottleneck) 81.49\% of cells
+contain more than one instance, at which point ``which instance does this cell
+belong to'' is not a well-posed question. The same sweep shows why enlarging the
+window is not the answer: the partition count grows as a Bell number ($B_9 =
+21{,}147$), so the window stays $2\times2$ and the scale is chosen instead. This
+measurement is what fixes the attachment point, and it is reported as a bound
+rather than as a justification after the fact.
+
+\paragraph{D. The evaluation path discards the identity the method is asked to
+preserve.}
+The evaluation code of the same benchmark reads label images into a
+\texttt{uint8} buffer, applies \texttt{label(..., connectivity=2)} to the binary
+foreground, and never opens the released instance masks. Re-deriving objects this
+way merges diagonally touching cells: across all 1{,}044 tiles, 232 tiles are
+affected and 6{,}448 identities are collapsed, of which 5{,}465 come from a single
+malformed annotation, leaving 983 identities on 231 tiles. Scoring merged objects
+does not merely shift absolute values; on the same predictions it lowers every
+method by 0.07--0.12 PQ, compresses the gap between our model and a U-Net from
+0.026 to 0.008, and can reverse a pairwise ranking.
+
+\paragraph{Our approach.}
+We build the two halves together. (i) A \emph{joint-partition feedback head} sits
+on the decoder's finest feature, where the supervision sweep says a partition is
+still well defined, predicts the 15-way partition, computes the exact
+posterior-expected within-group mean, writes it back through a learned scalar
+initialised at zero, and predicts the partition again --- so the representation the
+second prediction reads is a function of the grouping just predicted. (ii) An
+\emph{identity-preserving protocol} forbids 8-bit label containers, preserves label
+values, performs no connectivity-based relabelling, streams one image at a time,
+and reports the official and corrected numbers side by side, so that the effect of
+the evaluation path is visible instead of assumed. The two are independent: the
+protocol can be adopted without the head, and vice versa.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A \textbf{joint-partition formulation} of the semantic-to-instance step: a
+      distribution over the 15 set partitions of a $2\times2$ window, with edge
+      marginals recovered by marginalisation, in which non-transitive groupings are
+      unrepresentable rather than penalised.
+\item A \textbf{partition-driven feedback rule} that writes the posterior-expected
+      group mean back into the representation (zero-initialised, so that the first
+      forward pass equals the baseline) and re-predicts the partition, together
+      with the measured bounds that constrain where such a head can be attached
+      ($0.005\%$--$2.3\%$ informative windows; $81.49\%$ mixed cells at the
+      bottleneck).
+\item An \textbf{identity-preserving evaluation protocol} and audit that quantify
+      the loss of instance identity in a public benchmark ($6{,}448$ identities on
+      $232$ tiles; $983$ on $231$ after excluding one malformed file) and show
+      that the pinned path shifts every method by $0.07$--$0.12$ PQ and can reverse
+      a pairwise ranking.
+\end{itemize}
+
+\paragraph{Scope.}
+The audit is restricted to the pinned commit, entry point and demonstration files
+we inspected; we do not claim that any published number is wrong. The modelling
+results are reported under pre-registered discard conditions, and the measured
+bounds are stated with the module so that its contribution can be read against what
+the supervision supports.
+
+\end{document}

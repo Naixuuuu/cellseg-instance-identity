@@ -1,0 +1,40 @@
+# ---- data / licences: not redistributed ----
+_verify_csbench/
+cellseg-plan/audit/instances/
+cellseg-plan/audit/real_masks/
+*.tif
+*.tiff
+*.zip
+*.bin
+
+# ---- model weights / checkpoints ----
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- local scratch ----
+*.log
+_logs/
+tmp/
+scratch/
+
+# ---- local-only records (never commit) ----
+*.local.md
+*.local.json
+*.local.txt

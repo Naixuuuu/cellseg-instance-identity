@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192.0mm" height="82.8mm" viewBox="0 0 1583 683"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#202830"/></marker></defs><rect width="1583" height="683" fill="white"/>
+<path d="M465,35 L465,665" stroke="#D0D5DA" stroke-width="2" fill="none"/>
+<path d="M975,35 L975,665" stroke="#D0D5DA" stroke-width="2" fill="none"/>
+<text x="30" y="44" font-family="Arial, Helvetica, sans-serif" font-size="25" text-anchor="start" font-weight="700" fill="#202830">(a) Joint partitions</text>
+<rect x="135" y="87" width="85" height="85" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<text x="177.5" y="136.5" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">0</text>
+<rect x="220" y="87" width="85" height="85" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<text x="262.5" y="136.5" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">1</text>
+<rect x="135" y="172" width="85" height="85" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<text x="177.5" y="221.5" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">2</text>
+<rect x="220" y="172" width="85" height="85" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<text x="262.5" y="221.5" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">3</text>
+<path d="M150,315 L290,315" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M150,315 L150,455" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M290,315 L290,455" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M150,455 L290,455" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M150,315 L290,455" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M290,315 L150,455" stroke="#202830" stroke-width="2" fill="none"/>
+<circle cx="150" cy="315" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="290" cy="315" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="150" cy="455" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="290" cy="455" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<text x="220" y="506" font-family="Arial, Helvetica, sans-serif" font-size="23" text-anchor="middle" font-weight="700" fill="#202830">K4: all 6 pairs</text>
+<text x="220" y="544" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="400" fill="#202830">4 edges + 2 diagonals</text>
+<text x="220" y="611" font-family="Arial, Helvetica, sans-serif" font-size="25" text-anchor="middle" font-weight="700" fill="#202830">B4 = 15 set partitions</text>
+<text x="495" y="44" font-family="Arial, Helvetica, sans-serif" font-size="25" text-anchor="start" font-weight="700" fill="#202830">(b) Partition probabilities</text>
+<rect x="525" y="87" width="390" height="46" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="720.0" y="117.0" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">Four cell features</text>
+<path d="M720,133 L720,154" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="159" width="390" height="46" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="720.0" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">MLP</text>
+<path d="M720,205 L720,226" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="231" width="390" height="46" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="720.0" y="261.0" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">15 logits</text>
+<path d="M720,277 L720,298" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="303" width="390" height="46" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="720.0" y="333.0" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">softmax</text>
+<path d="M720,349 L720,370" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="375" width="390" height="46" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="720.0" y="405.0" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">P(π): valid set partitions</text>
+<path d="M720,421 L720,442" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="447" width="390" height="46" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="720.0" y="477.0" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">Marginalization</text>
+<path d="M720,493 L720,514" stroke="#202830" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="525" y="519" width="390" height="46" rx="8" stroke="#28649A" fill="#F0F6FB" stroke-width="2"/>
+<text x="720.0" y="549.0" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">q_ij</text>
+<text x="720" y="598" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">Globally compatible marginals</text>
+<text x="720" y="630" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="400" fill="#202830">Separate edge thresholding:</text>
+<text x="720" y="660" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="700" fill="#202830">transitivity is not guaranteed</text>
+<text x="1005" y="44" font-family="Arial, Helvetica, sans-serif" font-size="25" text-anchor="start" font-weight="700" fill="#202830">(c) Window interpretation</text>
+<rect x="1005" y="83" width="560" height="267" rx="8" stroke="#AD4141" fill="white" stroke-width="3"/>
+<text x="1285" y="119" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="middle" font-weight="700" fill="#AD4141">Incorrect: 4 edges only</text>
+<rect x="1030" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1080" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1030" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1080" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<circle cx="1055.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1105.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1055.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1105.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<rect x="1162" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1212" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1162" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1212" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<path d="M1187.0,180.0 L1237.0,230.0" stroke="#26734D" stroke-width="4" fill="none"/>
+<circle cx="1187.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1237.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1187.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1237.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<rect x="1294" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1344" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1294" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1344" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<path d="M1369.0,180.0 L1319.0,230.0" stroke="#26734D" stroke-width="4" fill="none"/>
+<circle cx="1319.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1369.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1319.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1369.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<rect x="1426" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1476" y="155" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1426" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<rect x="1476" y="205" width="50" height="50" rx="0" stroke="#626970" fill="white" stroke-width="1.5"/>
+<path d="M1451.0,180.0 L1501.0,230.0" stroke="#26734D" stroke-width="4" fill="none"/>
+<path d="M1501.0,180.0 L1451.0,230.0" stroke="#26734D" stroke-width="4" fill="none"/>
+<circle cx="1451.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1501.0" cy="180.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1451.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1501.0" cy="230.0" r="5" fill="#28649A" stroke="white" stroke-width="2"/>
+<text x="1285" y="298" font-family="Arial, Helvetica, sans-serif" font-size="21" text-anchor="middle" font-weight="400" fill="#202830">Diagonal-only merges are invisible</text>
+<text x="1285" y="329" font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" font-weight="400" fill="#202830">3 such partitions vs. all separate</text>
+<rect x="1005" y="378" width="560" height="260" rx="8" stroke="#26734D" fill="white" stroke-width="3"/>
+<text x="1285" y="417" font-family="Arial, Helvetica, sans-serif" font-size="25" text-anchor="middle" font-weight="700" fill="#26734D">Correct: K4</text>
+<path d="M1050,466 L1158,466" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M1050,466 L1050,574" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M1158,466 L1158,574" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M1050,574 L1158,574" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M1050,466 L1158,574" stroke="#202830" stroke-width="2" fill="none"/>
+<path d="M1158,466 L1050,574" stroke="#202830" stroke-width="2" fill="none"/>
+<circle cx="1050" cy="466" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1158" cy="466" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1050" cy="574" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<circle cx="1158" cy="574" r="10" fill="#28649A" stroke="white" stroke-width="2"/>
+<text x="1360" y="508" font-family="Arial, Helvetica, sans-serif" font-size="22" text-anchor="middle" font-weight="700" fill="#202830">15 classes; all 6 pairs</text>
+<text x="1360" y="554" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle" font-weight="400" fill="#202830">No additional parameters</text>
+</svg>

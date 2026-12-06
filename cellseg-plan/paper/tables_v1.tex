@@ -1,0 +1,502 @@
+% =====================================================================
+%  tables_v1.tex
+%  Drop-in replacement for the 11 table environments and the 4 figure
+%  captions of main.tex, in document order.
+%
+%  NUMBER POLICY
+%  * Measured model results are from the round-1 results file in
+%    ../experiments/ (test: 155 tiles, 14 source groups; val: 201 tiles).
+%    They are PILOT PROTOCOL v1, single seed, and are superseded by v2
+%    (linear warmup 100 steps, lr 5e-5, per-step cosine, boundary
+%    pos_weight 10).  They are kept here as pilot values, not as final
+%    results.
+%  * Audit / simulation values are from the four JSON files named in
+%    tables_notes.md.  No value in this file is invented.
+%  * Every cell that has not been run is marked with the tbd macro.
+%  * The old red 0.00 placeholder is deliberately NOT used anywhere here.
+%
+%  REQUIRED PACKAGES (already in main.tex): booktabs, amssymb,
+%  graphicx, xcolor, hyperref (for \path).
+%  This is a fragment: \input it where the tables belong.
+% =====================================================================
+
+% explicit "to be determined" marker; deliberately distinct from the old placeholder
+\newcommand{\tbd}[1]{\textcolor{orange}{\textit{[tbd: #1]}}}
+
+% consistent table-note block
+\newcommand{\tabnote}[1]{\par\smallskip{\footnotesize\raggedright\noindent #1\par}}
+
+% =====================================================================
+% Figure 1 (fig:loop)
+% =====================================================================
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_loop_innovation.pdf}
+\caption{This figure shows the conventional one-way semantic-to-instance
+pipeline (left) beside the closed loop studied here (right): the predicted
+grouping re-averages the features, and the prediction is repeated on the
+re-averaged features. The reader should see that the only change is the
+direction of information flow --- the network's own output reshapes the
+representation on which its next prediction is made --- while the lower
+panels record that correction is not guaranteed, global consistency is not
+proved, and the measured upper bound on the gain over a parameter-free
+structural rule is small.}
+\label{fig:loop}
+\end{figure*}
+
+% =====================================================================
+% Table 1 (tab:cohort)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Cohort-level audit of the released instance masks, with the
+degenerate annotation separated from the remaining 1{,}043 tiles. An
+identity is counted as merged when it shares an 8-connected component of
+the foreground with another identity, which is what the pinned entry point
+computes on the binary mask. ``--'' marks a statistic not defined for a
+single tile. All values are measured, not estimated.}
+\label{tab:cohort}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrr}
+\toprule
+ & All tiles & Degenerate & Remaining \\
+\midrule
+Tiles audited & 1{,}044 & 1 & 1{,}043 \\
+Instance labels & 107{,}936 & 5{,}500 & 102{,}436 \\
+\midrule
+Tiles affected by 8-connectivity & 232 (22.22\%) & 1 & 231 (22.15\%) \\
+Instance identities merged & 6{,}448 & 5{,}465 & 983 \\
+\quad merged already at 4-connectivity & 5{,}463 & 5{,}463 & 0 \\
+\quad merged only by diagonal contact & 985 & 2 & 983 \\
+Merged per affected tile, median & 2 & -- & 2 \\
+Merged per affected tile, maximum & 5{,}465 & 5{,}465 & 141 \\
+Merged identities in H\&E tiles & 6{,}087 & 5{,}465 & 622 (63.3\%) \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: \path{audit/analysis_merge_accounting.py} $\rightarrow$
+\path{audit/analysis_merge_accounting.json} (\texttt{all\_tiles},
+\texttt{excluding\_degenerate}, \texttt{degenerate\_tiles[0]},
+\texttt{per\_stain\_excluding\_degenerate.HE}). Deterministic audit of all
+1{,}044 released masks; no model training and no seed variance. The H\&E
+row reports $622/983=63.3\%$ after the degenerate tile is excluded; the
+all-tiles H\&E value 6{,}087 is dominated by that tile and is not a cohort
+statement.}
+\end{table}
+
+% =====================================================================
+% Table 2 (tab:synth)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Synthetic assertions for the corrected evaluator. All 58
+assertions pass. Values shown are the expected behaviour encoded in the
+test cases, not experimental results.}
+\label{tab:synth}
+\small
+\begin{tabular}{lll}
+\toprule
+Case & Checked quantity & Expected \\
+\midrule
+Labels $>255$ & distinct values preserved under \texttt{int32} & 300 \\
+Labels $>255$ & collapse under a \texttt{uint8} copy & $<300$ \\
+Diagonal contact & corrected evaluator objects & 2 \\
+Diagonal contact & 8-connected objects on binary mask & 1 \\
+Edge contact & corrected evaluator objects & 2 \\
+Edge contact & objects on binary mask, 4- and 8-connectivity & 1 \\
+Fragmented instance & objects from label values & 1 \\
+Fragmented instance & objects from binary mask & 2 \\
+Empty GT & recall & undefined \\
+Empty prediction & precision & 0.0 \\
+Both empty & Dice (defined convention) & 1.0 \\
+Perfect match & PQ & 1.0 \\
+Merge ($2\to1$) & merge events & 1 \\
+Split ($1\to2$, uneven) & split events / TP & 1 / 1 \\
+Split ($1\to2$, exact halves) & IoU per half & $0.50$ \\
+Border-truncated object & PQ & 1.0 \\
+Non-contiguous labels $\{2,5,60\}$ & objects & 3 \\
+8-bit instance map input & error raised & \texttt{LabelDtypeError} \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: \path{audit/synth_cases.py} (the runner reports
+\texttt{PASSED 58 / 58}) and \path{audit/corrected_eval.py}. Deterministic unit
+checks on synthetic arrays; no dataset run, no seed, no confidence
+interval. The table lists cases, not assertions: one case may contain
+several checks, which is why 18 rows carry 58 assertions.}
+\end{table}
+
+% =====================================================================
+% Table 3 (tab:cascade)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Propagation of false same-instance links on ground-truth-derived
+instance graphs. Radius-2 linkable pairs, 1{,}038 tiles as reported by the
+script. ``Instances lost'' counts ground-truth instances no longer in
+their own component. Values are measured simulations, not model results.}
+\label{tab:cascade}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+False-positive rate & 1\% & 5\% & 10\% & 20\% \\
+\midrule
+Mean instances lost per tile & 1.52 & 4.41 & 8.18 & 14.10 \\
+Worst tile & 393 & 1{,}938 & 3{,}615 & 5{,}130 \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: \path{audit/falsify_designA_v3_cmp.py} $\rightarrow$
+\path{audit/falsify_designA_v3_cmp.json}, rows
+\texttt{M0\_cc|0.01} to \texttt{M0\_cc|0.20} (\texttt{mean\_lost},
+\texttt{worst\_lost}, \texttt{n\_tiles}=1{,}038). Deterministic simulation
+on ground-truth contact graphs; no training run and no seed.
+\textbf{Note:} the source JSON reports \texttt{n\_tiles}=1{,}038; the
+1{,}044 figure in \path{main.tex}'s caption should be reconciled against
+the source (see \path{tables_notes.md}).}
+\end{table}
+
+% =====================================================================
+% Figure 2 (fig:modpart)
+% =====================================================================
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_module_partition.pdf}
+\caption{This figure shows the joint-partition head: a $2\times2$ window of
+feature-map cells read as a complete graph $K_4$, the 15 set partitions of
+four elements, the recovery of edge probabilities by marginalisation, and
+the correction from a four-edge to a six-pair reading. The reader should see
+that a non-transitive grouping is not representable inside a window,
+that the $K_4$ reading constrains diagonal contact as well as edge contact
+at no additional parameters or FLOPs, and that the restriction is local: it
+establishes nothing about global consistency.}
+\label{fig:modpart}
+\end{figure*}
+
+% =====================================================================
+% Figure 3 (fig:modavg)
+% =====================================================================
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_module_average.pdf}
+\caption{This figure shows the two-pass re-averaging mechanism and the
+overlapping-window consistency signal: pass~1 proposes groups, features are
+re-averaged within the predicted groups, and pass~2 re-predicts on the
+updated features; panel~(c) shows that a shared pair is seen by at most two
+windows and a diagonal pair by only one. The reader should see that
+re-averaging can revise a wrong grouping because the members' features
+have been contaminated, but that correction is not guaranteed, and that
+the consistency term is weak by construction because its redundancy is at
+most two.}
+\label{fig:modavg}
+\end{figure*}
+
+% =====================================================================
+% Figure 4 (fig:arch)
+% =====================================================================
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_arch_A2.pdf}
+\caption{This figure shows the SAM2-UNet encoder--decoder with the
+Group-Feedback Block side-attached to the decoder's finest feature at
+$1/4$, together with the provenance of each component. The reader should see
+that $1/4$ corresponds to mask stride $4$, i.e.\ aggregation factor
+$A=4$ (4.8816\% mixed cells, 1.1730 instances per cell, 181{,}769
+informative windows), that the semantic head still reads this feature
+directly so the main forward path is unchanged, and that the coarser
+$1/32$ level is ill-posed (81.4861\% mixed cells).}
+\label{fig:arch}
+\end{figure*}
+
+% =====================================================================
+% Table 4 (tab:scale)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Usable supervision as a function of the aggregation factor $A$,
+i.e.\ of where the partition head is attached. A cell is \emph{mixed} if
+it contains more than one instance; a window is usable only if all four
+cells lie fully inside the foreground and no cell is mixed. All 1{,}044
+tiles; every value is measured.}
+\label{tab:scale}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+$A$ & stride & mixed cells (\%) & usable & informative & instances \\
+    &        &                  & windows & windows & per cell \\
+\midrule
+1  & 1/1  & 0.0000 & 17{,}958{,}928 & 6{,}379   & 1.0000 \\
+2  & 1/2  & 0.2445 & 4{,}208{,}710  & 271{,}577 & 1.0127 \\
+3  & 1/3  & 1.9581 & 1{,}421{,}008  & 207{,}750 & 1.0814 \\
+\textbf{4} & \textbf{1/4} & \textbf{4.8816} & \textbf{561{,}922} & \textbf{181{,}769} & \textbf{1.1730} \\
+6  & 1/6  & 14.2991 & 125{,}946     & 82{,}916  & 1.4430 \\
+8  & 1/8  & 25.1707 & 40{,}241      & 34{,}312  & 1.7979 \\
+16 & 1/16 & 62.3664 & 3{,}673       & 3{,}578   & 4.0347 \\
+32 & 1/32 & 81.4861 & 1{,}391       & 1{,}385   & 5.2835 \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: \path{audit/scale_check/scale_for_gfb.py} $\rightarrow$
+\path{audit/analysis_scale_for_gfb.json} (\texttt{rows[*].agg},
+\texttt{mixed\_cell\_pct}, \texttt{usable\_pct\_of\_all},
+\texttt{informative\_pct\_of\_all}, \texttt{total\_windows},
+\texttt{instances\_per\_cell}); window counts are the run's counts, and the
+percentages in the JSON are what the text quotes. Deterministic
+measurement over all 1{,}044 tiles; no model training and no seed. The bold
+row is the attachment actually used: $1/4 \Leftrightarrow A=4$, not
+$A=2$; the informative share is 2.3148\% at $A=4$.}
+\end{table}
+
+% =====================================================================
+% Table 5 (tab:corrected)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Same prediction files, two evaluation paths (pilot protocol v1;
+see note). The upper block contains the measured A0/A2/A4/A5/A6 rows; the
+lower block lists rows whose predictions have not yet been run through
+either path. $\Delta$ is corrected minus pinned. Rank is within the
+A0--A6 block only; $a\to b$ gives pinned rank $\to$ corrected rank.}
+\label{tab:corrected}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & PQ (pinned) & PQ (corrected) & $\Delta$ (corr.\ $-$ pinned) & Rank \\
+\midrule
+\multicolumn{5}{l}{\emph{Measured pilot ablation (protocol v1, seed 1024)}} \\
+A0 (per-pair)         & 0.1342 & 0.2053 & $+0.0711$ & $4\to5$ \\
+A2 (joint)            & 0.1841 & 0.2819 & $+0.0978$ & $3\to3$ \\
+A4 (re-averaging)     & 0.1266 & 0.2146 & $+0.0880$ & $5\to4$ \\
+A5 (joint + re-avg)   & 0.2309 & 0.3294 & $+0.0985$ & $2\to2$ \\
+A6 (ours, full)       & 0.2352 & 0.3378 & $+0.1026$ & $1\to1$ \\
+\midrule
+\multicolumn{5}{l}{\emph{Pending rows (no run through either path yet)}} \\
+A1 (motif pruning)                   & \multicolumn{4}{c}{\tbd{pending v2 A0}} \\
+U-Net \citep{ronneberger2015unet}    & \multicolumn{4}{c}{\tbd{not run}} \\
+SAM2-UNet \citep{xiong2026sam2unet}  & \multicolumn{4}{c}{\tbd{not run}} \\
+B0 (vanilla SAM2-UNet)               & \multicolumn{4}{c}{\tbd{v2 rerun}} \\
+Cellpose3                            & \multicolumn{4}{c}{\tbd{not run}} \\
+Cellpose4                            & \multicolumn{4}{c}{\tbd{not run}} \\
+cellSAM                              & \multicolumn{4}{c}{\tbd{not run}} \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: the round-1 results file in \path{../experiments/}, \S1
+(test table; columns ``PQ corrected'' and ``PQ official''), with A6 =
+``ours, full''. Status: pilot protocol v1, single seed, superseded by v2 (warmup + lower LR); final numbers pending.
+Pilot run: single seed (1024), 20 epochs, test split (155 tiles); 3-seed means in progress.
+Check:
+$0.3378-0.2352=+0.1026$. The only rank change in the A0--A6 block is
+A0/A4 ($4\to5$ and $5\to4$); the A0/A2/A5 order is unchanged. A1 is the
+decisive control of Section~\ref{sec:res-abl}.
+B0 is the vanilla SAM2-UNet + fixed-watershed baseline (no GFB side branch) and
+the candidate source for the SAM2-UNet row; its two v1 pilot runs are
+0.2788 and 0.1823, so it is not entered as a single value. The 155-tile
+macro mean includes a 4-tile mIF slice with pilot PQ 0.0052 (see
+Table~\ref{tab:subgroup}). Derived gap compression (corrected $\to$
+pinned): A2$-$A0 $0.0766\to0.0499$ ($-35\%$), A5$-$A0 $0.1241\to0.0967$
+($-22\%$), A6$-$A5 $0.0084\to0.0043$ ($-49\%$).}
+\end{table}
+
+% =====================================================================
+% Table 6 (tab:errors)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Error decomposition under the corrected protocol (pilot protocol
+v1; see note). Merge and split follow the explicit rule in
+Section~\ref{sec:protocol}; the denominator is the number of ground-truth
+objects. SQ, RQ and Dice are measured; merge/split event counts have not
+been exported.}
+\label{tab:errors}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & SQ & RQ & Dice & Merge & Split & Fn from merge \\
+\midrule
+A0 (per-pair)       & 0.6296 & 0.3114 & 0.6130 & \tbd{pending} & \tbd{pending} & \tbd{pending} \\
+A2 (joint)          & 0.6511 & 0.4184 & 0.6719 & \tbd{pending} & \tbd{pending} & \tbd{pending} \\
+A4 (re-averaging)   & 0.6366 & 0.3274 & 0.5926 & \tbd{pending} & \tbd{pending} & \tbd{pending} \\
+A5 (joint + re-avg) & 0.6739 & 0.4821 & 0.6785 & \tbd{pending} & \tbd{pending} & \tbd{pending} \\
+A6 (ours, full)     & 0.6727 & 0.4924 & 0.6921 & \tbd{pending} & \tbd{pending} & \tbd{pending} \\
+\midrule
+U-Net     & \multicolumn{6}{c}{\tbd{not run}} \\
+SAM2-UNet & \multicolumn{6}{c}{\tbd{not run}} \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: the round-1 results file in \path{../experiments/}, \S1
+(columns ``SQ corrected'', ``RQ corrected'', ``Dice''). Status: pilot protocol v1, single seed, superseded by v2 (warmup + lower LR); final numbers pending.
+Pilot run: single seed (1024), 20 epochs, test split (155 tiles); 3-seed means in progress.
+Merge, split and Fn-from-merge are
+per-object event counts that the round-1 results file does not report; they remain
+\tbd{pending} until the evaluator exports the event tables. U-Net and
+SAM2-UNet predictions have not been run; B0 is added to
+Table~\ref{tab:corrected} as the candidate SAM2-UNet instantiation.}
+\end{table}
+
+% =====================================================================
+% Table 7 (tab:ablation)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Ablation (pilot protocol v1; see note). A2 isolates the joint
+partition without re-averaging; A4 isolates re-averaging with independent
+per-pair decisions; A5 combines them; A6 adds the consistency term. A1 is
+the decisive comparison: a parameter-free structural rule on the same
+predicted graph. A7 is a dense model with a matched parameter budget.}
+\label{tab:ablation}
+\small
+\begin{tabular}{llcccr}
+\toprule
+ID & Joint partition & Re-averaging & Consistency & Structural rule & PQ \\
+\midrule
+A0 & -- & -- & -- & -- & 0.2053 \\
+A1 & -- & -- & -- & motif pruning & \tbd{pending v2 A0} \\
+A2 & \checkmark & -- & -- & -- & 0.2819 \\
+A4 & -- & \checkmark & -- & -- & 0.2146 \\
+A5 & \checkmark & \checkmark & -- & -- & 0.3294 \\
+A6 & \checkmark & \checkmark & \checkmark & -- & \textbf{0.3378} \\
+A7 & \multicolumn{3}{c}{dense model, matched parameter budget} & -- & \tbd{not run} \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: the round-1 results file in \path{../experiments/}, \S1
+(column ``PQ corrected'', test split). Status: pilot protocol v1, single seed, superseded by v2 (warmup + lower LR); final numbers pending.
+Pilot run: single seed (1024), 20 epochs, test split (155 tiles); 3-seed means in progress.
+Pilot seed spread where available: A0 $0.2053/0.2198/0.2484$
+(reported $0.2245\pm0.0220$), A5 $0.3294/0.1490/0.2806$ (reported
+$0.2530\pm0.0755$), A6 $0.3378/0.1339$ (two runs), B0 $0.2788/0.1823$
+(two runs). The collapse is not specific to the feedback loop: the vanilla
+baseline also varies by 1.5$\times$. A5's seed 1025 collapse means the
+first-round claim that A5 exceeds A0 by about 0.12 is withdrawn; the pilot
+mean difference is $+0.0285$ against an A5 sd of 0.0755. Validation (201
+tiles, same pilot seed, corrected PQ): A0 0.2987, A2 0.3614, A4 0.3080, A5
+0.4017, A6 0.4034. A1 and A7 were not run.}
+\end{table}
+
+% =====================================================================
+% Table 8 (tab:interaction)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Interaction term for the two mechanisms (pilot protocol v1; see
+note), following the $2\times2$ convention
+$I = \mathrm{PQ}_{11} - \mathrm{PQ}_{10} - \mathrm{PQ}_{01} +
+\mathrm{PQ}_{00}$ with (A5, A2, A4, A0). A positive interaction is not by
+itself evidence of a novel mechanism; it must be accompanied by the
+error-type changes in Table~\ref{tab:errors}.}
+\label{tab:interaction}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Quantity & PQ$_{11}$ & PQ$_{10}$ & PQ$_{01}$ & PQ$_{00}$ \\
+\midrule
+Value & 0.3294 & 0.2819 & 0.2146 & 0.2053 \\
+Interaction $I$ & \multicolumn{4}{c}{$+0.0382$} \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: the round-1 results file in \path{../experiments/}, \S3.3
+(interaction term) and \S1 (test PQ). Status: pilot protocol v1, single seed, superseded by v2 (warmup + lower LR); final numbers pending.
+Pilot run: single seed (1024), 20 epochs, test split (155 tiles); 3-seed means in progress.
+Arithmetic: $0.3294-0.2819-0.2146+0.2053=+0.0382$. The separate
+A4$-$A0 contrast quoted in the text is $+0.0093$; it is a main effect, not
+the interaction.}
+\end{table}
+
+% =====================================================================
+% Table 9 (tab:blindspot)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Limit of a structure-only rule, measured on ground-truth contact
+graphs. ``Survive'' counts injected wrong links that the rule cannot
+reject because they lie in at least one triangle; ``closed wrong
+triangles'' counts the triangles that make them survive.}
+\label{tab:blindspot}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+False-positive rate & 1\% & 5\% & 10\% & 20\% \\
+\midrule
+Injected wrong links & 1{,}575 & 4{,}610 & 8{,}822 & 17{,}472 \\
+Survive pruning & 0 & 54 & 443 & 2{,}640 \\
+Survive (\%) & 0.00 & 1.17 & 5.02 & 15.11 \\
+Closed wrong triangles & 0 & 18 & 152 & 1{,}037 \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: \path{audit/analysis_triangle_blindspot.py} $\rightarrow$
+\path{audit/analysis_triangle_blindspot.json}, \texttt{rates.*}
+(\texttt{false\_edges}, \texttt{false\_edges\_in\_triangle},
+\texttt{survive\_pruning\_pct}, \texttt{closed\_false\_triangles};
+\texttt{tiles}=1{,}038). Deterministic simulation on ground-truth graphs;
+no model run and no seed. This is a bound computed on GT graphs, not a
+re-measurement on real predictions; the text says so.}
+\end{table}
+
+% =====================================================================
+% Table 10 (tab:subgroup)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Test-split breakdown of the A6 (full) result by staining, with
+the 10$\times$Genomics H\&E subset separated (pilot protocol v1; see
+note). Tile counts are the 155-tile test split, not the 1{,}044-tile
+cohort; the five subgroups sum to 155. PQ is image-macro within each row,
+and $\Delta$ is A6 minus A0. mIF has only four tiles and a near-zero PQ,
+so it is an outlier that must be reported separately rather than absorbed
+into the macro mean.}
+\label{tab:subgroup}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Subgroup & Tiles & PQ (A6) & PQ (A0) & $\Delta$ (A6$-$A0) [95\% CI] \\
+\midrule
+All (image-macro)   & 155 & 0.3378 & 0.2053 & $+0.1325$ (\tbd{CI}) \\
+10$\times$Genomics H\&E & 33 & 0.3965 & \tbd{A0} & \tbd{CI} \\
+H\&E                & 60  & 0.3271 & \tbd{A0} & \tbd{CI} \\
+DAPI                & 30  & 0.3868 & \tbd{A0} & \tbd{CI} \\
+ssDNA               & 28  & 0.2864 & \tbd{A0} & \tbd{CI} \\
+mIF                 & 4   & 0.0052 & \tbd{A0} & \tbd{CI} \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: the round-1 results file in \path{../experiments/},
+\S6.5.1 (per-stain A6 test breakdown: $n$ and PQ) for the five subgroup
+rows, and \S1 for the All row (A6 0.3378, A0 0.2053). Status: pilot protocol v1, single seed, superseded by v2 (warmup + lower LR); final numbers pending.
+Pilot run: single seed (1024), 20 epochs, test split (155 tiles); 3-seed means in progress.
+The five subgroup rows sum to
+$33+60+30+28+4=155$; the All row is their aggregate, not an additional
+subgroup. mIF (n=4) is an outlier subgroup; per-stain breakdown is reported separately.
+The All-row $\Delta$ is the difference of the two image-macro
+means; its group-resampled 95\% CI is \tbd{CI}. Per-stain A0
+values were not exported, so those cells are \tbd{A0}. The cohort counts
+sometimes quoted for this table (H\&E 405, DAPI 303, ssDNA 276, mIF 60)
+are not test counts and are deliberately not used here.}
+\end{table}
+
+% =====================================================================
+% Table 11 (tab:efficiency)
+% =====================================================================
+\begin{table}[t]
+\centering
+\caption{Cost. Post-processing time is included; peak memory is to be
+measured, not estimated. No profiling run has been completed, so every
+cost cell is marked \tbd{not run}.}
+\label{tab:efficiency}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Params (M) & FLOPs (G) & Peak mem (GB) & Latency (ms) \\
+\midrule
+SAM2-UNet           & \tbd{not run} & \tbd{not run} & \tbd{not run} & \tbd{not run} \\
+Ours (full)         & \tbd{not run} & \tbd{not run} & \tbd{not run} & \tbd{not run} \\
+Ours without module & \tbd{not run} & \tbd{not run} & \tbd{not run} & \tbd{not run} \\
+\bottomrule
+\end{tabular}
+\tabnote{Source: none yet. Profiling protocol: same input resolution
+($352\times352$), same batch size, same watershed parameters, and the same
+device for all rows; report total and trainable parameters, FLOPs, peak GPU
+memory and latency with post-processing included. Parameter counts quoted
+in \path{main.tex} are configuration counts, not profiling results, and are
+therefore not entered here. No training run and no seed apply to this
+table.}
+\end{table}

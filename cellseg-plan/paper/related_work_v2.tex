@@ -1,0 +1,138 @@
+% =====================================================================
+%  related_work_v2.tex
+%  Replacement for Section 2 of main.tex.  Fragment runs from
+%  \section{Related Work} up to (but excluding) \section{Audit of the
+%  Ground-Truth Path}.  Requires refs.bib + refs_related_work.bib.
+%  Citation style follows the draft: natbib numeric, \citep / \citet.
+% =====================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Semantic-to-instance conversion in microscopy.}
+Most cell-segmentation systems predict a per-pixel quantity and convert it into
+objects afterwards. The quantity may be a distance or flow field whose basins or
+trajectories define objects \citep{graham2019hover,stringer2021cellpose}, a
+star-convex radial parametrisation \citep{schmidt2018stardist}, a boundary-aware
+representation \citep{mendelson2026boundary}, or a foreground probability consumed
+by marker-controlled watershed, with markers and foreground learned jointly or
+separately \citep{lux2020marker,wolf2017learned}. Except where the operator is
+itself trained end to end \citep{wolf2017learned}, the step that turns a learned
+field into objects is fixed at inference time and absent from the training
+objective. One alternative removes the operator altogether by moving identity into
+the label space: a labelling derived from the four-colour theorem recasts instance
+segmentation as four-class semantic segmentation \citep{zhang2025fourcolor}. We keep
+the fixed operator, ask a narrower question --- whether the local decisions feeding
+it can be taken jointly rather than pairwise --- and claim nothing about the
+conversion family itself.
+
+\paragraph{Boundary and relation classification.}
+A second family predicts relations rather than objects. Boundary-weighted objectives
+for touching nuclei go back to the original U-Net formulation
+\citep{ronneberger2015unet}, and a shape stream adds an explicit boundary branch
+\citep{takikawa2019gated}. Learned affinity graphs \citep{turaga2009maximin} and
+recursive or scale-predicting region merging
+\citep{chen2016recursive,lv2023deepmerge} decide whether two adjacent regions belong
+together. More recent work classifies candidate watershed boundaries from a boundary
+signature and merges across accepted ones \citep{liang2025ceb}, while oversegmented
+fragments are corrected after the fact by a transport-based criterion
+\citep{chen2025geo}. All of these predict edge-wise decisions, a representation that
+admits intransitive combinations (A merged with B, B with C, A kept apart from C)
+unless closure is imposed afterwards. We instead predict a partition of a
+$2\times2$ window, i.e.\ one of the 15 set partitions of its four cells read as a
+complete graph, so that such combinations are not representable. The restriction is
+local: it removes contradictions inside a window and establishes nothing about
+global consistency.
+
+\paragraph{Mask embeddings and slot decoding.}
+Predicting per-object vectors and forming masks by an inner product with per-pixel
+features is standard, and its transformer variant reads a fixed set of queries as
+mask slots or cluster centres \citep{cheng2022maskformer,yu2022kmax}. Discriminative
+embedding losses establish the pull-together/push-apart formulation and note that the
+embedding width need not match the instance count
+\citep{debrabandere2017discriminative}, and panoptic training has been posed as a
+differentiable combinatorial optimisation over segments \citep{abbas2021panoptic}.
+These decoders settle the question inside the network, supervised by the instance
+annotation itself. We use none of them: the head we study emits neither masks nor
+embeddings but a label for a local window of the feature map, attached to the
+decoder's finest feature rather than to a query set. We therefore present nothing in
+this family as our own and use it only as a reference point.
+
+\paragraph{Conditioning, normalisation and metadata.}
+Feature-wise linear modulation is the standard mechanism for injecting a conditioning
+signal into a convolutional stack \citep{perez2017film}, and conditioning
+segmentation on acquisition metadata has been studied directly
+\citep{lemay2021metadata}. Region-wise normalisation \citep{yu2019regionnorm},
+AdaIN-style adaptation \citep{oh2022adain}, two-stage adaptation across stains
+\citep{hou2019dapnet}, per-centre normalisation in multi-centric histopathology
+\citep{andreux2020siloed} and gated fusion of skip features
+\citep{mittal2026safvit} belong to one engineering tradition. We reuse these
+components and present none of them as a contribution. We also decline to condition
+on stain labels, which the benchmark provides: in this data stain is confounded with
+tissue, species and acquisition source \citep{shi2025cellbindb}, so a
+stain-conditioned component could not be credited with a stain effect, and our
+signal comes from image statistics alone.
+
+\paragraph{Post-processing as a learned component.}
+Several works make part of the post-processing differentiable or learnable: the
+binarisation threshold is predicted per pixel \citep{liao2019db}, region merging is
+learned together with its scale \citep{lv2023deepmerge}, and refinement is spent
+adaptively on uncertain locations \citep{kirillov2019pointrend}. Training objectives
+have been reshaped to the same end, for instance by aggregating the loss per instance
+so that small objects are not swamped by large ones \citep{kofler2022blobloss}.
+Parameter-free structural post-processing, which prunes edges of an affinity graph by
+a local motif, is the opposite extreme: it has no learnable parameters and applies to
+any graph. We adopt such a rule as the baseline our module must beat, and the
+comparison is unflattering to us: at the error rates a competitive model reaches, the
+rule is silent. What distinguishes our module is not that it learns
+post-processing but that it changes the features on which the next prediction is
+made, leaving the watershed step fixed and identical across methods.
+
+\paragraph{Benchmarks and evaluation practice.}
+Cell-segmentation benchmarks now span modalities and scales, from multi-modality
+challenge data \citep{ma2024multimodality} to the one we audit
+\citep{shi2025cellbindb}; per-modality models with a classification front end are a
+documented alternative \citep{lou2023multistream}. Instance-level scoring follows the
+panoptic convention of matching predicted and reference objects by IoU
+\citep{kirillov2019panoptic}. What such a score measures has itself been examined:
+for fluorescence nuclei the usual metrics were argued not to capture the error modes
+that matter, and a framework separating error types was proposed instead
+\citep{caicedo2019evaluation}; a taxonomy of metric pitfalls
+\citep{reinke2024pitfalls} and a metric-selection procedure driven by a structured
+problem description, which covers instance segmentation explicitly
+\citep{maierhein2024metricsreloaded}, are now available.
+Confidence estimation and selective prediction
+\citep{borges2024softdice,fu2026segwithu} ask when a prediction should be trusted.
+Our audit asks none of these questions: it examines what the reference annotation
+contains by the time the metric consumes it.
+
+\paragraph{Benchmark auditing, reproducibility, and the object of audit.}
+That evaluation practice is worth auditing is established. Competition rankings were
+shown to be unstable with respect to the test data, the ranking scheme and the
+annotators \citep{maierhein2018rankings}, and a reporting guideline now specifies
+what a challenge must disclose for its results to be interpretable
+\citep{maierhein2020bias}. In bioimage analysis, the most common segmentation scores
+were shown to be frequently misinterpreted, to coexist under several definitions
+sharing one name, and to reorder leaderboards when the interpretation changes
+\citep{hirling2024metricmisinterpretations}. Outside imaging, leakage-induced
+reproducibility failures have been catalogued across fields
+\citep{kapoor2023leakage}, and reproducibility standards for machine learning in the
+life sciences have been drafted \citep{heil2021reproducibility}. These works address
+the metric, the reporting or the study design; the artefact we examine is one step
+earlier, namely the code that reads the released label file and decides which objects
+reach the metric at all. We do not suggest that this step has gone unexamined; our
+difference is one of object and scope. We report what that code does in one public
+pipeline at a pinned commit, resample by source group rather than by tile in the
+protocol we release, and confine every conclusion to that version, entry point and
+demonstration data.
+
+\paragraph{What this paper does not claim.}
+The encoder and decoder come from an existing SAM2-based U-Net
+\citep{xiong2026sam2unet}, and the watershed, the heads, the conditioning components,
+the instance-level metric and the audit of evaluation practice all have the
+precedents cited above. We add no new metric and no new decoder family, and we do not
+read our module's result as an improvement over published methods here. What we claim
+is narrower and checkable: a source-level statement about one pinned evaluation
+pipeline; a corrected evaluator and a source-group statistical protocol released with
+it; and a controlled study of local joint partitioning whose usable signal, placement
+sensitivity and structural baseline we measure, with the discard conditions stated in
+advance. Where the paper reports a bound rather than a gain, the bound is the result.

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1440" viewBox="0 0 2160 1440" role="img">
+<title>SAM2-UNet with group feedback and a boundary head</title>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#365e81"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#17613d"/></marker>
+</defs>
+<rect width="2160" height="1440" fill="white"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="40" y="48" font-size="32" text-anchor="start" font-weight="700" fill="#172635">SAM2-UNet with group feedback and a boundary head</text>
+<text x="40" y="83" font-size="21" text-anchor="start" font-weight="400" fill="#172635">Reference configuration + this work | Hiera encoder / U-shaped decoder</text>
+<rect x="40" y="104" width="2080" height="42" fill="#f5f5f5" stroke="#59616a" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="58" y="132" font-size="21" text-anchor="start" font-weight="400" fill="#59616a">Upstream default: original encoder frozen; Adapters + RFBs + decoder + heads trainable.</text>
+<rect x="40" y="158" width="920" height="42" fill="#e6f2e9" stroke="#17613d" stroke-width="2" stroke-dasharray="10 5"/>
+<text x="58" y="187" font-size="22" text-anchor="start" font-weight="700" fill="#17613d">this work: full encoder fine-tuning; Adapters retained</text>
+<text x="310" y="230" font-size="22" text-anchor="start" font-weight="700" fill="#172635">Hiera encoder (SAM2 backbone)</text>
+<text x="1080" y="230" font-size="22" text-anchor="start" font-weight="700" fill="#172635">Decoder: RFB features + Up fusion</text>
+<polyline points="75,300 90,300" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="200.0,350 330.0,400" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="330.0,490 460.0,550" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="460.0,630 590.0,700" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="310,300.0 880,300.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1095,300.0 1430,300.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="790" y="287.0" font-size="18" text-anchor="middle" font-weight="400" fill="#172635">skip / RFB</text>
+<polyline points="460,445.0 880,445.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1095,445.0 1320,445.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="790" y="432.0" font-size="18" text-anchor="middle" font-weight="400" fill="#172635">skip / RFB</text>
+<polyline points="610,590.0 880,590.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1095,590.0 1210,590.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="790" y="577.0" font-size="18" text-anchor="middle" font-weight="400" fill="#172635">skip / RFB</text>
+<polyline points="760,735.0 880,735.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1095,735.0 1110,735.0" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1197.5,700 1297.5,630" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="1249.5" y="670.0" font-size="18" text-anchor="start" font-weight="400" fill="#172635">bilinear ×2</text>
+<polyline points="1297.5,550 1407.5,490" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="1349.5" y="525.0" font-size="18" text-anchor="start" font-weight="400" fill="#172635">bilinear ×2</text>
+<polyline points="1407.5,400 1517.5,350" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="1459.5" y="380.0" font-size="18" text-anchor="start" font-weight="400" fill="#172635">bilinear ×2</text>
+<polyline points="1605,300 1635,300" fill="none" stroke="#17613d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#green)"/>
+<polyline points="1860,300 1880,300 1880,245 1910,245" fill="none" stroke="#17613d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#green)"/>
+<polyline points="1880,300 1880,362 1910,362" fill="none" stroke="#17613d" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#green)"/>
+<polyline points="1495,445 1910,445" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<polyline points="1385,590 1910,590" fill="none" stroke="#365e81" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="8" y="255" width="67" height="90" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="41" y="278" font-size="11" text-anchor="middle" font-weight="700" fill="#172635">Input image</text>
+<text x="41" y="306" font-size="15" text-anchor="middle" font-weight="400" fill="#172635">3 @ 1/1</text>
+<rect x="85" y="245" width="230" height="110" fill="#e6f2e9" stroke="#17613d" stroke-width="2.5" stroke-dasharray="10 5"/>
+<rect x="90" y="250" width="220" height="100" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="200.0" y="293.0" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">Stage 1 + Adapters</text>
+<text x="200.0" y="322.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">144 @ 1/4</text>
+<rect x="195" y="395" width="270" height="100" fill="#e6f2e9" stroke="#17613d" stroke-width="2.5" stroke-dasharray="10 5"/>
+<rect x="200" y="400" width="260" height="90" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="330.0" y="438.0" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">Stage 2 + Adapters</text>
+<text x="330.0" y="467.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">288 @ 1/8</text>
+<rect x="305" y="545" width="310" height="90" fill="#e6f2e9" stroke="#17613d" stroke-width="2.5" stroke-dasharray="10 5"/>
+<rect x="310" y="550" width="300" height="80" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="460.0" y="583.0" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">Stage 3 + Adapters</text>
+<text x="460.0" y="612.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">576 @ 1/16</text>
+<rect x="415" y="695" width="350" height="80" fill="#e6f2e9" stroke="#17613d" stroke-width="2.5" stroke-dasharray="10 5"/>
+<rect x="420" y="700" width="340" height="70" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="590.0" y="728.0" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">Stage 4 / bottleneck</text>
+<text x="590.0" y="757.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">1152 @ 1/32</text>
+<rect x="880" y="263.0" width="215" height="74" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="987.5" y="293.0" font-size="17" text-anchor="middle" font-weight="700" fill="#172635">RFB_modified(144, 64)</text>
+<text x="987.5" y="322.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/4</text>
+<rect x="880" y="408.0" width="215" height="74" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="987.5" y="438.0" font-size="17" text-anchor="middle" font-weight="700" fill="#172635">RFB_modified(288, 64)</text>
+<text x="987.5" y="467.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/8</text>
+<rect x="880" y="553.0" width="215" height="74" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="987.5" y="583.0" font-size="17" text-anchor="middle" font-weight="700" fill="#172635">RFB_modified(576, 64)</text>
+<text x="987.5" y="612.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/16</text>
+<rect x="880" y="698.0" width="215" height="74" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="987.5" y="728.0" font-size="17" text-anchor="middle" font-weight="700" fill="#172635">RFB_modified(1152, 64)</text>
+<text x="987.5" y="757.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/32</text>
+<rect x="1430" y="250" width="175" height="100" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="1517.5" y="293.0" font-size="18" text-anchor="middle" font-weight="700" fill="#172635">up3: Up(128, 64)</text>
+<text x="1517.5" y="322.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/4</text>
+<rect x="1320" y="400" width="175" height="90" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="1407.5" y="438.0" font-size="18" text-anchor="middle" font-weight="700" fill="#172635">up2: Up(128, 64)</text>
+<text x="1407.5" y="467.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/8</text>
+<rect x="1210" y="550" width="175" height="80" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="1297.5" y="583.0" font-size="18" text-anchor="middle" font-weight="700" fill="#172635">up1: Up(128, 64)</text>
+<text x="1297.5" y="612.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/16</text>
+<rect x="1110" y="700" width="175" height="70" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="1197.5" y="728.0" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">RFB4 feature</text>
+<text x="1197.5" y="757.0" font-size="22" text-anchor="middle" font-weight="400" fill="#172635">64 @ 1/32</text>
+<text x="1120" y="793" font-size="18" text-anchor="start" font-weight="400" fill="#172635">decoder seed</text>
+<rect x="1635" y="250" width="225" height="100" fill="#e6f2e9" stroke="#17613d" stroke-width="3.5" stroke-dasharray="10 5"/>
+<text x="1747" y="278" font-size="22" text-anchor="middle" font-weight="700" fill="#17613d">★ GFB (this work)</text>
+<text x="1747" y="308" font-size="23" text-anchor="middle" font-weight="700" fill="#172635">64 @ 1/4</text>
+<text x="1747" y="333" font-size="18" text-anchor="middle" font-weight="400" fill="#172635">group feedback</text>
+<rect x="1910" y="210" width="225" height="88" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="2022" y="234" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">head: semantic</text>
+<text x="2022" y="260" font-size="18" text-anchor="middle" font-weight="400" fill="#172635">1×1 conv; 1 @ 1/4</text>
+<text x="2022" y="284" font-size="17" text-anchor="middle" font-weight="400" fill="#172635">bilinear ×4 → 1 @ 1/1</text>
+<rect x="1910" y="318" width="225" height="88" fill="#e6f2e9" stroke="#17613d" stroke-width="2" stroke-dasharray="10 5"/>
+<text x="2022" y="344" font-size="19" text-anchor="middle" font-weight="700" fill="#172635">Boundary (this work)</text>
+<text x="2022" y="372" font-size="18" text-anchor="middle" font-weight="400" fill="#172635">1×1 conv; C_b @ 1/4</text>
+<text x="1910" y="395" font-size="12" text-anchor="start" font-weight="400" fill="#172635">C_b / output resize: unspecified</text>
+<rect x="1910" y="423" width="225" height="86" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="2022" y="446" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">side2: 1×1 conv</text>
+<text x="2022" y="472" font-size="21" text-anchor="middle" font-weight="400" fill="#172635">1 @ 1/8</text>
+<text x="2022" y="496" font-size="17" text-anchor="middle" font-weight="400" fill="#172635">bilinear ×8 → 1 @ 1/1</text>
+<rect x="1910" y="568" width="225" height="86" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="2022" y="591" font-size="20" text-anchor="middle" font-weight="700" fill="#172635">side1: 1×1 conv</text>
+<text x="2022" y="617" font-size="21" text-anchor="middle" font-weight="400" fill="#172635">1 @ 1/16</text>
+<text x="2022" y="641" font-size="17" text-anchor="middle" font-weight="400" fill="#172635">bilinear ×16 → 1 @ 1/1</text>
+<rect x="1420" y="700" width="700" height="92" fill="#f5f5f5" stroke="#59616a" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="1435" y="730" font-size="20" text-anchor="start" font-weight="700" fill="#59616a">up4: Up(128, 64) — declared, not called in forward()</text>
+<text x="1435" y="761" font-size="18" text-anchor="start" font-weight="400" fill="#59616a">No connected feature tensor / resolution; no fourth upsampling step.</text>
+<text x="1420" y="825" font-size="18" text-anchor="start" font-weight="400" fill="#172635">Reference heads tap up1, up2 and up3 at their respective scales.</text>
+<rect x="40" y="860" width="620" height="410" fill="#ffffff" stroke="#365e81" stroke-width="2"/>
+<text x="58" y="892" font-size="23" text-anchor="start" font-weight="700" fill="#172635">Adapter around EVERY encoder block</text>
+<text x="58" y="925" font-size="21" text-anchor="start" font-weight="400" fill="#172635">dim = block.attn.qkv.in_features</text>
+<text x="58" y="958" font-size="21" text-anchor="start" font-weight="400" fill="#172635">p(x) = Linear(dim, 32) → GELU</text>
+<text x="58" y="988" font-size="21" text-anchor="start" font-weight="400" fill="#172635">         → Linear(32, dim) → GELU</text>
+<text x="58" y="1021" font-size="21" text-anchor="start" font-weight="400" fill="#172635">output = original_block(x + p(x))</text>
+<path d="M 58 1040 H 642" stroke="#365e81" fill="none"/>
+<text x="58" y="1072" font-size="23" text-anchor="start" font-weight="700" fill="#172635">Up(128, 64): two-input fusion</text>
+<text x="58" y="1106" font-size="20" text-anchor="start" font-weight="400" fill="#172635">decoder 64 → bilinear ×2 → size alignment (F.pad)</text>
+<text x="58" y="1143" font-size="20" text-anchor="start" font-weight="400" fill="#172635">concat with RFB skip 64 → 128 channels</text>
+<text x="58" y="1180" font-size="20" text-anchor="start" font-weight="400" fill="#172635">DoubleConv(128, 64, mid=64)</text>
+<text x="58" y="1217" font-size="20" text-anchor="start" font-weight="400" fill="#172635">(3×3 conv + BN + ReLU) × 2</text>
+<rect x="680" y="860" width="760" height="410" fill="#ffffff" stroke="#365e81" stroke-width="2"/>
+<text x="698" y="892" font-size="23" text-anchor="start" font-weight="700" fill="#172635">RFB_modified(C, 64): four parallel branches</text>
+<text x="698" y="925" font-size="20" text-anchor="start" font-weight="400" fill="#172635">C ∈ {144, 288, 576, 1152}; spatial scale unchanged</text>
+<rect x="707" y="933" width="707" height="34" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="722" y="956" font-size="20" text-anchor="start" font-weight="400" fill="#172635">B0: 1×1</text>
+<rect x="707" y="977" width="707" height="34" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="722" y="1000" font-size="20" text-anchor="start" font-weight="400" fill="#172635">B1: 1×1 → 1×3 → 3×1 → 3×3 (dilation 3)</text>
+<rect x="707" y="1021" width="707" height="34" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="722" y="1044" font-size="20" text-anchor="start" font-weight="400" fill="#172635">B2: 1×1 → 1×5 → 5×1 → 3×3 (dilation 5)</text>
+<rect x="707" y="1065" width="707" height="34" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="722" y="1088" font-size="20" text-anchor="start" font-weight="400" fill="#172635">B3: 1×1 → 1×7 → 7×1 → 3×3 (dilation 7)</text>
+<text x="698" y="1134" font-size="21" text-anchor="start" font-weight="700" fill="#172635">4 × 64 → concat 256 → 3×3 conv + BN → 64</text>
+<text x="698" y="1171" font-size="21" text-anchor="start" font-weight="400" fill="#172635">+ residual: 1×1 conv + BN (C → 64) → ReLU</text>
+<text x="698" y="1208" font-size="20" text-anchor="start" font-weight="400" fill="#172635">Each branch step is Conv + BN (BasicConv2d).</text>
+<text x="698" y="1245" font-size="20" text-anchor="start" font-weight="700" fill="#172635">Source correction: fusion is 3×3; task text stated 1×1.</text>
+<rect x="1460" y="860" width="660" height="410" fill="#e6f2e9" stroke="#17613d" stroke-width="3" stroke-dasharray="10 5"/>
+<text x="1478" y="892" font-size="23" text-anchor="start" font-weight="700" fill="#17613d">★ GFB: group feedback (this work)</text>
+<text x="1478" y="928" font-size="20" text-anchor="start" font-weight="400" fill="#172635">Input: decoder feature 64 @ 1/4</text>
+<text x="1478" y="963" font-size="20" text-anchor="start" font-weight="400" fill="#172635">Each 2×2 window → 15 joint partition classes (K4)</text>
+<text x="1478" y="998" font-size="20" text-anchor="start" font-weight="400" fill="#172635">Re-average features within predicted groups</text>
+<text x="1478" y="1033" font-size="20" text-anchor="start" font-weight="400" fill="#172635">→ predict again</text>
+<text x="1478" y="1068" font-size="20" text-anchor="start" font-weight="400" fill="#172635">Consistency self-supervision across overlapping windows</text>
+<text x="1478" y="1103" font-size="20" text-anchor="start" font-weight="400" fill="#172635">Semantic head and boundary head run in parallel.</text>
+<text x="1478" y="1138" font-size="20" text-anchor="start" font-weight="400" fill="#172635">Placement shown: both heads read the refined features.</text>
+<text x="1478" y="1173" font-size="20" text-anchor="start" font-weight="400" fill="#172635">GFB internals / loss weights: not specified.</text>
+<text x="1478" y="1208" font-size="20" text-anchor="start" font-weight="400" fill="#172635">No extra layers or numerical hyperparameters assumed.</text>
+<rect x="40" y="1296" width="28" height="22" fill="#edf3f9" stroke="#365e81" stroke-width="2"/>
+<text x="80" y="1314" font-size="19" text-anchor="start" font-weight="400" fill="#172635">configuration from the reference implementation</text>
+<rect x="680" y="1296" width="28" height="22" fill="#e6f2e9" stroke="#17613d" stroke-width="2" stroke-dasharray="10 5"/>
+<text x="720" y="1314" font-size="19" text-anchor="start" font-weight="400" fill="#172635">this work (green + dashed outline)</text>
+<rect x="1260" y="1296" width="28" height="22" fill="#f5f5f5" stroke="#59616a" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="1300" y="1314" font-size="19" text-anchor="start" font-weight="400" fill="#172635">upstream default behaviour / inactive declaration</text>
+<text x="40" y="1350" font-size="19" text-anchor="start" font-weight="400" fill="#172635">Arrows: feature flow; horizontal arrows: RFB skip connections</text>
+<text x="40" y="1382" font-size="19" text-anchor="start" font-weight="400" fill="#172635">Labels: channels @ spatial scale relative to input; block sizes are schematic.</text>
+<text x="40" y="1415" font-size="18" text-anchor="start" font-weight="400" fill="#59616a">Source: github.com/WZH0120/SAM2-UNet / main / SAM2UNet.py</text>
+</g></svg>

@@ -1,0 +1,96 @@
+﻿{
+    "title":  "CellBinDB: A Large-Scale Multimodal Annotated Dataset",
+    "doi":  "10.5281/zenodo.14312044",
+    "publication_date":  "2024-11-20",
+    "description":  "\u003cp\u003eCellBinDB is a large-scale, multimodal annotated dataset for cell segmentation. It contains 1,044 annotated microscope images and 109,083 cell annotations, covering four staining types: DAPI, ssDNA, H\u0026amp;E, and mIF. CellBinDB contains samples from two species, human and mouse, covering more than 30 histologically different tissue types, including disease-related tissues. The images in CellBinDB come from two sources: 844 mouse images from internal experiments and 200 human images from the open access platform 10x Genomics. We annotated all images in CellBinDB and provide two types of image annotations: semantic and instance masks. A xlsx file is attached to record the detailed information of each image.\u003c/p\u003e",
+    "access_right":  "open",
+    "creators":  [
+                     {
+                         "name":  "Shi, Can",
+                         "affiliation":  "BGI Research",
+                         "orcid":  "0009-0007-0003-2378"
+                     },
+                     {
+                         "name":  "Fan, Jinghong",
+                         "affiliation":  "BGI Research",
+                         "orcid":  "0009-0001-9556-4831"
+                     },
+                     {
+                         "name":  "Deng, Zhonghan",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Liu, Huanlin",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Kang, Qiang",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Li, Yumei",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Guo, Jing",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Wang, Jingwen",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Gong, Jinjiang",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Liao, Sha",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Chen, Ao",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Zhang, Ying",
+                         "affiliation":  "BGI Research"
+                     },
+                     {
+                         "name":  "Li, Mei",
+                         "affiliation":  "BGI Research"
+                     }
+                 ],
+    "related_identifiers":  [
+                                {
+                                    "identifier":  "10.1101/2024.11.20.619750",
+                                    "relation":  "isPublishedIn",
+                                    "resource_type":  "publication-preprint",
+                                    "scheme":  "doi"
+                                },
+                                {
+                                    "identifier":  "10.26036/CNP0006370",
+                                    "relation":  "isPublishedIn",
+                                    "resource_type":  "dataset",
+                                    "scheme":  "doi"
+                                }
+                            ],
+    "resource_type":  {
+                          "title":  "Dataset",
+                          "type":  "dataset"
+                      },
+    "license":  {
+                    "id":  "cc-zero"
+                },
+    "relations":  {
+                      "version":  [
+                                      {
+                                          "index":  0,
+                                          "is_last":  false,
+                                          "parent":  {
+                                                         "pid_type":  "recid",
+                                                         "pid_value":  "14312043"
+                                                     }
+                                      }
+                                  ]
+                  }
+}

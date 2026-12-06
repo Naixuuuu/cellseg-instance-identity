@@ -1,0 +1,264 @@
+% =====================================================================
+%  audit_sections_v2.tex
+%  Drop-in replacement for Sections 3 and 4 of main.tex.
+%  Requires the existing preamble (booktabs, amsmath, hyperref, \pend).
+%  No new macro is defined here and no \pend placeholder is used: every
+%  number in these two sections is measured (see audit_changes.md).
+% =====================================================================
+
+\section{Audit of the Ground-Truth Path}
+\label{sec:audit}
+
+\subsection{What the evaluation code does}
+
+At the pinned commit (\texttt{4f7e50f}), the entry point
+\texttt{src/eval/cell\_eval\_multi.py} loads every label image through a private
+\texttt{\_load\_image} routine. A zero array of shape \texttt{\_suitable\_shape} is
+allocated with \texttt{dtype=np.uint8}; the first page of the TIFF is read with
+\texttt{key=0}; the page is copied into that buffer; and
+\texttt{skimage.measure.label} is applied with \texttt{connectivity=2}. Four
+consequences follow.
+
+\begin{enumerate}
+\item \textbf{8-bit truncation.} Assigning an integer array into a \texttt{uint8}
+buffer reduces each value modulo 256, so any label above 255 is silently altered.
+\item \textbf{Only the first page is read.} Multi-page files are silently reduced to
+page 0.
+\item \textbf{Instance identity is discarded.} \texttt{label(..., connectivity=2)}
+returns connected components of the nonzero support; objects are therefore
+re-derived from a mask, not read from label values.
+\item \textbf{The instance masks are never used.} The ground-truth path is built by
+replacing \texttt{img} with \texttt{mask}, and the released
+\texttt{-instancemask.tif} files are never referenced.
+\end{enumerate}
+
+One scoping subtlety matters, and we initially got it wrong.
+\texttt{skimage.measure.label} does \emph{not} merge different label values:
+passing an instance map with values $\{1,2\}$ on diagonally touching pixels returns
+two objects. The merging arises because the entry point is in practice fed the
+\emph{binary semantic} mask, whose foreground is the union of the instances. The
+relevant question is therefore not which labels collide, but which distinct
+instances collapse into one component of the union.
+
+\subsection{What the distributed data contains}
+
+We parsed the archive's central directory and measured all 1{,}044 released
+instance masks. The two measurement scripts are \path{instance_audit.py} and
+\path{analysis_merge_accounting.py}.
+All masks are single-page \texttt{uint16} with a minimum nonzero label of 2; the
+cohort carries 107{,}936 labels, between 14 and 5{,}500 per tile.
+Table~\ref{tab:cohort} reports the cohort totals and the split.
+
+\begin{table}[t]
+\centering
+\caption{Cohort-level audit of the released instance masks, with the degenerate
+annotation separated from the remaining 1{,}043 tiles. An identity is counted as
+merged when it shares an 8-connected component of the foreground with another
+identity, which is what the pinned entry point computes on the binary mask.
+``--'' marks a statistic not defined for a single tile. All values are measured.}
+\label{tab:cohort}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrr}
+\toprule
+ & All tiles & Degenerate & Remaining \\
+\midrule
+Tiles audited & 1{,}044 & 1 & 1{,}043 \\
+Instance labels & 107{,}936 & 5{,}500 & 102{,}436 \\
+\midrule
+Tiles affected by 8-connectivity & 232 (22.22\%) & 1 & 231 (22.15\%) \\
+Instance identities merged & 6{,}448 & 5{,}465 & 983 \\
+\quad merged already at 4-connectivity & 5{,}463 & 5{,}463 & 0 \\
+\quad merged only by diagonal contact & 985 & 2 & 983 \\
+Merged per affected tile, median & 2 & -- & 2 \\
+Merged per affected tile, maximum & 5{,}465 & 5{,}465 & 141 \\
+Merged identities in H\&E tiles & 6{,}087 & 5{,}465 & 622 (63.3\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The semantic mask is exactly the foreground union of the instance mask: for paired
+tiles the two agree pixel for pixel (IoU $1.0000$). Because the entry point is given
+that binary mask, the decomposition it produces is the 8-connected decomposition of
+\texttt{instance > 0}, which is what we compute. Instance identity can therefore only
+be derived from the instance mask.
+
+Across the full cohort, 232 tiles (22.2\%) contain at least one pair of objects that
+8-connectivity merges, and 6{,}448 instance identities are collapsed. That total is
+exact but not representative of the cohort: 5{,}465 of the 6{,}448 come from one tile
+that is not an instance annotation (Section~\ref{sec:degenerate}). Excluding it, 983
+identities are lost on 231 tiles, a median of two per affected tile and a maximum of
+141; H\&E accounts for 622 of the 983 (63.3\%).
+
+The two mechanisms can also be separated. Of the 6{,}448, 5{,}463 are already lost
+at 4-connectivity, all of them in the degenerate tile; the remaining 985 are lost
+only because 8-connectivity bridges a diagonal contact, and 983 of those lie in the
+other 1{,}043 tiles. There every instance is 4-connected and the number of
+4-connected components equals the number of labels exactly, so no two annotated
+objects share an edge. Diagonal contact is thus the only contact geometry in the
+clean cohort: relaxing 4- to 8-connectivity is the operative step there, whereas the
+degenerate tile is dominated by edge contact among one-pixel-scale labels.
+
+Separately, 39 tiles carry a label above 255 (largest observed label 5{,}501). On the
+released demo files we inspected, ground truth and predictions are binary (0 and 255),
+so the 8-bit buffer truncates no label on the audited path and changes no metric
+there: under the pinned entry point the defect is latent. It would fire only if a
+released instance mask were routed through the same loader, and on those 39 tiles it
+would then alter label values. We report an exposure of the code path, not 39
+corrupted evaluations.
+
+\subsection{The degenerate tile}
+\label{sec:degenerate}
+
+The 5{,}465 identities come from one file,
+\path{10xGenomics_HE__Xenium_V1_human_Pancreas_FFPE_he_image_4275-instancemask.tif}.
+It contains
+5{,}500 labels whose median area is one pixel; 97.1\% of its labels are at most four
+pixels; and its entire foreground collapses to 37 four-connected and 35
+eight-connected components, so 5{,}465 identities are merged, 5{,}463 of them
+already at 4-connectivity. This is not an instance annotation but a pixel-level
+numbering written into an instance-mask container. Our flag is data-driven (median
+label area $\le 4$ px, or more than half of the labels $\le 4$ px) rather than keyed
+to the filename, and it selects this tile and no other in the cohort.
+
+We disclose the tile rather than remove it. Removing it would make the audit look
+cleaner without making the benchmark cleaner: the tile is itself evidence that the
+released labels are not validated for instance semantics, which is the failure mode
+the audit is about. We therefore report the aggregate and the clean-cohort figure
+side by side, use the latter for statements about annotation quality, and keep the
+former as what the pinned path collapses on the released archive. We do not know its
+provenance or intended semantics, only that it fails the instance-annotation
+criterion.
+
+\subsection{A match at exactly IoU $=0.5$}
+
+An object divided into two equal halves gives each half an IoU of exactly $0.50$
+against the original. The pinned implementation compares each IoU with
+\texttt{>=~0.5}. Exact halves therefore satisfy its match criterion, and a genuine
+split is scored as a match with segmentation quality $0.5$. We stress the scope:
+the original panoptic definition requires a strict inequality, so this is a property
+of that implementation, not of PQ itself. Because the decision boundary sits exactly
+on a value that symmetric errors achieve, IoU-threshold sensitivity must be reported
+rather than assumed away. Our corrected evaluator retains the same comparison
+(Section~\ref{sec:protocol}); the property it removes is the loss of identity, not
+the threshold convention.
+
+% =====================================================================
+\section{Corrected Evaluation Protocol}
+\label{sec:protocol}
+
+\subsection{Evaluator}
+
+The corrected evaluator (\texttt{corrected\_eval.py}) differs from the pinned one in
+four respects: labels are handled as \texttt{int32}/\texttt{int64}, and an 8-bit
+instance map is rejected with \texttt{LabelDtypeError} rather than converted; no
+connectivity-based relabelling is performed, so identity comes from label values;
+image pairs are streamed one at a time instead of materialising the cohort; and
+undefined quantities are returned as \texttt{None} rather than \texttt{NaN}, so a
+mean cannot silently absorb them. Object overlap is computed from the joint
+histogram of ground-truth and prediction label pairs, which is $O(\text{pixels})$
+rather than the $O(n_\text{true} n_\text{pred})$ full-image comparison of the
+original.
+
+Metric definitions are matched to the original: precision, recall, F1 and Dice are
+pixel-level foreground statistics; SQ, RQ and PQ use an IoU threshold of $0.5$; and
+aggregation is image-macro, which is what the original computes despite an unused
+pooled-aggregation routine. We also retain the original's \texttt{>=} comparison at
+the threshold, because changing it would confound the representation change with a
+definition change; the exact-$0.50$ boundary is therefore present in both
+implementations and disclosed rather than removed.
+
+One intentional divergence must be disclosed: the original classifies merge/split
+events through a graph over a modified IoU matrix that lifts small overlaps, whereas
+we use an explicit rule (a prediction overlapping two or more ground-truth objects
+is a merge event; a ground-truth object overlapped by two or more predictions is a
+split event). The two agree on unambiguous cases and can differ for very small
+objects. Table~\ref{tab:synth} lists the synthetic checks; all 58 assertions pass,
+and none uses experimental data.
+
+\begin{table}[t]
+\centering
+\caption{Synthetic assertions for the corrected evaluator. All 58 assertions
+pass. Values shown are the expected behaviour, not experimental results.}
+\label{tab:synth}
+\small
+\begin{tabular}{lll}
+\toprule
+Case & Checked quantity & Expected \\
+\midrule
+Labels $>255$ & distinct values preserved under \texttt{int32} & 300 \\
+Labels $>255$ & collapse under a \texttt{uint8} copy & $<300$ \\
+Diagonal contact & corrected evaluator objects & 2 \\
+Diagonal contact & 8-connected objects on binary mask & 1 \\
+Edge contact & corrected evaluator objects & 2 \\
+Edge contact & objects on binary mask, 4- and 8-connectivity & 1 \\
+Fragmented instance & objects from label values & 1 \\
+Fragmented instance & objects from binary mask & 2 \\
+Empty GT & recall & undefined \\
+Empty prediction & precision & 0.0 \\
+Both empty & Dice (defined convention) & 1.0 \\
+Perfect match & PQ & 1.0 \\
+Merge ($2\to1$) & merge events & 1 \\
+Split ($1\to2$, uneven) & split events / TP & 1 / 1 \\
+Split ($1\to2$, exact halves) & IoU per half & $0.50$ \\
+Border-truncated object & PQ & 1.0 \\
+Non-contiguous labels $\{2,5,60\}$ & objects & 3 \\
+8-bit instance map input & error raised & \texttt{LabelDtypeError} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Splits}
+
+The cohort resolves to 88 source groups inferred from filenames, homogeneous in
+staining, resolution, species and tissue. They are highly unbalanced; the largest
+group spans 108 tiles. Because stain is confounded with tissue and source, a
+stain-conditioned component cannot be interpreted causally, and we restrict
+ourselves to a descriptive role for it. Splits are made at the group level and
+frozen before any model selection. We write ``source groups inferred from
+filenames'' rather than ``specimens'', because a token may correspond to a slide, a
+chip, a scan or a combination.
+
+\subsection{Statistics}
+
+The primary endpoint is image-macro PQ on the test split. Paired differences are
+resampled at the group level, with the same resampling applied to every method, and
+image-macro is recomputed inside each resample so the aggregation is not silently
+changed. Seed variation is reported separately; we do not treat
+image$\times$seed as independent.
+
+\subsection{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Scope of the audit.}
+Our source-level claims apply to one pinned commit (\texttt{4f7e50f}), one entry
+point (\texttt{cell\_eval\_multi.py}) and the released demonstration data we
+inspected. We did not execute the official evaluator end to end on the cohort; the
+merge accounting re-implements the connectivity rule its loader applies, on the
+released instance masks. We do not claim that any published number is wrong: that
+would require a traceable chain from repository version to entry point to prediction
+files to result table, which we do not have. The truncation finding is an exposure,
+not an observed corruption, because the entry point is fed the binary semantic mask.
+Binary demonstration data are verified only for the released demo. The equivalence
+between the semantic mask and the instance foreground is measured on paired tiles
+and applied cohort-wide; a tile whose released semantic mask departed from the union
+would not be represented in the accounting.
+
+\paragraph{Labels and partitions.}
+The 88 source groups and the staining labels are inferred from filenames and the
+archive workbook, not from verified specimen records. Stain is confounded with
+tissue, species and source, so stain-conditioned statements are descriptive only.
+The degenerate tile is flagged by a data-driven area criterion, not by adjudicating
+every mask by eye, so the flag can miss other label pathologies that do not share
+this area signature.
+
+\paragraph{Single dataset.}
+All measurements come from CellBinDB. The cohort mixes cell and nucleus annotations
+without a per-image field identifying which was annotated, and we make no
+external-dataset or nucleus-specific claim.
+
+\paragraph{Protocol choices.}
+The corrected evaluator's merge/split rule differs from the original graph rule and
+can disagree on very small objects; the IoU-threshold convention is shared with the
+original, so the exact-$0.50$ boundary is disclosed rather than removed; and
+threshold sensitivity is not established by the audit.

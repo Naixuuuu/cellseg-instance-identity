@@ -1,0 +1,197 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\citation{kirillov2019panoptic}
+\citation{ma2024multimodality,shi2025cellbindb}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}引言}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{引言}{section.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{（1）对真值通路的一项研究。}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{（2）一个修正版评测器与一项敏感性结果。}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{（3）一个来源分组协议。}{2}{section.1}\protected@file@percent }
+\citation{graham2019hover,stringer2021cellpose}
+\citation{schmidt2018stardist}
+\citation{mendelson2026boundary}
+\citation{lux2020marker,wolf2017learned}
+\citation{wolf2017learned}
+\citation{zhang2025fourcolor}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 该架构改动，与常规流程并置。左：一条单向通路——分组决策在网络之外作出，网络所计算 的任何东西都不被它改变。右：一个闭环（closed loop）——在特征上预测的分区被用来重平均这些 特征，预测在结果上重复，因此网络自身的输出重塑了它下一次预测所依据的表征。下方小图记录 \emph  {不}主张什么：修正不被保证，全局一致性未被证明，而相对一条无参数结构规则，增益的实测 上界很小。}}{3}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:loop}{{1}{3}{该架构改动，与常规流程并置。左：一条单向通路——分组决策在网络之外作出，网络所计算 的任何东西都不被它改变。右：一个闭环（closed loop）——在特征上预测的分区被用来重平均这些 特征，预测在结果上重复，因此网络自身的输出重塑了它下一次预测所依据的表征。下方小图记录 \emph {不}主张什么：修正不被保证，全局一致性未被证明，而相对一条无参数结构规则，增益的实测 上界很小。}{figure.caption.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{一个负结果。}{3}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{适用范围。}{3}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{该架构改动是什么，不是什么。}{3}{section.1}\protected@file@percent }
+\citation{ronneberger2015unet}
+\citation{takikawa2019gated}
+\citation{turaga2009maximin}
+\citation{chen2016recursive,lv2023deepmerge}
+\citation{liang2025ceb}
+\citation{chen2025geo}
+\citation{cheng2022maskformer,yu2022kmax}
+\citation{debrabandere2017discriminative}
+\citation{abbas2021panoptic}
+\citation{perez2017film}
+\citation{lemay2021metadata}
+\citation{yu2019regionnorm}
+\citation{oh2022adain}
+\citation{hou2019dapnet}
+\citation{andreux2020siloed}
+\citation{mittal2026safvit}
+\citation{shi2025cellbindb}
+\citation{liao2019db}
+\citation{lv2023deepmerge}
+\citation{kirillov2019pointrend}
+\citation{kofler2022blobloss}
+\@writefile{toc}{\contentsline {section}{\numberline {2}相关工作}{4}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{4}{相关工作}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{显微图像中的语义到实例转换。}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{边界与关系分类。}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{掩膜嵌入与槽位解码。}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{条件化、归一化与元数据。}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{作为可学习组件的后处理。}{4}{section.2}\protected@file@percent }
+\citation{ma2024multimodality}
+\citation{shi2025cellbindb}
+\citation{lou2023multistream}
+\citation{kirillov2019panoptic}
+\citation{caicedo2019evaluation}
+\citation{reinke2024pitfalls}
+\citation{maierhein2024metricsreloaded}
+\citation{borges2024softdice,fu2026segwithu}
+\citation{maierhein2018rankings}
+\citation{maierhein2020bias}
+\citation{hirling2024metricmisinterpretations}
+\citation{kapoor2023leakage}
+\citation{heil2021reproducibility}
+\citation{xiong2026sam2unet}
+\@writefile{toc}{\contentsline {paragraph}{基准与评测实践。}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{评测实践、可复现性与测量对象。}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{本文不主张什么。}{5}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}评测中实例身份丢失在哪里}{5}{section.3}\protected@file@percent }
+\newlabel{sec:audit}{{3}{5}{评测中实例身份丢失在哪里}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}评测代码做了什么}{5}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 对已发布实例掩膜的队列级测量，其中异常标注与其余 1{,}043 张图分开。当一个身份与 另一个身份共享前景的 8-连通分量时，即计为被合并——这正是固定 commit 的入口点在二值掩膜上 计算的东西。“--”标记对单张图未定义的统计量。所有数值均为实测。}}{6}{table.caption.2}\protected@file@percent }
+\newlabel{tab:cohort}{{1}{6}{对已发布实例掩膜的队列级测量，其中异常标注与其余 1{,}043 张图分开。当一个身份与 另一个身份共享前景的 8-连通分量时，即计为被合并——这正是固定 commit 的入口点在二值掩膜上 计算的东西。“--”标记对单张图未定义的统计量。所有数值均为实测。}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}已发布的数据包含什么}{6}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}异常图}{7}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:degenerate}{{3.3}{7}{异常图}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}恰在 IoU $=0.5$ 处的一次匹配}{7}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}保留实例身份的评测协议}{7}{section.4}\protected@file@percent }
+\newlabel{sec:protocol}{{4}{7}{保留实例身份的评测协议}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}评测器}{7}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 修正版评测器的合成断言。下面 18 个代表性用例覆盖全部 58 条断言，它们均通过。 所示数值为期望行为，不是实验结果。}}{8}{table.caption.3}\protected@file@percent }
+\newlabel{tab:synth}{{2}{8}{修正版评测器的合成断言。下面 18 个代表性用例覆盖全部 58 条断言，它们均通过。 所示数值为期望行为，不是实验结果。}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}划分}{8}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}统计}{8}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}有效性威胁}{9}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:threats}{{4.4}{9}{有效性威胁}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{研究范围。}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{标签与划分。}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{单一数据集。}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{协议选择。}{9}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}分组反馈模块}{9}{section.5}\protected@file@percent }
+\newlabel{sec:method}{{5}{9}{分组反馈模块}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}动机}{9}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}联合分区，而不是独立逐对判断}{9}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces 虚假同实例连接的传播。由真值导出的实例图，半径 2 的可连接对，即 1{,}038 张至少含 一个可连接对的图。“丢失实例”计数不再位于其自身分量中的真值实例。数值为模拟实测，不是模型 结果。}}{10}{table.caption.4}\protected@file@percent }
+\newlabel{tab:cascade}{{3}{10}{虚假同实例连接的传播。由真值导出的实例图，半径 2 的可连接对，即 1{,}038 张至少含 一个可连接对的图。“丢失实例”计数不再位于其自身分量中的真值实例。数值为模拟实测，不是模型 结果。}{table.caption.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 联合分区头。(a) 特征图格子的 $2\times 2$ 窗口被读作完全图 $K_4$；四个元素的 15 种 集合划分以固定的规范顺序枚举，没有任何类别能表示非传递的分组。(b) 该头输出 15 个 logit； 边级的同实例概率通过对类别分布做边缘化恢复，这使它们在构造上一致。监督只使用实例 id 的 相等性，从不使用其大小。(c) 为什么需要 $K_4$ 读法：在四边读法下，有三个类别只合并一个对角 对，且与全分离类别无法区分，从而使对角相接不受约束。该修正不增加参数、不增加 FLOPs；我们 也报告，那三个类别在本数据集的真值中出现零次。}}{10}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:modpart}{{2}{10}{联合分区头。(a) 特征图格子的 $2\times 2$ 窗口被读作完全图 $K_4$；四个元素的 15 种 集合划分以固定的规范顺序枚举，没有任何类别能表示非传递的分组。(b) 该头输出 15 个 logit； 边级的同实例概率通过对类别分布做边缘化恢复，这使它们在构造上一致。监督只使用实例 id 的 相等性，从不使用其大小。(c) 为什么需要 $K_4$ 读法：在四边读法下，有三个类别只合并一个对角 对，且与全分离类别无法区分，从而使对角相接不受约束。该修正不增加参数、不增加 FLOPs；我们 也报告，那三个类别在本数据集的真值中出现零次。}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{对窗口邻接读法的一处必要修正。}{10}{figure.caption.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}分组内重平均}{10}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces 重平均与一致性信号。(a) 两遍：第一遍给出分组假设，特征在预测的分组内被重平均， 第二遍产生输出。(b) 为什么重平均能修正错误分组：当两个格子被错误合并时，各自吸收对方的一部分， 于是被判定为不同的格子变得比其特征所应允的更相似，第二遍因此可以修正；正确的分组得以存留， 因为其成员本已相似。(c) 重叠窗口共享格子；在 870{,}444 次检查上测得真值一致恰为零分歧，因此 模型分歧是纯误差。一对共享格子至多被两个窗口看到，一对对角格子只被一个窗口看到，这界定了 任何此类约束的强度。}}{11}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:modavg}{{3}{11}{重平均与一致性信号。(a) 两遍：第一遍给出分组假设，特征在预测的分组内被重平均， 第二遍产生输出。(b) 为什么重平均能修正错误分组：当两个格子被错误合并时，各自吸收对方的一部分， 于是被判定为不同的格子变得比其特征所应允的更相似，第二遍因此可以修正；正确的分组得以存留， 因为其成员本已相似。(c) 重叠窗口共享格子；在 870{,}444 次检查上测得真值一致恰为零分歧，因此 模型分歧是纯误差。一对共享格子至多被两个窗口看到，一对对角格子只被一个窗口看到，这界定了 任何此类约束的强度。}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}重叠窗口的一致性}{11}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}架构与组件}{11}{subsection.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces 架构。蓝色标出取自参考实现与我们所保留并引用的先前工作的配置：输入上的外观条件化 归一化、解码器上的染色条件化 FiLM 调制、Hiera 编码器、感受野块与解码器。灰色标出标准做法。 绿色标出本工作：分组反馈块（Group-Feedback Block）与边界头，侧接于一个在我们运行中编码器 被冻结的解码器（代码支持完全微调，但本文未评估）。该模块\emph  {侧接}于解码器最细的特征 （$64@1/4$）；语义头仍然直接读取该特征，因此主前向通路不变。该特征是标签仍基本干净的层级 中最粗的一级——$1/4$ 对应掩膜步长 $4$，即聚合因子 $4$，给出 $4.88\%$ 的混合格子，而在瓶颈 处为 $81.49\%$——因此它既是最便宜的一级，也是最后一级充分层级。不使用上采样。解码器列画作 \texttt  {up1}@$1/16$ $\rightarrow $ \texttt  {up2}@$1/8$ $\rightarrow $ \texttt  {up3}@$1/4$， 模块读取其中最后一个；FiLM 调制仅出于版面考虑画在该列未使用的 $1/32$ 槽位，并以虚线箭头 指向解码器。}}{12}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:arch}{{4}{12}{架构。蓝色标出取自参考实现与我们所保留并引用的先前工作的配置：输入上的外观条件化 归一化、解码器上的染色条件化 FiLM 调制、Hiera 编码器、感受野块与解码器。灰色标出标准做法。 绿色标出本工作：分组反馈块（Group-Feedback Block）与边界头，侧接于一个在我们运行中编码器 被冻结的解码器（代码支持完全微调，但本文未评估）。该模块\emph {侧接}于解码器最细的特征 （$64@1/4$）；语义头仍然直接读取该特征，因此主前向通路不变。该特征是标签仍基本干净的层级 中最粗的一级——$1/4$ 对应掩膜步长 $4$，即聚合因子 $4$，给出 $4.88\%$ 的混合格子，而在瓶颈 处为 $81.49\%$——因此它既是最便宜的一级，也是最后一级充分层级。不使用上采样。解码器列画作 \texttt {up1}@$1/16$ $\rightarrow $ \texttt {up2}@$1/8$ $\rightarrow $ \texttt {up3}@$1/4$， 模块读取其中最后一个；FiLM 调制仅出于版面考虑画在该列未使用的 $1/32$ 槽位，并以虚线箭头 指向解码器。}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}监督，以及窗口大小为何如此}{12}{subsection.5.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces 可用监督作为聚合因子 $A$ 的函数，即作为分区头接在哪里的函数。全部 1{,}044 张图； 可用与信息性的定义与正文相同。$A=1$ 是最细的设置。若一个格子包含多于一个实例，则该格子为 \emph  {混合}。每个数值均为实测。}}{13}{table.caption.8}\protected@file@percent }
+\newlabel{tab:scale}{{4}{13}{可用监督作为聚合因子 $A$ 的函数，即作为分区头接在哪里的函数。全部 1{,}044 张图； 可用与信息性的定义与正文相同。$A=1$ 是最细的设置。若一个格子包含多于一个实例，则该格子为 \emph {混合}。每个数值均为实测。}{table.caption.8}{}}
+\citation{ronneberger2015unet}
+\citation{xiong2026sam2unet}
+\@writefile{toc}{\contentsline {paragraph}{模块接在哪里，以及为什么在那里。}{14}{table.caption.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}实验}{14}{section.6}\protected@file@percent }
+\newlabel{sec:experiments}{{6}{14}{实验}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}设置}{14}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}修正版评测改变了被测量的东西}{14}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:res-corrected}{{6.2}{14}{修正版评测改变了被测量的东西}{subsection.6.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces 同一批预测，两条评测路径。各行须通过在相同的预测文件上重跑固定 commit 流程与修正 流程来填写。\textcolor {red}{\textbf  {0.00}}{} 标记仍在等待运行的单元格。}}{15}{table.caption.9}\protected@file@percent }
+\newlabel{tab:corrected}{{5}{15}{同一批预测，两条评测路径。各行须通过在相同的预测文件上重跑固定 commit 流程与修正 流程来填写。\pend {} 标记仍在等待运行的单元格。}{table.caption.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces 误差分解。合并与拆分在第~\ref {sec:protocol} 节定义；分母是真值目标的数目。 \textcolor {red}{\textbf  {0.00}}{} 单元格等待运行。}}{15}{table.caption.10}\protected@file@percent }
+\newlabel{tab:errors}{{6}{15}{误差分解。合并与拆分在第~\ref {sec:protocol} 节定义；分母是真值目标的数目。 \pend {} 单元格等待运行。}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}修正协议下的误差分解}{15}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}消融}{15}{subsection.6.4}\protected@file@percent }
+\newlabel{sec:res-abl}{{6.4}{15}{消融}{subsection.6.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}纯结构规则为何不够}{15}{subsection.6.5}\protected@file@percent }
+\citation{hirling2024metricmisinterpretations}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces 消融。\emph  {试运行（协议 v1，单种子，20 个 epoch，155 张图的测试划分）；不能作为 方法比较来解释——见正文与第~\ref {sec:discussion} 节。} A1 是相对完整模块的决定性比较 （条件 D3）；A1 与 A7 尚未运行。}}{16}{table.caption.11}\protected@file@percent }
+\newlabel{tab:ablation}{{7}{16}{消融。\emph {试运行（协议 v1，单种子，20 个 epoch，155 张图的测试划分）；不能作为 方法比较来解释——见正文与第~\ref {sec:discussion} 节。} A1 是相对完整模块的决定性比较 （条件 D3）；A1 与 A7 尚未运行。}{table.caption.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces 同一次试运行的交互项，按 $2\times 2$ 约定 $I = \mathrm  {PQ}_{11} - \mathrm  {PQ}_{10} - \mathrm  {PQ}_{01} + \mathrm  {PQ}_{00}$，取 (A5, A2, A4, A0)。为完整性而报告，不作解释， 因为试运行对种子敏感。}}{16}{table.caption.12}\protected@file@percent }
+\newlabel{tab:interaction}{{8}{16}{同一次试运行的交互项，按 $2\times 2$ 约定 $I = \mathrm {PQ}_{11} - \mathrm {PQ}_{10} - \mathrm {PQ}_{01} + \mathrm {PQ}_{00}$，取 (A5, A2, A4, A0)。为完整性而报告，不作解释， 因为试运行对种子敏感。}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.6}来源分组分析}{16}{subsection.6.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.7}效率}{16}{subsection.6.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}讨论}{16}{section.7}\protected@file@percent }
+\newlabel{sec:discussion}{{7}{16}{讨论}{section.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{该研究确立了什么，未确立什么。}{16}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{后果关乎比较，而不只关乎绝对分数。}{16}{section.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces 纯结构规则的限度，在真值接触图上测量。“存活”计数该规则无法拒绝的注入错误连接， 因为它们位于至少一个三角形中。}}{17}{table.caption.13}\protected@file@percent }
+\newlabel{tab:blindspot}{{9}{17}{纯结构规则的限度，在真值接触图上测量。“存活”计数该规则无法拒绝的注入错误连接， 因为它们位于至少一个三角形中。}{table.caption.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces 测试划分（155 张图）上的分组结果，来自我们完整模型的试运行。所有分组推断都是 探索性的；染色与组织、来源相互混淆，不得赋予生物学解释。mIF 只含四张图，其分数单独报告， 而不并入主结果。\textcolor {red}{\textbf  {0.00}}{} 单元格等待基线运行。}}{17}{table.caption.14}\protected@file@percent }
+\newlabel{tab:subgroup}{{10}{17}{测试划分（155 张图）上的分组结果，来自我们完整模型的试运行。所有分组推断都是 探索性的；染色与组织、来源相互混淆，不得赋予生物学解释。mIF 只含四张图，其分数单独报告， 而不并入主结果。\pend {} 单元格等待基线运行。}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{为什么把建模贡献报告为上界。}{17}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{种子变异取消了我们自己的结论。}{17}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{两条报告选择。}{17}{section.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces 开销。后处理耗时已计入。峰值内存为实测，非估计。\textcolor {red}{\textbf  {0.00}}{} 单元格等待运行。}}{18}{table.caption.15}\protected@file@percent }
+\newlabel{tab:efficiency}{{11}{18}{开销。后处理耗时已计入。峰值内存为实测，非估计。\pend {} 单元格等待运行。}{table.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}预注册的放弃条件}{18}{subsection.7.1}\protected@file@percent }
+\newlabel{sec:discard}{{7.1}{18}{预注册的放弃条件}{subsection.7.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}局限}{18}{section.8}\protected@file@percent }
+\newlabel{sec:limitations}{{8}{18}{局限}{section.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}结论}{18}{section.9}\protected@file@percent }
+\newlabel{sec:conclusion}{{9}{18}{结论}{section.9}{}}
+\bibstyle{plainnat}
+\bibdata{refs,refs_related_work}
+\bibcite{abbas2021panoptic}{{1}{2021}{{Abbas and Swoboda}}{{}}}
+\bibcite{andreux2020siloed}{{2}{2020}{{Andreux et~al.}}{{Andreux, du~Terrail, Beguier, and Tramel}}}
+\bibcite{borges2024softdice}{{3}{2026}{{Borges et~al.}}{{Borges, Pacheco, and Silva}}}
+\bibcite{caicedo2019evaluation}{{4}{2019}{{Caicedo et~al.}}{{Caicedo, Roth, Goodman, Becker, Karhohs, Broisin, Molnar, McQuin, Singh, Theis, and Carpenter}}}
+\bibcite{chen2025geo}{{5}{2025}{{Chen et~al.}}{{Chen, Chang, Creasey, Sneddon, Gartner, and Liu}}}
+\bibcite{chen2016recursive}{{6}{2016}{{Chen et~al.}}{{Chen, Lin, Wu, and Xiao}}}
+\bibcite{cheng2022maskformer}{{7}{2021}{{Cheng et~al.}}{{Cheng, Schwing, and Kirillov}}}
+\bibcite{debrabandere2017discriminative}{{8}{2017}{{De~Brabandere et~al.}}{{De~Brabandere, Neven, and Van~Gool}}}
+\bibcite{fu2026segwithu}{{9}{2026}{{Fu et~al.}}{{Fu, Wang, Chen, et~al.}}}
+\bibcite{graham2019hover}{{10}{2019}{{Graham et~al.}}{{Graham, Vu, Raza, et~al.}}}
+\bibcite{heil2021reproducibility}{{11}{2021}{{Heil et~al.}}{{Heil, Hoffman, Markowetz, Lee, Greene, and Hicks}}}
+\bibcite{hirling2024metricmisinterpretations}{{12}{2024}{{Hirling et~al.}}{{Hirling, Tasnadi, Caicedo, Caroprese, Sj{\"o}gren, Aubreville, Koos, and Horvath}}}
+\bibcite{hou2019dapnet}{{13}{2019}{{Hou et~al.}}{{Hou, Liu, Xu, Wang, Ouyang, et~al.}}}
+\bibcite{kapoor2023leakage}{{14}{2023}{{Kapoor and Narayanan}}{{}}}
+\bibcite{kirillov2019panoptic}{{15}{2019}{{Kirillov et~al.}}{{Kirillov, He, Girshick, Rother, and Doll{\'a}r}}}
+\bibcite{kirillov2019pointrend}{{16}{2020}{{Kirillov et~al.}}{{Kirillov, Wu, He, and Girshick}}}
+\bibcite{kofler2022blobloss}{{17}{2022}{{Kofler et~al.}}{{Kofler, Shit, Ezhov, et~al.}}}
+\bibcite{lemay2021metadata}{{18}{2021}{{Lemay et~al.}}{{Lemay, Gros, Vincent, Zhang, and Cohen}}}
+\bibcite{liang2025ceb}{{19}{2025}{{Liang et~al.}}{{Liang, Ding, Zhang, Chen, Zheng, Wang, Zhang, Meng, Weninger, Niemier, Hu, and Chen}}}
+\bibcite{liao2019db}{{20}{2019}{{Liao et~al.}}{{Liao, Wan, Yao, Chen, and Bai}}}
+\bibcite{lou2023multistream}{{21}{2023}{{Lou et~al.}}{{Lou, Yu, Liu, et~al.}}}
+\bibcite{lux2020marker}{{22}{2020}{{Lux and Matula}}{{}}}
+\bibcite{lv2023deepmerge}{{23}{2023}{{Lv et~al.}}{{Lv, Persello, Li, Zhao, and Wang}}}
+\bibcite{ma2024multimodality}{{24}{2024}{{Ma et~al.}}{{Ma, Xie, Ayyadhury, et~al.}}}
+\bibcite{maierhein2018rankings}{{25}{2018}{{Maier-Hein et~al.}}{{Maier-Hein, Eisenmann, Reinke, Onogur, Stankovic, Scholz, Arbel, Bogunovic, Bradley, Carass, et~al.}}}
+\bibcite{maierhein2020bias}{{26}{2020}{{Maier-Hein et~al.}}{{Maier-Hein, Reinke, Kozubek, Martel, Arbel, Eisenmann, Hanbury, Jannin, M{\"u}ller, Onogur, et~al.}}}
+\bibcite{maierhein2024metricsreloaded}{{27}{2024}{{Maier-Hein et~al.}}{{Maier-Hein, Reinke, Godau, Tizabi, Buettner, Christodoulou, Glocker, Isensee, Kleesiek, Kozubek, et~al.}}}
+\bibcite{mendelson2026boundary}{{28}{2026}{{Mendelson et~al.}}{{Mendelson, Francois, Lahav, and Riklin~Raviv}}}
+\bibcite{mittal2026safvit}{{29}{2026}{{Mittal and Rabbani}}{{}}}
+\bibcite{oh2022adain}{{30}{2022}{{Oh and Ye}}{{}}}
+\bibcite{perez2017film}{{31}{2017}{{Perez et~al.}}{{Perez, Strub, de~Vries, Dumoulin, and Courville}}}
+\bibcite{reinke2024pitfalls}{{32}{2024}{{Reinke et~al.}}{{Reinke, Tizabi, Baumgartner, Eisenmann, Heckmann-N{\"o}tzel, Kavur, R{\"a}dsch, Sudre, et~al.}}}
+\bibcite{ronneberger2015unet}{{33}{2015}{{Ronneberger et~al.}}{{Ronneberger, Fischer, and Brox}}}
+\bibcite{schmidt2018stardist}{{34}{2018}{{Schmidt et~al.}}{{Schmidt, Weigert, Broaddus, and Myers}}}
+\bibcite{shi2025cellbindb}{{35}{2025}{{Shi et~al.}}{{Shi, Fan, Deng, Liu, Kang, Li, Guo, Wang, Gong, Liao, Chen, Zhang, and Li}}}
+\bibcite{stringer2021cellpose}{{36}{2021}{{Stringer et~al.}}{{Stringer, Wang, Michaelos, and Pachitariu}}}
+\bibcite{takikawa2019gated}{{37}{2019}{{Takikawa et~al.}}{{Takikawa, Acuna, Jampani, and Fidler}}}
+\bibcite{turaga2009maximin}{{38}{2009}{{Turaga et~al.}}{{Turaga, Briggman, Helmstaedter, Denk, and Seung}}}
+\bibcite{wolf2017learned}{{39}{2017}{{Wolf et~al.}}{{Wolf, Schott, K{\"o}the, and Hamprecht}}}
+\bibcite{xiong2026sam2unet}{{40}{2026}{{Xiong et~al.}}{{Xiong, Wu, Tan, Li, Tang, Chen, Li, Ma, and Li}}}
+\bibcite{yu2022kmax}{{41}{2022}{{Yu et~al.}}{{Yu, Wang, Qiao, Collins, Zhu, Adam, Yuille, and Chen}}}
+\bibcite{yu2019regionnorm}{{42}{2019}{{Yu et~al.}}{{Yu, Guo, Jin, Wu, Chen, Li, Zhang, and Liu}}}
+\bibcite{zhang2025fourcolor}{{43}{2025}{{Zhang et~al.}}{{Zhang, Zhou, Wang, Xiao, Wang, Zhang, and Chen}}}
+\gdef \@abspage@last{22}

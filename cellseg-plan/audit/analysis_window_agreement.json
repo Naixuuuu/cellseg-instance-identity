@@ -1,0 +1,9 @@
+{
+  "stride": 2,
+  "tiles": 200,
+  "shared_pair_checks": 870444,
+  "shared_pair_agree": 870444,
+  "shared_pair_disagree": 0,
+  "agreement_pct": 100.0,
+  "note": "GT agreement is 1.0 by construction; disagreement is model error"
+}

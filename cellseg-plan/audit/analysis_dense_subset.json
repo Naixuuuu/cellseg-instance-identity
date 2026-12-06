@@ -1,0 +1,72 @@
+{
+  "0.0-0.1": {
+    "tiles": 275,
+    "valid_windows": 713724,
+    "informative": 533007,
+    "informative_pct": 74.6797081224675,
+    "hard_ambig_pct": 0.01401101826476341
+  },
+  "0.1-0.2": {
+    "tiles": 231,
+    "valid_windows": 722849,
+    "informative": 605289,
+    "informative_pct": 83.73657568869847,
+    "hard_ambig_pct": 0.01521756272748527
+  },
+  "0.2-0.4": {
+    "tiles": 393,
+    "valid_windows": 1665128,
+    "informative": 1483105,
+    "informative_pct": 89.0685280651097,
+    "hard_ambig_pct": 0.18821375894225548
+  },
+  "0.4-0.6": {
+    "tiles": 85,
+    "valid_windows": 619739,
+    "informative": 586650,
+    "informative_pct": 94.6608168922724,
+    "hard_ambig_pct": 0.018233482159425177
+  },
+  "0.6-0.8": {
+    "tiles": 1,
+    "valid_windows": 38503,
+    "informative": 38503,
+    "informative_pct": 100.0,
+    "hard_ambig_pct": 0.5454120458146119
+  },
+  "0.8-1.0": {
+    "tiles": 59,
+    "valid_windows": 924262,
+    "informative": 923888,
+    "informative_pct": 99.95953528328548,
+    "hard_ambig_pct": 0.004327777188719216
+  },
+  "stain_HE": {
+    "tiles": 405,
+    "valid_windows": 1765203,
+    "informative": 1503021,
+    "informative_pct": 85.147204032624,
+    "hard_ambig_pct": 0.1785630321271831
+  },
+  "stain_DAPI": {
+    "tiles": 303,
+    "valid_windows": 1082350,
+    "informative": 942907,
+    "informative_pct": 87.11664433870745,
+    "hard_ambig_pct": 0.020233750635191942
+  },
+  "stain_mIF": {
+    "tiles": 60,
+    "valid_windows": 934338,
+    "informative": 933953,
+    "informative_pct": 99.95879435493366,
+    "hard_ambig_pct": 0.004281105980919111
+  },
+  "stain_ssDNA": {
+    "tiles": 276,
+    "valid_windows": 902314,
+    "informative": 790561,
+    "informative_pct": 87.61484361319896,
+    "hard_ambig_pct": 0.03280454475936315
+  }
+}
