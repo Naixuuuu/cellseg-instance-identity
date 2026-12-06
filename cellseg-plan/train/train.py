@@ -178,10 +178,14 @@ def epoch_pass(model, loader, device, optim_, scaler, cfg, train: bool, limit: i
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cfg", required=True, choices=sorted(CFG))
+    ap.add_argument("--arch", choices=("baseline", "haar"), default="baseline",
+                    help="round-02 Haar side branch (A2FT only); default is unchanged")
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--hiera", default="/root/cellseg/ckpt/sam2_hiera_large.pt")
     ap.add_argument("--out", required=True)
     ap.add_argument("--epochs", type=int, default=20)
+    ap.add_argument("--save-epoch", type=int, default=None, metavar="N",
+                    help="also save the post-epoch N EMA in epN.pth (same schema as best/last)")
     ap.add_argument("--bs", type=int, default=8)
     ap.add_argument("--size", type=int, default=352)
     ap.add_argument("--lr", type=float, default=5e-5)
@@ -193,13 +197,17 @@ def main() -> None:
     ap.add_argument("--finetune-encoder", action="store_true")
     ap.add_argument("--limit-batches", type=int, default=0, help="smoke test only")
     args = ap.parse_args()
+    if args.save_epoch is not None and not 1 <= args.save_epoch <= args.epochs:
+        ap.error("--save-epoch must be in 1..--epochs")
 
     seed_all(args.seed)
     os.makedirs(args.out, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    cfg = dict(CFG[args.cfg])
+    cfg = dict(CFG[args.cfg], arch=args.arch)
+    if args.arch == "haar" and (args.cfg != "A2" or not args.finetune_encoder or args.size % 32):
+        ap.error("--arch haar requires --cfg A2 --finetune-encoder and --size divisible by 32")
 
-    model = build_model(dict(hiera_ckpt=args.hiera, mode=cfg["mode"],
+    model = build_model(dict(hiera_ckpt=args.hiera, mode=cfg["mode"], arch=cfg["arch"],
                              feedback=cfg["feedback"], boundary=cfg["boundary"],
                              detach_side=cfg.get("detach_side", False),
                              fine_bnd=cfg.get("fine_bnd", False),
@@ -236,8 +244,10 @@ def main() -> None:
         return sd
 
     print("cfg=%s  %s" % (args.cfg, cfg))
-    print("train %d / val %d tiles  trainable %.1fM"
-          % (len(train_ds), len(val_ds), sum(p.numel() for p in params) / 1e6))
+    n_trainable = sum(p.numel() for p in params)
+    n_haar = sum(p.numel() for p in model.haar.parameters() if p.requires_grad) if model.haar is not None else 0
+    print("train %d / val %d tiles  trainable %.1fM (%d)  haar_trainable=%d"
+          % (len(train_ds), len(val_ds), n_trainable / 1e6, n_trainable, n_haar))
 
     log_path = os.path.join(args.out, "train_log.csv")
     with open(log_path, "w", newline="", encoding="utf-8") as f:
@@ -245,10 +255,20 @@ def main() -> None:
 
     best = float("inf")
     for ep in range(1, args.epochs + 1):
+        measure_peak = args.limit_batches > 0 and device.type == "cuda"
+        if measure_peak:
+            torch.cuda.synchronize(device)
+            torch.cuda.reset_peak_memory_stats(device)
         t0 = time.time()
         tr, tr_parts = epoch_pass(model, train_dl, device, optim_, scaler, cfg, True,
                                   args.limit_batches, sched_=sched,
                                   ema=ema, ema_decay=args.ema)
+        if measure_peak:
+            torch.cuda.synchronize(device)
+            print("train_peak arch=%s steps=%d bs=%d size=%d allocated_GiB=%.6f reserved_GiB=%.6f sec=%.3f"
+                  % (args.arch, min(len(train_dl), args.limit_batches), args.bs, args.size,
+                     torch.cuda.max_memory_allocated(device) / 2**30,
+                     torch.cuda.max_memory_reserved(device) / 2**30, time.time() - t0), flush=True)
         va, va_parts = epoch_pass(model, val_dl, device, None, scaler, cfg, False,
                                   args.limit_batches)
         dt = time.time() - t0
@@ -259,12 +279,16 @@ def main() -> None:
             csv.writer(f).writerow([ep, sched.get_last_lr()[0], tr, va, round(dt, 1)])
 
         ckpt = os.path.join(args.out, "last.pth")
-        torch.save({"model": state_for_save(), "cfg": cfg, "epoch": ep,
-                    "args": vars(args)}, ckpt)
+        payload = {"model": state_for_save(), "cfg": cfg, "epoch": ep, "args": vars(args)}
+        torch.save(payload, ckpt)
+        if ep == args.save_epoch:
+            fixed_path = os.path.join(args.out, "ep%d.pth" % ep)
+            torch.save(payload, fixed_path)
+            print("  saved fixed epoch=%d arch=%s %s" % (ep, args.arch, fixed_path), flush=True)
         if va < best:
             best = va
-            torch.save({"model": state_for_save(), "cfg": cfg, "epoch": ep,
-                        "args": vars(args)}, os.path.join(args.out, "best.pth"))
+            torch.save(payload, os.path.join(args.out, "best.pth"))
+        del payload
         print("  saved %s (best val %.4f)" % (ckpt, best), flush=True)
 
     with open(os.path.join(args.out, "done.json"), "w", encoding="utf-8") as f:

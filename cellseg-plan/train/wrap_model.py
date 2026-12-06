@@ -138,6 +138,7 @@ class SAM2UNetGFB(nn.Module):
         detach_side: bool = False,
         fine_bnd: bool = False,
         seed_head: bool = False,
+        arch: str = "baseline",
     ) -> None:
         super().__init__()
         if backbone is None:
@@ -176,6 +177,19 @@ class SAM2UNetGFB(nn.Module):
                 nn.Conv2d(32, 1, kernel_size=1))
         # 上游构造时已冻结 trunk;这里显式落一次,保证开关语义与 cfg 一致
         self.freeze_encoder(not self.finetune_encoder)
+        self.arch = arch
+        self.haar = None
+        if arch == "haar":
+            if (mode != "partition" or feedback or not boundary or detach_side
+                    or fine_bnd or seed_head or in_ch != UP3_CHANNELS):
+                raise ValueError("arch=haar requires the standard A2 side head (partition, single pass, boundary, 64 channels)")
+            from haar import HaarBypass
+            # Do not perturb the baseline RNG used for shuffle, worker seeds, or
+            # stochastic depth: shared modules are already initialized identically.
+            with torch.random.fork_rng(devices=[]):
+                self.haar = HaarBypass()
+        elif arch != "baseline":
+            raise ValueError("unknown arch: %r" % arch)
 
     # -- freeze / unfreeze ---------------------------------------------------
     def freeze_encoder(self, freeze: bool = True) -> int:
@@ -218,13 +232,22 @@ class SAM2UNetGFB(nn.Module):
         x1, x2, x3, x4 = bb.encoder(x)
         x1, x2, x3, x4 = bb.rfb1(x1), bb.rfb2(x2), bb.rfb3(x3), bb.rfb4(x4)
 
+        if self.haar is not None:
+            ll2, z2, t4, t8 = self.haar.encode(x)
+            x4 = self.haar.context(x4, ll2)
         x = bb.up1(x4, x3)
+        if self.haar is not None:
+            x = self.haar.msc1(x, t8)
         out1 = F.interpolate(bb.side1(x), scale_factor=16, mode="bilinear",
                              align_corners=False)
         x = bb.up2(x, x2)
+        if self.haar is not None:
+            x = self.haar.msc2(x, t4)
         out2 = F.interpolate(bb.side2(x), scale_factor=8, mode="bilinear",
                              align_corners=False)
-        feat = bb.up3(x, x1)          # (B,64,H/4,W/4)  ★ 唯一接入点
+        feat = bb.up3(x, x1)          # (B,64,H/4,W/4)
+        if self.haar is not None:
+            feat = self.haar.inject4(feat, t4)  # F' is shared, not fed back by GFB
 
         if feat.shape[1] != self.in_ch:
             raise RuntimeError(
@@ -237,9 +260,12 @@ class SAM2UNetGFB(nn.Module):
         side_in = feat.detach() if self.detach_side else feat
         head_out = self.gfb_head(side_in)
 
-        # --- 主路径:语义头读的还是 up3 的原特征,GFB 没有插在中间 ---
-        sem_logits = F.interpolate(bb.head(feat), scale_factor=4, mode="bilinear",
+        # Both heads read F (baseline) or F' (Haar); GFB never writes back.
+        quarter_logits = bb.head(feat)
+        sem_logits = F.interpolate(quarter_logits, scale_factor=4, mode="bilinear",
                                    align_corners=False)
+        if self.haar is not None:
+            sem_logits = sem_logits + self.haar.logit_residual(quarter_logits, z2)
 
         if self.fine_bnd:
             up = F.interpolate(feat, scale_factor=2, mode="bilinear", align_corners=False)
@@ -269,6 +295,7 @@ _ALLOWED_CFG_KEYS = {
     "ctx",
     "in_ch",
     "vendor_dir",
+    "arch",
     "detach_side",
     "fine_bnd",
     "seed_head",
@@ -308,16 +335,18 @@ def build_model(cfg: Dict) -> SAM2UNetGFB:
     if mode not in ("edge", "partition"):
         raise ValueError("cfg['mode'] must be 'partition' or 'edge', got %r" % (mode,))
 
+    arch = cfg.get("arch", "baseline")
     return SAM2UNetGFB(
         backbone=None,
         hiera_ckpt=cfg.get("hiera_ckpt"),
+        arch=arch,
         mode=mode,
-        feedback=bool(cfg.get("feedback", True)),
+        feedback=bool(cfg.get("feedback", arch != "haar")),
         hidden=int(cfg.get("hidden", 64)),
         ctx=int(cfg.get("ctx", 1)),
         boundary=bool(cfg.get("boundary", True)),
         in_ch=int(cfg.get("in_ch", UP3_CHANNELS)),
-        finetune_encoder=bool(cfg.get("finetune_encoder", False)),
+        finetune_encoder=bool(cfg.get("finetune_encoder", arch == "haar")),
         vendor_dir=cfg.get("vendor_dir"),
         detach_side=bool(cfg.get("detach_side", False)),
         fine_bnd=bool(cfg.get("fine_bnd", False)),

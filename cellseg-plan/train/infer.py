@@ -38,7 +38,7 @@ def build_from_ckpt(path: str, device: torch.device):
     a = ck["args"]
     model = build_model({
         "hiera_ckpt": a["hiera"],
-        "mode": cfg["mode"],
+        "mode": cfg["mode"], "arch": cfg.get("arch", "baseline"),
         "feedback": cfg["feedback"],
         "boundary": cfg["boundary"],
         "detach_side": bool(cfg.get("detach_side", False)),
