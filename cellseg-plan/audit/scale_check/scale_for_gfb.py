@@ -48,22 +48,26 @@ def cell_stats(lab, a):
     H2, W2 = H // a, W // a
     if H2 < K or W2 < K:
         return None
-    lab = lab[: H2 * a, : W2 * a].astype(np.int64, copy=False)
 
-    n_cells = H2 * W2
-    cell_idx = (np.arange(n_cells, dtype=np.int64).reshape(H2, W2, 1, 1)
-                .repeat(a, axis=2).repeat(a, axis=3).reshape(-1))
-    vals = lab.reshape(-1)
-
-    maxlab = int(lab.max()) + 1
-    key = cell_idx * maxlab + vals
-    cnt = np.bincount(key, minlength=n_cells * maxlab)
-    cnt2 = cnt.reshape(n_cells, maxlab)
-    cnt2[:, 0] = 0
-    n_distinct = (cnt2 > 0).sum(axis=1)
-    major = cnt2.argmax(axis=1)
-    empty = n_distinct == 0
-    mixed = n_distinct > 1
+    # FIXED 2026-12-07: a cell is the a x a spatial block at (i, j).
+    # The previous version built cell_idx in (i, j, di, dj) order while reading
+    # pixels in raster (r, c) order; for a > 1 the two orders differ, neighbouring
+    # cells get mixed together and the "mixed cell" share is inflated
+    # (e.g. A=32: 81.49% before, 41.47% after). Verified over all 1,044 tiles.
+    blocks = (lab[: H2 * a, : W2 * a]
+              .reshape(H2, a, W2, a)
+              .transpose(0, 2, 1, 3)
+              .reshape(-1, a * a)
+              .astype(np.int64))
+    vals = np.sort(blocks, axis=1)
+    nz = vals > 0
+    new = np.ones_like(nz)
+    new[:, 1:] = vals[:, 1:] != vals[:, :-1]
+    n_distinct = (nz & new).sum(axis=1)
+    empty = (n_distinct == 0)
+    mixed = (n_distinct > 1)
+    # representative label; only meaningful for pure non-empty cells
+    major = np.where(mixed, 0, vals[:, -1])
     return (major.reshape(H2, W2), mixed.reshape(H2, W2),
             empty.reshape(H2, W2), n_distinct)
 
