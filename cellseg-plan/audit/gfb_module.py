@@ -190,7 +190,7 @@ class GFB(nn.Module):
         nn.init.zeros_(self.fuse[-1].bias)
 
     # -- one prediction pass -------------------------------------------------
-    def _predict(self, feat: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+    def _predict(self, feat: torch.Tensor, *, return_class_logits: bool = False):
         """feat (B,C,H,W) -> (pair_prob (B,6,h,w), class_prob (B,15,h,w)).
 
         For mode="edge" the class_prob is derived from the pair logits so the
@@ -218,16 +218,20 @@ class GFB(nn.Module):
         else:
             class_prob = F.softmax(logits, dim=1)               # (B,15,h,w)
             pair_prob = class_to_pair_prob(class_prob)          # (B,6,h,w)
+        if return_class_logits:
+            return pair_prob, class_prob, logits if self.mode == "partition" else cls_logprob
         return pair_prob, class_prob
 
     # -- forward -------------------------------------------------------------
-    def forward(self, feat: torch.Tensor):
-        """Returns a dict with the final pair/class probabilities and, when
-        feedback is on, the regrouped feature map for downstream use."""
-        pair_prob, class_prob = self._predict(feat)
+    def forward(self, feat: torch.Tensor, *, return_class_logits: bool = False):
+        """Return final probabilities and feature map, plus requested class logits."""
+        first = self._predict(feat, return_class_logits=True) if return_class_logits else self._predict(feat)
+        pair_prob, class_prob = first[:2]
 
         out = {"pair_prob": pair_prob, "class_prob": class_prob, "feat_out": feat}
         if not self.feedback:
+            if return_class_logits:
+                out["class_logits"] = first[2]
             return out
 
         # ---- feedback: regroup features, fuse, re-predict ----
@@ -243,10 +247,13 @@ class GFB(nn.Module):
         grouped_px = acc / cnt.clamp_min(1.0)
 
         feat2 = self.norm(feat + self.gate * self.fuse(torch.cat([feat, grouped_px], dim=1)))
-        pair2, class2 = self._predict(feat2)
+        second = self._predict(feat2, return_class_logits=True) if return_class_logits else self._predict(feat2)
+        pair2, class2 = second[:2]
 
         out.update({"pair_prob": pair2, "class_prob": class2, "feat_out": feat2,
                     "pair_prob_pass1": pair_prob, "class_prob_pass1": class_prob})
+        if return_class_logits:
+            out["class_logits"] = second[2]
         return out
 
 

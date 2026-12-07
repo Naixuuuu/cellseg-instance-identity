@@ -260,6 +260,62 @@ def partition_loss_from_aux(
     return partition_loss(aux["class_prob"], gt_class, ignore_index=ignore_index, eps=eps)
 
 
+def _complete_partition_terms(class_logits, full_class, beta):
+    if (class_logits.ndim != 4 or class_logits.shape[1] != 15
+            or full_class.shape != class_logits[:, 0].shape or full_class.dtype != torch.long):
+        raise ValueError("expected logits (B,15,h,w) and full_class (B,h,w) long")
+    if not 1 <= beta < float("inf"):
+        raise ValueError("beta must be finite and at least 1")
+    z = class_logits.float()
+    full = full_class != -100
+    ce = F.cross_entropy(z, full_class, ignore_index=-100, reduction="none")
+    full_w = full.to(z.dtype) * torch.where(full_class == 0, 1., beta)
+    return z, full, full_w, (full_w * ce).sum()
+
+
+def weighted_partition_loss(class_logits, full_class, beta=4.0):
+    """Reweight only old-valid windows, using FP32 per-window cross entropy."""
+    z, full, full_w, total = _complete_partition_terms(class_logits, full_class, beta)
+    sumw = full_w.sum()
+    return total / sumw.clamp_min(1.), {
+        "n_F": full.sum().detach(), "n_D": full.new_zeros((), dtype=torch.long),
+        "sumw_F": sumw.detach(), "sumw_D": z.new_zeros(()),
+    }
+
+
+def partial_partition_loss(class_logits, full_class, known, y, allowed, beta=4.0, *, d_coef=0.5):
+    """Normalize each group independently before combining its loss."""
+    z, full, full_w, total_f = _complete_partition_terms(class_logits, full_class, beta)
+    if (known.shape != (z.shape[0], 6, *z.shape[-2:]) or y.shape != known.shape
+            or allowed.shape != z.shape or any(t.dtype != torch.bool for t in (known, y, allowed))):
+        raise ValueError("expected boolean K4 known/y and 15-class allowed tensors matching the logits")
+    if not 0 <= d_coef <= 1:
+        raise ValueError("d_coef must lie in [0,1]")
+    n_known = known.sum(dim=1)
+    extra = ~full & (n_known > 0)
+    if torch.any(extra & ~allowed.any(dim=1)):
+        raise ValueError("a supervised partial window has no allowed partition")
+    # Excluded rows have all classes restored to avoid the undefined gradient
+    # of logsumexp over an all-negative-infinity row.
+    masked = z.masked_fill(~allowed & extra.unsqueeze(1), -torch.inf)
+    ce_d = (torch.logsumexp(z, dim=1) - torch.logsumexp(masked, dim=1)).clamp(max=15.)
+    sep, same = extra & ~allowed[:, 0], extra & allowed[:, 0]
+    density = n_known.to(z.dtype) / 6.
+    w_sep, w_same = density * sep * beta, density * same
+    sumw_f, sumw_sep, sumw_same = full_w.sum(), w_sep.sum(), w_same.sum()
+    sumw_d = sumw_sep + sumw_same
+    loss_f = total_f / sumw_f.clamp_min(1.)
+    loss_sep = (w_sep * ce_d).sum() / sumw_sep.clamp_min(1. / 6.)
+    loss_same = (w_same * ce_d).sum() / sumw_same.clamp_min(1. / 6.)
+    loss_d = torch.where((sumw_sep > 0) & (sumw_same > 0),
+                         (beta * loss_sep + loss_same) / (beta + 1.), loss_sep + loss_same)
+    both = (sumw_f > 0) & (sumw_d > 0)
+    loss = torch.where(both, (loss_f + d_coef * loss_d) / (1. + d_coef), loss_f + loss_d)
+    return loss, {"n_F": full.sum().detach(), "n_D": extra.sum().detach(),
+                  "n_D_sep": sep.sum().detach(), "n_D_same": same.sum().detach(),
+                  "sumw_F": sumw_f.detach(), "sumw_D": sumw_d.detach()}
+
+
 # ---------------------------------------------------------------- consistency
 def _consistency_terms(
     pair_prob: torch.Tensor,

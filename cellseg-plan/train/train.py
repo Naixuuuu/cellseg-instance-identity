@@ -1,4 +1,4 @@
-﻿"""Training entry point for the A0/A2/A4/A5/A6 ablation.
+"""Training entry point for the A0/A2/A4/A5/A6 ablation.
 
 Assumed interfaces (provided by the data / model agents):
 
@@ -85,11 +85,29 @@ def seed_all(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
+def training_partition_loss(aux, inst, full_class, valid, supervision, beta, d_coef):
+    if supervision == "strict":
+        return L.partition_loss_from_aux(aux, full_class), {}
+    logits = aux["class_logits"]
+    if supervision == "weighted":
+        return L.weighted_partition_loss(logits, full_class, beta)
+    if supervision == "partial":
+        constraint_class, known, same, allowed = targets.partition_constraint_masks(inst, valid)
+        return L.partial_partition_loss(logits, constraint_class, known, same, allowed, beta, d_coef=d_coef)
+    raise ValueError(f"unknown partition supervision: {supervision}")
+
+
 def epoch_pass(model, loader, device, optim_, scaler, cfg, train: bool, limit: int = 0,
-               sched_=None, ema=None, ema_decay: float = 0.999):
+               sched_=None, ema=None, ema_decay: float = 0.999, partition_d_coef: float = 0.5):
     total, n = 0.0, 0
-    log = {}
+    log, partition_totals = {}, {}
     model.train(train)
+    # Validation retains the original strict loss. Only training masks feed the
+    # new targets, and the model receives only the image in every mode.
+    supervision = cfg.get("partition_supervision", "strict") if train else "strict"
+    if supervision != "strict" or hasattr(model, "gfb_head"):
+        model.gfb_head.return_class_logits = supervision != "strict"
+    beta = cfg.get("partition_beta", 4.0)
     for step, batch in enumerate(loader):
         if limit and step >= limit:
             break
@@ -119,7 +137,14 @@ def epoch_pass(model, loader, device, optim_, scaler, cfg, train: bool, limit: i
                     assert aux["class_prob"].shape[-2:] == gt_cls.shape[-2:], (
                         "class_prob %s vs gt windows %s"
                         % (tuple(aux["class_prob"].shape[-2:]), tuple(gt_cls.shape[-2:])))
-                    loss_part = L.partition_loss_from_aux(aux, gt_cls)
+                    valid = batch.get("valid") if supervision == "partial" else None
+                    if valid is not None:
+                        valid = valid.to(device, non_blocking=True)
+                    loss_part, counts = training_partition_loss(
+                        aux, inst, gt_cls, valid, supervision, beta, partition_d_coef
+                    )
+                    for key, value in counts.items():
+                        partition_totals[key] = partition_totals.get(key, 0) + value
                 else:
                     # edge head: supervise the six pair logits directly, otherwise
                     # A0/A1/A4 would have no direct supervision at all and the
@@ -149,6 +174,9 @@ def epoch_pass(model, loader, device, optim_, scaler, cfg, train: bool, limit: i
                 loss = loss + W_CONS * loss_cons
                 parts["cons"] = float(loss_cons.detach())
 
+        loss_value = float(loss.detach())
+        if supervision != "strict" and not math.isfinite(loss_value):
+            raise FloatingPointError(f"non-finite {supervision} training loss at step {step}")
         if train:
             optim_.zero_grad(set_to_none=True)
             scaler.scale(loss).backward()
@@ -172,7 +200,10 @@ def epoch_pass(model, loader, device, optim_, scaler, cfg, train: bool, limit: i
         if train and step % 20 == 0:
             print("  step %4d  loss %.4f  %s" % (step, float(loss.detach()),
                   " ".join("%s=%.3f" % (k, v) for k, v in parts.items())), flush=True)
-    return total / max(n, 1), {k: v / max(n, 1) for k, v in log.items()}
+    averages = {k: v / max(n, 1) for k, v in log.items()}
+    for key, value in partition_totals.items():
+        averages[key] = int(value) if key.startswith("n_") else float(value)
+    return total / max(n, 1), averages
 
 
 def main() -> None:
@@ -195,6 +226,9 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seed", type=int, default=1024)
     ap.add_argument("--finetune-encoder", action="store_true")
+    ap.add_argument("--partition-supervision", choices=("strict", "weighted", "partial"), default="strict")
+    ap.add_argument("--partition-beta", type=float, choices=(4.0,), default=4.0)
+    ap.add_argument("--measure-peak", action="store_true", help="log CUDA peak memory for a full training epoch")
     ap.add_argument("--limit-batches", type=int, default=0, help="smoke test only")
     args = ap.parse_args()
     if args.save_epoch is not None and not 1 <= args.save_epoch <= args.epochs:
@@ -203,7 +237,10 @@ def main() -> None:
     seed_all(args.seed)
     os.makedirs(args.out, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    cfg = dict(CFG[args.cfg], arch=args.arch)
+    cfg = dict(CFG[args.cfg], arch=args.arch,
+               partition_supervision=args.partition_supervision, partition_beta=args.partition_beta)
+    if args.partition_supervision != "strict" and (args.cfg != "A2" or args.arch != "baseline"):
+        ap.error("weighted and partial supervision require --cfg A2 --arch baseline")
     if args.arch == "haar" and (args.cfg != "A2" or not args.finetune_encoder or args.size % 32):
         ap.error("--arch haar requires --cfg A2 --finetune-encoder and --size divisible by 32")
 
@@ -254,15 +291,27 @@ def main() -> None:
         csv.writer(f).writerow(["epoch", "lr", "train_loss", "val_loss", "sec"])
 
     best = float("inf")
+    partition_d_coef = 0.5
     for ep in range(1, args.epochs + 1):
-        measure_peak = args.limit_batches > 0 and device.type == "cuda"
+        measure_peak = (args.measure_peak or args.limit_batches > 0) and device.type == "cuda"
         if measure_peak:
             torch.cuda.synchronize(device)
             torch.cuda.reset_peak_memory_stats(device)
         t0 = time.time()
         tr, tr_parts = epoch_pass(model, train_dl, device, optim_, scaler, cfg, True,
                                   args.limit_batches, sched_=sched,
-                                  ema=ema, ema_decay=args.ema)
+                                  ema=ema, ema_decay=args.ema, partition_d_coef=partition_d_coef)
+        if args.partition_supervision != "strict":
+            n_f, n_d = tr_parts["n_F"], tr_parts["n_D"]
+            sumw_f, sumw_d = tr_parts["sumw_F"], tr_parts["sumw_D"]
+            ratio = sumw_d / sumw_f if sumw_f else (float("inf") if sumw_d else 0.)
+            print(f"partition epoch={ep} mode={args.partition_supervision} n_F={n_f} n_D={n_d} "
+                  f"n_D_sep={tr_parts.get('n_D_sep', 0)} n_D_same={tr_parts.get('n_D_same', 0)} "
+                  f"sumw_F={sumw_f:.3f} sumw_D={sumw_d:.3f} sumw_D/F={ratio:.6f} "
+                  f"d_coef={partition_d_coef:.2f}", flush=True)
+            if args.partition_supervision == "partial" and partition_d_coef == 0.5 and n_d > 6 * n_f:
+                partition_d_coef = 0.25
+                print(f"partition epoch={ep} n_D>6*n_F: d_coef=0.25 for the remaining run", flush=True)
         if measure_peak:
             torch.cuda.synchronize(device)
             print("train_peak arch=%s steps=%d bs=%d size=%d allocated_GiB=%.6f reserved_GiB=%.6f sec=%.3f"

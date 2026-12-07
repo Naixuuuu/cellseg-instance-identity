@@ -111,6 +111,7 @@ class GFBHead(nn.Module):
         self.ctx = int(ctx)
         self.boundary_ch = int(boundary_ch)
 
+        self.return_class_logits = False
         self.gfb = GFB(
             in_ch=in_ch,
             hidden=hidden,
@@ -143,12 +144,15 @@ class GFBHead(nn.Module):
                 % (self.in_ch, feat.shape[1])
             )
 
-        out = self.gfb(feat)
+        want_logits = self.training and self.return_class_logits and self.mode == "partition"
+        out = self.gfb(feat, return_class_logits=True) if want_logits else self.gfb(feat)
 
         aux: Dict[str, torch.Tensor] = {
             "class_prob": out["class_prob"],
             "pair_prob": out["pair_prob"],
         }
+        if want_logits:
+            aux["class_logits"] = out["class_logits"]
         if "class_prob_pass1" in out:
             aux["class_prob_pass1"] = out["class_prob_pass1"]
             aux["pair_prob_pass1"] = out["pair_prob_pass1"]

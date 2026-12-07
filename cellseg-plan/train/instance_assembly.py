@@ -55,8 +55,8 @@ def _validate_probs(values, shape, name):
 
 def calibrated_log_probs(part, prior, alpha):
     """Normalize the 15-way posterior after Laplace-smoothed prior correction."""
-    if not np.isfinite(alpha) or not 0 <= alpha <= 1:
-        raise ValueError("alpha must be in [0,1]")
+    if not np.isfinite(alpha) or not -0.5 <= alpha <= 1:
+        raise ValueError("alpha must lie in [-0.5, 1]")
     if (prior.get("classes_order") != "gfb_partitions.PARTITIONS"
             or not isinstance(prior.get("split_sha256"), str) or not prior["split_sha256"]):
         raise ValueError("prior requires the canonical class order and a split hash")
@@ -80,13 +80,18 @@ def _neighbor_views(image, dy, dx):
             image[dy:, max(0, dx):w-max(0, -dx)])
 
 
-def make_atoms(foreground, grid_shape):
-    """Find the native 4-components inside each cell and order by first pixel."""
-    h, w = foreground.shape
+def native_cell_ids(shape, grid_shape):
+    h, w = shape
     rows, cols = grid_shape
     gy = ((2 * np.arange(h) + 1) * rows) // (2 * h)
     gx = ((2 * np.arange(w) + 1) * cols) // (2 * w)
-    grid = gy[:, None] * cols + gx
+    return gy[:, None] * cols + gx
+
+
+def make_atoms(foreground, grid_shape):
+    """Find the native 4-components inside each cell and order by first pixel."""
+    rows, cols = grid_shape
+    grid = native_cell_ids(foreground.shape, grid_shape)
     locations = np.flatnonzero(foreground)
     n_pixels = len(locations)
     image = np.full(foreground.shape, -1, dtype=np.int32)
@@ -343,7 +348,7 @@ def _check_labels(labels, foreground, atom_roots, mutex_pairs):
             raise RuntimeError(f"assembly produced non-8-connected instance {label}")
 
 
-def decode_cell(sem, bnd, class_prob, geometry, prior, alpha, lam, ws_ref=None):
+def decode_cell(sem, bnd, class_prob, geometry, prior, alpha, lam, ws_ref=None, *, return_grid_weights=False):
     """Decode only from the model arrays, fixed geometry/prior, and optional W."""
     start = perf_counter()
     sem = np.asarray(sem)
@@ -405,4 +410,16 @@ def decode_cell(sem, bnd, class_prob, geometry, prior, alpha, lam, ws_ref=None):
         diag.update(ws_unlabelled_foreground_px=int(np.count_nonzero(foreground & ~support)),
                     n_cross_ws_clusters=int(np.count_nonzero(l_counts > 1)),
                     n_split_ws_basins=int(np.count_nonzero(w_counts > 1)))
+    if return_grid_weights:
+        occupied = reps >= 0
+        window_used = (occupied[:-1, :-1].astype(np.int8) + occupied[:-1, 1:]
+                       + occupied[1:, :-1] + occupied[1:, 1:]) >= 2
+        window_weights = np.zeros(window_used.shape, dtype=np.float64)
+        window_weights[window_used] = factors.weights
+        grid_weights = np.zeros(grid_shape, dtype=np.float64)
+        for rows, cols in ((slice(None, -1), slice(None, -1)), (slice(None, -1), slice(1, None)),
+                           (slice(1, None), slice(None, -1)), (slice(1, None), slice(1, None))):
+            view = grid_weights[rows, cols]
+            np.maximum(view, window_weights, out=view)
+        diag["grid_weights"] = grid_weights
     return labels, diag

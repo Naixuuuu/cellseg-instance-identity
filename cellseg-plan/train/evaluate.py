@@ -247,6 +247,117 @@ def load_prediction(path, *, assembly: str = "off", assembly_config: dict = None
     return prob, bnd, pair, ctr, part
 
 
+_WS_ASSEMBLY_MODES = ("cell-ws", "cell-ws-seeded")
+
+
+def _watershed_from_full_clusters(bnd: np.ndarray, clusters: np.ndarray,
+                                  foreground: np.ndarray) -> np.ndarray:
+    """Use the full assembly labels as markers on the native boundary surface.
+
+    Assembly labels every foreground pixel, so all pixels in the mask already
+    have fixed markers. The literal watershed leaves the label map unchanged.
+    """
+    if not np.array_equal(clusters > 0, foreground):
+        raise RuntimeError("seeded assembly requires markers at every foreground pixel")
+    pred = watershed(bnd, markers=clusters, mask=foreground, connectivity=S8)
+    if pred.dtype != clusters.dtype or not np.array_equal(pred, clusters):
+        raise RuntimeError("watershed changed the full assembly markers")
+    return pred
+
+
+def _internal_grid_markers(clusters, grid, grid_weights, smoothed_dist):
+    """Select one marker for every assembly cluster."""
+    height, width = grid_weights.shape
+    foreground = clusters > 0
+    occupants = {}
+    members = {}
+    for label, cell in np.unique(np.column_stack((clusters[foreground], grid[foreground])), axis=0).tolist():
+        occupants.setdefault(cell, set()).add(label)
+        members.setdefault(label, []).append(cell)
+
+    def is_internal(label, cell):
+        row, col = divmod(cell, width)
+        for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            y, x = row + dr, col + dc
+            if 0 <= y < height and 0 <= x < width:
+                if any(other != label for other in occupants.get(y * width + x, ())):
+                    return False
+        return True
+
+    flat_weights = grid_weights.ravel()
+    marker_map = np.zeros(clusters.shape, dtype=np.int32)
+    fallback_count = 0
+    for label, box in enumerate(ndi.find_objects(clusters), start=1):
+        if box is None:
+            continue
+        grid_box = grid[box]
+        member_mask = clusters[box] == label
+        cells = members[label]
+        internal = [cell for cell in cells if is_internal(label, cell)]
+        if internal:
+            candidate_y, candidate_x = np.nonzero(member_mask & np.isin(grid_box, internal))
+            best = int(np.argmax(smoothed_dist[box][candidate_y, candidate_x]))
+        else:
+            fallback_count += 1
+            cell = max(cells, key=lambda cell_id: (flat_weights[cell_id], -cell_id))
+            candidate_y, candidate_x = np.nonzero(member_mask & (grid_box == cell))
+            cell_y, cell_x = np.nonzero(grid == cell)
+            center_y = (cell_y[0] + cell_y[-1]) / 2. - box[0].start
+            center_x = (cell_x.min() + cell_x.max()) / 2. - box[1].start
+            best = int(np.argmin((candidate_y - center_y) ** 2 + (candidate_x - center_x) ** 2))
+        marker_map[box][candidate_y[best], candidate_x[best]] = label
+    return marker_map, fallback_count
+
+
+def _refill_unflooded_labels(labels, foreground):
+    """Copy the nearest assigned label into foreground missed during flooding."""
+    missing = foreground & (labels == 0)
+    count = int(np.count_nonzero(missing))
+    if not count:
+        return count
+    labelled = labels > 0
+    if not labelled.any():
+        raise RuntimeError("seeded watershed has no labelled pixels for backfill")
+    nearest = ndi.distance_transform_edt(~labelled, return_distances=False, return_indices=True)
+    missing_y, missing_x = np.nonzero(missing)
+    initial_y, initial_x = nearest[:, missing_y, missing_x]
+    squared = (missing_y - initial_y) ** 2 + (missing_x - initial_x) ** 2
+    # EDT supplies exact nearest distances. Resolve all equal-distance choices
+    # explicitly because the EDT implementation does not guarantee raster order.
+    from scipy.spatial import cKDTree
+
+    points = np.column_stack(np.nonzero(labelled))
+    tree = cKDTree(points)
+    queries = np.column_stack((missing_y, missing_x))
+    tied = tree.query_ball_point(queries, np.nextafter(np.sqrt(squared), np.inf), return_sorted=True)
+    for (y, x), choices, distance2 in zip(queries, tied, squared):
+        for index in choices:
+            yy, xx = points[index]
+            if (y - yy) ** 2 + (x - xx) ** 2 == distance2:
+                labels[y, x] = labels[yy, xx]
+                break
+    return count
+
+
+def _watershed_from_internal_cells(clusters, foreground, grid_weights, grid):
+    if not foreground.any() or not np.array_equal(clusters > 0, foreground):
+        raise RuntimeError("seeded watershed requires nonempty assembly clusters covering foreground")
+    distance = gaussian(ndi.distance_transform_edt(foreground), sigma=1.0, preserve_range=True)
+    markers, fallbacks = _internal_grid_markers(clusters, grid, grid_weights, distance)
+    cluster_ids = np.unique(clusters[foreground])
+    if not np.array_equal(markers[markers > 0].size, len(cluster_ids)):
+        raise RuntimeError("seeded watershed did not produce one marker per cluster")
+    components, n_components = ndi.label(foreground, structure=S4)
+    seeded_components = np.unique(components[markers > 0]).size
+    labels = watershed(-distance, markers=markers, mask=foreground, connectivity=2).astype(np.int32, copy=False)
+    filled = _refill_unflooded_labels(labels, foreground)
+    if not np.array_equal(labels > 0, foreground):
+        raise RuntimeError("seeded watershed changed the foreground support")
+    if not np.array_equal(np.unique(labels[foreground]), cluster_ids):
+        raise RuntimeError("seeded watershed changed the assembly instance count")
+    return labels, {"seeded_n_markers": len(cluster_ids), "seeded_fallback_clusters": fallbacks,
+                    "seeded_unseeded_4cc": int(n_components - seeded_components), "seeded_refill_pixels": filled}
+
 def decode_prediction(prob, bnd, pair, ctr, params, merge_thr=0, assembly="off",
                       assembly_config=None, part=None, alpha=0, lam=None):
     """Decode model predictions for the CLI and the paired validation driver."""
@@ -256,29 +367,38 @@ def decode_prediction(prob, bnd, pair, ctr, params, merge_thr=0, assembly="off",
             pred = merge_by_pair(pred, pair, merge_thr)
         return pred, {}
 
-    if assembly not in ("cell-direct", "cell-ws"):
+    if assembly not in ("cell-direct", *_WS_ASSEMBLY_MODES):
         raise ValueError(f"unknown assembly mode: {assembly}")
     if merge_thr > 0:
         raise ValueError("--merge-thr > 0 cannot be combined with cell assembly")
     geometry, prior = _assembly_inputs(assembly_config)
     if part is None or bnd is None:
         raise ValueError("cell assembly requires both partition and boundary probabilities")
-    if not np.isfinite(alpha) or alpha < 0:
-        raise ValueError("alpha must be finite and nonnegative")
+    if not np.isfinite(alpha) or not -0.5 <= alpha <= 1:
+        raise ValueError("alpha must lie in [-0.5, 1]")
     if lam is None:
-        lam = 0.25 if assembly == "cell-ws" else 0.0
+        lam = 0.25 if assembly in _WS_ASSEMBLY_MODES else 0.0
     if not np.isfinite(lam) or lam < 0 or (assembly == "cell-direct" and lam != 0):
         raise ValueError("lambda must be finite and nonnegative, and zero for cell-direct")
 
     from instance_assembly import decode_cell
 
     ws_ref = (watershed_instances(prob, bnd, dict(DEFAULT_PARAMS))
-              if assembly == "cell-ws" else None)
-    pred, diag = decode_cell(prob, bnd, part, geometry, prior, alpha, lam, ws_ref=ws_ref)
+              if assembly in _WS_ASSEMBLY_MODES else None)
+    seeded = assembly == "cell-ws-seeded"
+    pred, diag = decode_cell(prob, bnd, part, geometry, prior, alpha, lam, ws_ref=ws_ref,
+                             return_grid_weights=seeded)
     if ws_ref is not None:
         support = ws_ref > 0
         diag = dict(diag, ws_fg_pixels=int(np.count_nonzero(support)),
                     ws_uncovered_fg_pixels=int(np.count_nonzero((prob >= 0.5) & ~support)))
+    if seeded:
+        from instance_assembly import native_cell_ids
+
+        grid_weights = diag.pop("grid_weights")
+        grid = native_cell_ids(prob.shape, grid_weights.shape)
+        pred, seeded_diag = _watershed_from_internal_cells(bnd, pred, prob >= 0.5, grid_weights, grid)
+        diag.update(seeded_diag)
     return pred, diag
 
 
@@ -326,7 +446,7 @@ def main() -> None:
                     help=">0 enables the region-merging grouping operator")
     ap.add_argument("--min-distance", type=int, default=DEFAULT_PARAMS["min_distance"])
     ap.add_argument("--fg-thr", type=float, default=DEFAULT_PARAMS["fg_thr"])
-    ap.add_argument("--assembly", choices=("off", "cell-direct", "cell-ws"), default="off")
+    ap.add_argument("--assembly", choices=("off", "cell-direct", *_WS_ASSEMBLY_MODES), default="off")
     ap.add_argument("--assembly-config", help="JSON training prior and optional model geometry")
     ap.add_argument("--alpha", type=float, default=0.0, help="partition-prior correction strength")
     ap.add_argument("--lam", type=float, help="watershed prior strength (cell-ws default: 0.25)")

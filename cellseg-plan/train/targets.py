@@ -75,6 +75,7 @@ __all__ = [
     "instance_to_boundary",
     "instance_to_cell_labels",
     "instance_to_window_class",
+    "partition_constraint_masks",
     "instance_to_boundary_batch",
     "instance_to_window_class_batch",
 ]
@@ -324,6 +325,76 @@ def instance_to_window_class(
 
     cls = torch.where(valid, class_idx, torch.full_like(class_idx, IGNORE_INDEX))
     return cls, valid
+
+from gfb_partitions import ALL_PAIRS  # noqa: E402
+
+_PARTITION_RELATIONS = torch.tensor(
+    [[p[a] == p[b] for a, b in ALL_PAIRS] for p in _PARTITIONS_REF], dtype=torch.bool
+)
+
+
+@torch.no_grad()
+def partition_constraint_masks(inst, valid=None, stride: int = 4):
+    """Return old complete classes plus known K4 relations and their allowed classes.
+
+    A cell's support is the set of positive IDs among valid native input pixels.
+    Two pure cells give equality. Two nonempty, disjoint supports give inequality.
+    All other relations are unknown. Unknown y bits are filled with False.
+    """
+    x = _as_batched(inst)
+    if valid is not None:
+        mask = torch.as_tensor(valid, device=x.device, dtype=torch.bool)
+        if mask.ndim == 2:
+            mask = mask.unsqueeze(0)
+        if mask.ndim == 4 and mask.shape[1] == 1:
+            mask = mask[:, 0]
+        if mask.shape != x.shape:
+            raise ValueError(f"valid mask shape {mask.shape} != instance shape {x.shape}")
+        x = x.masked_fill(~mask, 0)
+    full_class, _ = instance_to_window_class(x, stride=stride)
+    b, h, w = x.shape
+    rows, cols = h // stride, w // stride
+    if rows < 2 or cols < 2:
+        empty = x.new_zeros((b, len(ALL_PAIRS), 0, 0), dtype=torch.bool)
+        return full_class, empty, empty.clone(), x.new_ones((b, N_CLASSES, 0, 0), dtype=torch.bool)
+
+    pixels = (x[:, :rows*stride, :cols*stride].reshape(b, rows, stride, cols, stride)
+              .permute(0, 1, 3, 2, 4).reshape(b, rows, cols, stride * stride))
+    positive = pixels > 0
+    max_id = pixels.max(dim=-1).values
+    nonempty = max_id > 0
+    pure = nonempty & ~(positive & (pixels != max_id.unsqueeze(-1))).any(dim=-1)
+
+    def slots(z):
+        return (z[:, :-1, :-1], z[:, :-1, 1:], z[:, 1:, :-1], z[:, 1:, 1:])
+
+    ids, fg_slots, pure_slots = slots(max_id), slots(nonempty), slots(pure)
+    pixel_slots = slots(pixels)
+    known = x.new_zeros((b, len(ALL_PAIRS), rows-1, cols-1), dtype=torch.bool)
+    y = torch.zeros_like(known)
+    for k, (a, c) in enumerate(ALL_PAIRS):
+        both_pure = pure_slots[a] & pure_slots[c]
+        uncertain = fg_slots[a] & fg_slots[c] & ~both_pure
+        a_support = pixel_slots[a][uncertain]
+        c_support = pixel_slots[c][uncertain]
+        disjoint = torch.empty(a_support.shape[0], dtype=torch.bool, device=x.device)
+        # Bound the pairwise comparison buffer even for dense mixed masks.
+        chunk = max(1, 2**19 // (stride ** 4))
+        for start in range(0, len(a_support), chunk):
+            left = a_support[start:start+chunk].unsqueeze(-1)
+            right = c_support[start:start+chunk].unsqueeze(-2)
+            overlap = ((left == right) & (left > 0)).flatten(1).any(dim=1)
+            disjoint[start:start+chunk] = ~overlap
+        known[:, k] = both_pure
+        known[:, k][uncertain] = disjoint
+        y[:, k] = both_pure & (ids[a] == ids[c])
+
+    table = _PARTITION_RELATIONS.to(x.device)
+    allowed = x.new_ones((b, N_CLASSES, rows-1, cols-1), dtype=torch.bool)
+    for k in range(len(ALL_PAIRS)):
+        allowed &= (~known[:, k:k+1]) | (y[:, k:k+1] == table[None, :, k, None, None])
+    return full_class, known, y, allowed
+
 
 # ---------------------------------------------------------------- 调用点兼容层
 # `train.py`(另一位同事写的)按以下两种形状调用目标函数:
