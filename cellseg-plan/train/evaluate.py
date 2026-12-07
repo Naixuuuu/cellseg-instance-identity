@@ -1,12 +1,11 @@
-﻿"""Instance recovery + the two evaluation paths (pinned vs corrected).
+"""Instance recovery + the two evaluation paths (pinned vs corrected).
 
 WHAT THIS DOES
 --------------
 Given per-tile probability maps produced by `infer.py`, this script
 
   1. converts the semantic probability into an instance labelling with a
-     marker-controlled watershed whose parameters are FIXED (validation-set
-     values, identical for every method -- this is a hard rule of the paper);
+     marker-controlled watershed by default or with opt-in cell assembly;
   2. scores that labelling twice:
        (a) the *corrected* path: identity is taken from the label values
            (audit/corrected_eval.py);
@@ -38,6 +37,7 @@ import csv
 import json
 import os
 import sys
+from time import perf_counter
 from typing import Dict, List, Optional
 
 import numpy as np
@@ -191,6 +191,97 @@ def watershed_instances(prob: np.ndarray, bnd: Optional[np.ndarray] = None,
     return labels.astype(np.int32, copy=False)
 
 
+def _reject_oracle(metadata) -> None:
+    if "posterior_origin" in metadata:
+        origin = np.asarray(metadata["posterior_origin"]).item()
+        if isinstance(origin, bytes):
+            origin = origin.decode("utf-8")
+        if str(origin).strip().lower() != "model":
+            raise ValueError("production evaluation requires posterior_origin=model")
+    for key in ("oracle", "is_oracle", "oracle_mode", "oracle_kind"):
+        if key in metadata and np.asarray(metadata[key]).item() not in (False, None, "", "false"):
+            raise ValueError(f"production evaluation rejects {key} metadata")
+
+
+def _assembly_inputs(config: dict) -> tuple[dict, dict]:
+    if not isinstance(config, dict) or not config:
+        raise ValueError("cell assembly requires --assembly-config")
+    _reject_oracle(config)
+    geometry = config.get("geometry", {"model_hw": [352, 352], "stride": 4})
+    if (not isinstance(geometry, dict) or tuple(geometry.get("model_hw", ())) != (352, 352)
+            or geometry.get("stride") != 4):
+        raise ValueError("Round-03 cell assembly requires model_hw=[352,352], stride=4")
+    prior = config.get("prior", config)
+    if not isinstance(prior, dict) or not prior:
+        raise ValueError("assembly config must contain the training prior")
+    _reject_oracle(prior)
+    return geometry, prior
+
+
+def load_assembly_config(path: str) -> dict:
+    with open(path, "r", encoding="utf-8-sig") as stream:
+        config = json.load(stream)
+    _assembly_inputs(config)
+    return config
+
+
+def load_prediction(path, *, assembly: str = "off", assembly_config: dict = None) -> tuple:
+    """Read the original arrays and validate production prediction provenance."""
+    with np.load(path, allow_pickle=False) as z:
+        _reject_oracle(z)
+        prob = z["sem"]
+        bnd = z["bnd"] if "bnd" in z.files else None
+        ctr = np.asarray(z["ctr"], dtype=np.float32) if "ctr" in z.files else None
+        pair = z["pair"] if "pair" in z.files else None
+        part = None
+        if assembly != "off":
+            geometry, _ = _assembly_inputs(assembly_config)
+            key = "class_prob" if "class_prob" in z.files else "part"
+            if key not in z.files:
+                raise ValueError(f"{path}: cell assembly requires class_prob or part in the NPZ")
+            if "native_hw" in z.files and tuple(z["native_hw"]) != prob.shape:
+                raise ValueError(f"{path}: native_hw does not match sem")
+            if "model_hw" in z.files and tuple(z["model_hw"]) != tuple(geometry["model_hw"]):
+                raise ValueError(f"{path}: model_hw does not match assembly config")
+            part = z[key]
+    return prob, bnd, pair, ctr, part
+
+
+def decode_prediction(prob, bnd, pair, ctr, params, merge_thr=0, assembly="off",
+                      assembly_config=None, part=None, alpha=0, lam=None):
+    """Decode model predictions for the CLI and the paired validation driver."""
+    if assembly == "off":
+        pred = watershed_instances(prob, bnd, params, ctr=ctr)
+        if merge_thr > 0 and pair is not None:
+            pred = merge_by_pair(pred, pair, merge_thr)
+        return pred, {}
+
+    if assembly not in ("cell-direct", "cell-ws"):
+        raise ValueError(f"unknown assembly mode: {assembly}")
+    if merge_thr > 0:
+        raise ValueError("--merge-thr > 0 cannot be combined with cell assembly")
+    geometry, prior = _assembly_inputs(assembly_config)
+    if part is None or bnd is None:
+        raise ValueError("cell assembly requires both partition and boundary probabilities")
+    if not np.isfinite(alpha) or alpha < 0:
+        raise ValueError("alpha must be finite and nonnegative")
+    if lam is None:
+        lam = 0.25 if assembly == "cell-ws" else 0.0
+    if not np.isfinite(lam) or lam < 0 or (assembly == "cell-direct" and lam != 0):
+        raise ValueError("lambda must be finite and nonnegative, and zero for cell-direct")
+
+    from instance_assembly import decode_cell
+
+    ws_ref = (watershed_instances(prob, bnd, dict(DEFAULT_PARAMS))
+              if assembly == "cell-ws" else None)
+    pred, diag = decode_cell(prob, bnd, part, geometry, prior, alpha, lam, ws_ref=ws_ref)
+    if ws_ref is not None:
+        support = ws_ref > 0
+        diag = dict(diag, ws_fg_pixels=int(np.count_nonzero(support)),
+                    ws_uncovered_fg_pixels=int(np.count_nonzero((prob >= 0.5) & ~support)))
+    return pred, diag
+
+
 def _connected(binary: np.ndarray) -> np.ndarray:
     """8-connected components, i.e. what the pinned entry point re-derives."""
     return ndi.label(binary, structure=S8)[0].astype(np.int32, copy=False)
@@ -235,10 +326,26 @@ def main() -> None:
                     help=">0 enables the region-merging grouping operator")
     ap.add_argument("--min-distance", type=int, default=DEFAULT_PARAMS["min_distance"])
     ap.add_argument("--fg-thr", type=float, default=DEFAULT_PARAMS["fg_thr"])
+    ap.add_argument("--assembly", choices=("off", "cell-direct", "cell-ws"), default="off")
+    ap.add_argument("--assembly-config", help="JSON training prior and optional model geometry")
+    ap.add_argument("--alpha", type=float, default=0.0, help="partition-prior correction strength")
+    ap.add_argument("--lam", type=float, help="watershed prior strength (cell-ws default: 0.25)")
     args = ap.parse_args()
 
     params = dict(DEFAULT_PARAMS, seed_mode=args.seed_mode,
                   min_distance=args.min_distance, fg_thr=args.fg_thr, elev=args.elev)
+    assembly_config = None
+    if args.assembly != "off":
+        if not args.assembly_config:
+            ap.error("cell assembly requires --assembly-config")
+        if args.merge_thr > 0:
+            ap.error("--merge-thr > 0 cannot be combined with cell assembly")
+        if params != DEFAULT_PARAMS:
+            ap.error("cell assembly requires the fixed watershed parameters")
+        try:
+            assembly_config = load_assembly_config(args.assembly_config)
+        except (OSError, ValueError) as exc:
+            ap.error(str(exc))
     entries = _load_split(args.manifest, args.split)
     if not entries:
         raise SystemExit("no tiles for split %r in %s" % (args.split, args.manifest))
@@ -252,16 +359,18 @@ def main() -> None:
         if not os.path.exists(npz_path):
             missing += 1
             continue
-        z = np.load(npz_path)
-        prob = z["sem"]
-        bnd = z["bnd"] if "bnd" in z.files else None
-        ctr = np.asarray(z["ctr"], dtype=np.float32) if "ctr" in z.files else None
-        pair = z["pair"] if "pair" in z.files else None
+        prob, bnd, pair, ctr, part = load_prediction(npz_path, assembly=args.assembly,
+                                                     assembly_config=assembly_config)
+        before_decode = perf_counter() if args.assembly != "off" else None
+        pred, diag = decode_prediction(prob, bnd, pair, ctr, params, merge_thr=args.merge_thr,
+                                       assembly=args.assembly, assembly_config=assembly_config,
+                                       part=part, alpha=args.alpha, lam=args.lam)
+        decode_elapsed = perf_counter() - before_decode if before_decode is not None else None
         gt = tifffile.imread(e["instancemask"]).astype(np.int32)
-        pred = watershed_instances(prob, bnd, params, ctr=ctr)
-        if args.merge_thr > 0 and pair is not None:
-            pred = merge_by_pair(pred, pair, args.merge_thr)
         r = eval_one(gt, pred)
+        if args.assembly != "off":
+            r["decode_s"] = decode_elapsed
+            r["assembly_diag"] = json.dumps(diag, ensure_ascii=False, sort_keys=True)
         r["tile_id"] = tid
         r["stain"] = e.get("stain", "?")
         rows.append(r)
@@ -286,6 +395,10 @@ def main() -> None:
         "params": params,
         "macro": macro,
     }
+    if args.assembly != "off":
+        default_lam = 0.25 if args.assembly == "cell-ws" else 0.0
+        summary.update(assembly=args.assembly, alpha=args.alpha,
+                       lam=default_lam if args.lam is None else args.lam)
     with open(os.path.join(args.out, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
 

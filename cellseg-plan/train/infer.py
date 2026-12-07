@@ -1,8 +1,9 @@
-﻿"""Run a trained checkpoint over a split and save probability maps.
+"""Run a trained checkpoint over a split and save probability maps.
 
 Each tile produces `<tile_id with / -> __>.npz` with:
     sem : (H,W) float16  semantic probability at NATIVE resolution
     bnd : (H,W) float16  boundary probability (absent if the model has no head)
+    part: (15,size//4-1,size//4-1) float16  window posterior (--export-part only)
 
 Inference follows the training geometry: image resized to `size` (352 by
 default), network forward, then the probability map is resized back to the
@@ -57,6 +58,8 @@ def main() -> None:
     ap.add_argument("--split", default="test")
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--export-part", action="store_true",
+                    help="include the 15-class window posterior as fp16 key 'part'")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -99,6 +102,14 @@ def main() -> None:
                 c = F.interpolate(c[None, None], size=(h, w), mode="bilinear",
                                   align_corners=False)[0, 0]
                 out["ctr"] = c.half().cpu().numpy()
+            if args.export_part:
+                if not aux or "class_prob" not in aux:
+                    raise ValueError("--export-part requires a 15-class partition head")
+                part = aux["class_prob"]
+                nwin = size // 4 - 1
+                if tuple(part.shape) != (1, 15, nwin, nwin):
+                    raise ValueError(f"unexpected class_prob shape {tuple(part.shape)} for size={size}")
+                out["part"] = part[0].half().cpu().numpy()
         name = e["tile_id"].replace("/", "__") + ".npz"
         np.savez_compressed(os.path.join(args.out, name), **out)
         if i % 50 == 0 or i == len(entries):

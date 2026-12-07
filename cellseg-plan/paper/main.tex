@@ -48,8 +48,10 @@ each adjacent pair independently produces a general graph, which need not be
 transitive, and the connected-component step that follows is itself a transitive
 closure, so one wrong edge is propagated along an entire chain --- on the
 benchmark we study, a 20\% edge-error rate costs the worst tile 5{,}130 of its
-5{,}500 instances, while a parameter-free structural rule rejects none of the
-errors at the 1\% rate a competitive model actually operates at. \textbf{Second,
+5{,}500 instances, while a parameter-free structural rule, at the 1\% edge-error
+rate a competitive model actually operates at, rejects every injected error and
+most correct links alike: it is destructive rather than silent where it would
+need to act. \textbf{Second,
 the evaluation:} the public evaluation path loads instance masks through an
 8-bit buffer, never reads the released \texttt{-instancemask.tif} files, and
 re-derives objects as 8-connected components of a binary map; over all 1{,}044
@@ -1103,6 +1105,111 @@ Closed wrong triangles & 0 & 18 & 152 & 1{,}037 \\
 \end{tabular}
 \end{table}
 
+\subsection{Using the partition posterior as a decoding rule}
+\label{sec:res-assembly}
+
+A natural second use of the posterior is not as a feature modulator but as the
+rule that assembles instances. Before implementing it we asked whether the
+posterior carries usable evidence. On the 327{,}564 validation windows that
+satisfy the training label rule (four foreground cells, none mixed), taking
+$P(\text{class }0)$ as a ranking score separates windows whose ground truth is a
+single instance from informative windows with AUC $0.955$, against a
+pre-registered gate of $0.60$; class $0$ is the all-same partition. The posterior
+is discriminative on the windows the label rule covers.
+
+We then implemented an assembly rule on the $1/4$-resolution cell grid. Atoms are
+native foreground components inside a cell ($2{,}578.2$ per tile on average). A
+proposed grouping is scored with the prior-corrected $15$-class window posterior;
+a cell pair is registered as forbidden when a trusted window (four observed slots,
+weight $\ge 0.5$) places at least $0.95$ of its posterior mass on the complement,
+and a merge is refused when any inherited forbidden pair crosses the two clusters.
+Instances are emitted directly from the resulting forest, so no connected-component
+relabelling is applied to the output. One arm keeps the watershed as a soft
+adjacency prior ($\lambda=0.25$); the other does not use it at all. The rule adds
+no trainable parameters and was evaluated with the same checkpoint, predictions,
+network decoder and evaluator as the rows of Table~\ref{tab:assembly}; the
+watershed parameters remain fixed once on validation and are shared by the arms
+that use the watershed. The pinned path is identical across arms
+($0.4622$--$0.4624$) by construction, because every arm preserves
+$(\text{labels}>0)=(\text{sem}\ge 0.5)$.
+
+The class prior is the first obstacle. On the training split $94.54\%$ of
+supervised windows are the all-same partition ($93.66\%$ on validation), so the
+only free scalar is a correction $Q_w(c)\propto P_w(c)/\pi_c^{\alpha}$ with a
+Laplace-smoothed prior $\pi_c$. At the three values of $\alpha$ we measured, none
+recovers the watershed baseline (Table~\ref{tab:assembly}). At $\alpha{=}0$ the
+veto stays silent over all 201 tiles and the rule over-merges; at $\alpha{=}1$ it
+over-corrects and over-splits. The predicted object counts bound the tested range
+($82.0$, $110.8$, $467.1$ per image against $113.5$ ground-truth instances). Three
+points do not exclude the whole interval and we do not claim that no admissible
+correction exists; we claim that none of the tested ones works.
+
+\begin{table}[t]
+\centering
+\caption{Decoding arms on the same checkpoint and predictions, validation split
+(201 tiles; no test run). PQ/RQ/SQ are corrected-path image-macro means, pinned PQ
+is $0.4622$--$0.4624$ throughout. \emph{obj/img} is predicted objects per image.
+\emph{veto} counts, pooled over 201 tiles, cell-pair observations inside trusted
+windows whose complement mass reaches $0.95$; the number of distinct candidate
+root pairs refused is larger ($90$ at $\alpha{=}0.5$, $401{,}876$ at
+$\alpha{=}1$).}
+\label{tab:assembly}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Arm & PQ & RQ & SQ & obj/img & veto \\
+\midrule
+watershed (baseline)       & 0.5834 & 0.7798 & 0.7395 & 105.4 & -- \\
+pair merging, $t{=}0.95$   & 0.5895 & 0.7849 & 0.7424 & 102.3 & -- \\
+cell-direct, $\alpha{=}0$  & 0.4654 & 0.6186 & 0.7386 & 103.3 & 0 \\
+cell-ws, $\alpha{=}0$      & 0.4950 & 0.6581 & 0.7389 & 82.0 & 0 \\
+cell-ws, $\alpha{=}0.5$    & 0.5415 & 0.7209 & 0.7440 & 110.8 & 41 \\
+cell-ws, $\alpha{=}1$      & 0.1556 & 0.2097 & 0.7110 & 467.1 & 310{,}085 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two candidate explanations are ruled out by the same data. The loss is not a
+resolution artefact: for every arm that does not over-split, SQ stays within
+$0.007$ of the baseline ($0.7386$--$0.7440$ against $0.7395$) and the loss is in
+RQ ($0.7798$ to $0.6581$ for the main arm); the exception is $\alpha{=}1$, whose
+SQ falls to $0.7110$. Nor is it dilution by easy tiles: on the 70 tiles whose
+ground truth has a native 8-adjacency between distinct instances the main arm
+loses $0.117$ PQ, and RQ falls in all three of our ground-truth area strata. The
+degradation is systematic: 183 of the 201 tiles are worse under the main arm
+(median $-0.069$).
+
+The diagnostic value of the attempt is the gap it exposes between ranking and
+deciding. The AUC above is measured on ground-truth-valid windows; in decoding,
+only $897.1$ of $2{,}808.8$ windows per tile ($32.0\%$) reach the trust threshold
+and the rest enter the score with reduced weight, so a cell-pair decision is taken
+mostly on weak windows. Two oracle controls on the same split then separate what
+the rule can do from what the posterior supplies. We replaced the model posterior
+with one built from validation ground truth; the decoder never sees ground truth,
+and the runs are marked so that the production entry point refuses them. With a
+\emph{strict} oracle --- one-hot on the windows the training label rule covers and
+uniform elsewhere --- the main arm moves from $0.4950$ to $0.5743$ and is still
+$0.009$ below the watershed baseline: perfect labels on the supervised windows do
+not by themselves make the rule win. With an \emph{optimistic} oracle, which
+additionally supplies relation evidence inside the windows the label rule excludes
+(each cell takes the ground-truth foreground mode, and the class is uniform over
+the canonical partitions consistent with the known slots), the same arm reaches
+$0.6293$, i.e. $+0.046$ over the baseline, with RQ $0.838$ against $0.780$. The
+optimistic oracle is an upper bound by construction and not an attainable score;
+its role is to locate the deficiency. Taken together, the two controls say that
+the decoding rule has headroom and that what it lacks is evidence in the decision
+region --- a specification for a training change, not a case against the rule.
+
+We report the trained-posterior attempt as a negative result and do not claim that
+assembly rules in general cannot work; the claim is narrow: this posterior, this
+correction and this greedy rule do not. Separately, the pairwise region-merging
+operator on the same marginals gains $+0.0062$ PQ on validation in this
+configuration ($\min\_distance{=}3$), whereas the earlier configuration with
+$\min\_distance{=}2$ gained $+0.0114$ on validation and $+0.0015$ on test; the two
+settings differ and we report both rather than pooling them. A single validation
+point is therefore not by itself an admissible gate for decoding changes.
+
+
 \subsection{Source-group analysis}
 
 \begin{table}[t]
@@ -1217,11 +1324,12 @@ no gain. That conclusion was drawn from an incomplete ledger: five paired seeds
 were recorded, not six, and the sixth value quoted in early drafts was a
 reconstruction rather than an observation. Extending the comparison with two
 freshly trained pairs gives seven paired seeds on a fixed split (Table~\ref{tab:seeds}):
-the module is ahead on six of the seven, by on average $+0.0069$ corrected PQ
+the module is ahead on all seven, by on average $+0.0069$ corrected PQ
 ($t(6)=2.764$, $p=0.0327$, 95\% CI $[+0.0008,+0.0130]$). The margin therefore
 survives seed variation, but barely: the interval excludes zero by a few
-thousandths, one seed is negative, and a single further pair could move the test
-across the threshold. We report it as a small, nominally significant effect and
+thousandths, the smallest seed difference is $+0.0004$ (effectively zero), and a
+single further pair could move the test across the threshold. We report it as a
+small, nominally significant effect and
 not as a performance claim, and we note two facts a reader needs to calibrate it:
 the unit of replication is the training seed, not the test image, and the extra
 seeds were run after the first five had been seen, so the design is not blind.
@@ -1300,15 +1408,22 @@ passes 58 synthetic assertions, and a protocol that splits and resamples by the
 
 The modelling question that started the work receives a bounded answer. Joint
 partitioning removes self-contradiction by construction, but informative
-supervision is sparse and the structural baseline is silent where it would need
-to act. Across seven paired training seeds the module is ahead of its baseline by
+supervision is sparse and the parameter-free structural rule is destructive rather
+than silent exactly where it would need to act. Across seven paired training seeds
+the module is ahead of its baseline by
 $+0.0069$ corrected PQ ($t(6)=2.764$, $p=0.0327$), a small effect that survives
 seed variation only just and that we report as nominally significant rather than
-as a performance claim. We therefore present the module as a controlled
-evaluation with discard conditions fixed in advance. The lesson we would carry
-to other benchmarks is narrow: before an instance metric is used to compare
-methods, check that instance identity survives to the point at which the metric
-consumes it.
+as a performance claim. Pushing the same posterior one step further, into the
+decoding rule itself, does not work with the trained posterior: on validation the
+tested assembly rule reduced corrected PQ despite a high binary ranking AUC on
+ground-truth-valid windows, and none of the tested prior corrections recovered the
+watershed baseline. Two oracle controls on the same rule then reach $0.5743$ and
+$0.6293$ corrected PQ, which places the deficit in the windows the training label
+rule excludes rather than in the rule itself
+(Section~\ref{sec:res-assembly}). We therefore present the module as a controlled evaluation with discard conditions fixed in advance. The lesson we
+would carry to other benchmarks is narrow: before an instance metric is used to
+compare methods, check that instance identity survives to the point at which the
+metric consumes it.
 
 \section*{Data and Code Availability}
 CellBinDB is distributed by its authors at the record cited above; we use the
