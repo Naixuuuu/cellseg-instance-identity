@@ -328,7 +328,8 @@ At the pinned commit (\texttt{4f7e50f}), the entry point
 allocated with \texttt{dtype=np.uint8}; the first page of the TIFF is read with
 \texttt{key=0}; the page is copied into that buffer; and
 \texttt{skimage.measure.label} is applied with \texttt{connectivity=2}. Four
-consequences follow.
+consequences follow. Figure~\ref{fig:qualidentity} shows the effect on one released
+tile.
 
 \begin{enumerate}
 \item \textbf{8-bit truncation.} Assigning an integer array into a \texttt{uint8}
@@ -342,6 +343,21 @@ re-derived from a mask, not read from label values.
 replacing \texttt{img} with \texttt{mask}, and the released
 \texttt{-instancemask.tif} files are never referenced.
 \end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_qual_identity.pdf}
+\caption{What the pinned pipeline does to a ground-truth mask, on one released
+tile. (a) the image. (b) the released instance annotation, one colour per
+identity. (c) the same annotation after the binary buffer and 8-connectivity
+step: every connected component takes the colour of its lowest identity, so an
+absorption shows up as two identities sharing one colour. This tile has $87$
+identities and $72$ components, so $15$ identities disappear; the rings mark
+three of the absorptions. The figure uses ground truth only --- the point under
+test is the evaluator, not the model --- and the effect is what a metric reads as
+one object where the annotation says two.}
+\label{fig:qualidentity}
+\end{figure*}
 
 One scoping subtlety matters, and we initially got it wrong.
 \texttt{skimage.measure.label} does \emph{not} merge different label values:
