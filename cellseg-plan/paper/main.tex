@@ -738,7 +738,7 @@ isolates how much of the effect comes from adaptation rather than from the modul
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig_arch_A2.pdf}
+\includegraphics[width=\textwidth]{../figures/fig_arch_clean.pdf}
 \caption{The architecture. Blue marks configuration taken from the reference
 implementation and from prior work that we keep and cite: the appearance-
 conditioned normalization on the input, the stain-conditioned FiLM modulation of
@@ -751,10 +751,12 @@ directly, so the main forward path is unchanged. That feature is the coarsest le
 at which the labels remain mostly clean --- $1/4$ corresponds to mask stride $4$,
 i.e.\ aggregation factor $4$, which gives $1.03\%$ mixed cells against $41.47\%$ at
 the bottleneck --- so it is both the cheapest and the last sufficient level. No
-upsampling is used. The decoder column is drawn as \texttt{up1}@$1/16$
+upsampling is used. The decoder column is drawn bottom-up as \texttt{up1}@$1/16$
 $\rightarrow$ \texttt{up2}@$1/8$ $\rightarrow$ \texttt{up3}@$1/4$, and the module
-reads the last of these; the FiLM modulation is drawn in the column's unused
-$1/32$ slot only for layout, with a dashed arrow to the decoder.}
+reads the last of these; the stain-conditioned FiLM modulation is drawn as a
+dashed side box that belongs to the decoder stage, with a dashed arrow into the
+column rather than a separate feature level, because it modulates existing
+activations instead of producing a new one.}
 \label{fig:arch}
 \end{figure*}
 
@@ -961,6 +963,20 @@ B0FT (vanilla)         & 1038 & 0.5627 & 0.7447 & 0.7354 & 14.85 & 10.10 & 93.0/
 \end{tabular}
 \end{table*}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_res_delta.pdf}
+\caption{The gain is not carried by a few tiles. Distribution of the per-tile
+paired difference in corrected PQ (A2FT minus B0FT, same seed, same split);
+the two seeds with a same-split pair are pooled. The mean is $+0.0050$ with a
+bootstrap $95\%$ interval of $[+0.0019,+0.0081]$ over $310$ tiles, and the mass
+is shifted rather than stretched: $53.9\%$ of tiles improve, $43.5\%$ get worse
+($2.6\%$ tie), and no single tile moves the mean by more than $0.0005$. Read together with
+Table~\ref{tab:seeds} this says the effect is small, spread out, and not an
+artefact of one image.}
+\label{fig:resdelta}
+\end{figure}
+
 \subsection{Seed-level paired test}
 \label{sec:seeds}
 
@@ -1010,6 +1026,18 @@ Mean & 0.5636 & 0.5567 & $+0.0069$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_res_seeds.pdf}
+\caption{Same-split seed pairs, drawn as the difference they are: each segment
+connects the baseline (grey) to the module (green) for one training seed on the
+identical $155$-tile test split. Both seeds move in the same direction
+($+0.0058$ and $+0.0041$), which is what the paired test in
+Table~\ref{tab:seeds} aggregates; the vertical axis does not start at zero, and
+the dashed baseline in Table~\ref{tab:corrected} is the reference for scale.}
+\label{fig:resseeds}
+\end{figure}
 
 \subsection{Ablation}
 \label{sec:res-abl}
@@ -1154,7 +1182,8 @@ windows whose complement mass reaches $0.95$; the number of distinct candidate
 root pairs refused is larger ($90$ at $\alpha{=}0.5$, $401{,}876$ at
 $\alpha{=}1$).}
 \label{tab:assembly}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lrrrrr}
 \toprule
 Arm & PQ & RQ & SQ & obj/img & veto \\
