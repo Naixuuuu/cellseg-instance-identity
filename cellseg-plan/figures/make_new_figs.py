@@ -225,10 +225,73 @@ def figure_seeds():
     save(fig, "fig_res_seeds")
 
 
+# --------------------------------------------------------------------------- external + scatter
+def load_csv(path):
+    out = {}
+    with path.open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            out[r["tile_id"]] = float(r["pq_corrected"])
+    return out
+
+
+def figure_external():
+    a = load_csv(DATA / "round-01/pannuke/pn_A2FT_s1037_per_image.csv")
+    b = load_csv(DATA / "round-01/pannuke/pn_B0FT_s1037_per_image.csv")
+    keys = sorted(set(a) & set(b))
+    d = [a[k] - b[k] for k in keys]
+    mean = sum(d) / len(d)
+    pos = sum(1 for x in d if x > 0)
+    lo, hi = bootstrap_ci(d, n=2000, seed=1)
+
+    fig, ax = plt.subplots(figsize=(85 * MM, 56 * MM))
+    fig.subplots_adjust(left=0.16, right=0.97, top=0.97, bottom=0.20)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.hist(d, bins=60, color=GREEN_F, edgecolor=GREEN, linewidth=0.4, zorder=2)
+    top = ax.get_ylim()[1]
+    ax.axvline(0, color=GRAY, lw=0.7, ls=(0, (3, 2)))
+    ax.axvline(mean, color=GREEN, lw=1.1)
+    ax.set_ylim(0, top * 1.18)
+    ax.text(0.98, 0.93, f"mean {mean:+.4f}\n{100*pos/len(d):.1f}% of tiles improve\nn = {len(d)} PanNuke tiles",
+            transform=ax.transAxes, ha="right", va="top", fontsize=5.2, color=GREEN)
+    ax.set_xlabel("per-tile $\\Delta$ corrected PQ on PanNuke", fontsize=5.8)
+    ax.set_ylabel("number of tiles", fontsize=5.8)
+    ax.tick_params(labelsize=5.0, width=0.5, length=2)
+    save(fig, "fig_external_pannuke")
+
+
+def figure_scatter():
+    a = load_csv(DATA / "round-01/per_image/A2FT_s1037.csv")
+    b = load_csv(DATA / "round-01/per_image/B0FT_s1037.csv")
+    keys = sorted(set(a) & set(b))
+    xs = [b[k] for k in keys]
+    ys = [a[k] for k in keys]
+    above = sum(1 for x, y in zip(xs, ys) if y > x)
+
+    fig, ax = plt.subplots(figsize=(85 * MM, 70 * MM))
+    fig.subplots_adjust(left=0.17, right=0.97, top=0.97, bottom=0.16)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    hi = max(max(xs), max(ys)) * 1.02
+    ax.plot([0, hi], [0, hi], color=GRAY, lw=0.7, ls=(0, (3, 2)), zorder=1)
+    ax.scatter(xs, ys, s=5, color=GREEN, alpha=0.65, linewidth=0, zorder=2)
+    ax.set_xlim(0, hi)
+    ax.set_ylim(0, hi)
+    ax.set_aspect("equal")
+    ax.set_xlabel("baseline (B0FT) corrected PQ per tile", fontsize=5.8)
+    ax.set_ylabel("ours (A2FT) corrected PQ", fontsize=5.8)
+    ax.tick_params(labelsize=5.0, width=0.5, length=2)
+    ax.text(0.04, 0.96, f"{100*above/len(xs):.1f}% above the diagonal\nn = {len(xs)} test tiles (seed 1037)",
+            transform=ax.transAxes, ha="left", va="top", fontsize=5.2, color=GREEN)
+    save(fig, "fig_res_scatter")
+
+
 if __name__ == "__main__":
     figure_arch()
     try:
         figure_delta()
         figure_seeds()
+        figure_external()
+        figure_scatter()
     except FileNotFoundError as exc:
         print("data figures skipped:", exc)

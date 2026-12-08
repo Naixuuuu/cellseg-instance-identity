@@ -940,6 +940,19 @@ assumed to preserve method differences at the scale a paper would report them,
 and the group-level intervals the protocol supplies are what a re-ranking claim
 would need.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_res_scatter.pdf}
+\caption{The change is a shift of the whole cloud, not a few rescues. Per-tile
+corrected PQ for the baseline (horizontal) against the module (vertical) on the
+fixed test split, seed 1037; the dashed line is equal performance.
+$56.1\%$ of the $155$ tiles sit above the diagonal and the cloud is tight around
+it, which is the per-tile counterpart of the small aggregate difference reported
+in Table~\ref{tab:corrected}. Tiles far below the diagonal are few and shallow;
+there is no tile that the module rescues from near zero.}
+\label{fig:resscatter}
+\end{figure}
+
 \subsection{Error decomposition under the corrected protocol}
 
 \begin{table*}[t]
@@ -1133,6 +1146,20 @@ Closed wrong triangles & 0 & 18 & 152 & 1{,}037 \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_r3_alpha_cliff.pdf}
+\caption{The decision-region rule has a cliff, not a tuned operating point.
+Corrected PQ and the number of predicted objects per tile for the
+partition-posterior decoder as its trust threshold $\alpha$ moves from $0$ (never
+trust the posterior) to $1$ (always). At $\alpha=0$ the decoder is already
+$0.0884$ below the watershed baseline because the hard mutually-exclusive
+constraint never fires and objects merge; at $\alpha=1$ it over-segments into
+$467$ objects per tile; the interval between contains no setting that beats the
+baseline. Measured on validation, 201 tiles, fixed post-processing.}
+\label{fig:alphacliff}
+\end{figure}
+
 \subsection{Using the partition posterior as a decoding rule}
 \label{sec:res-assembly}
 
@@ -1286,6 +1313,18 @@ on CellBinDB. This is a descriptive transfer test. One checkpoint per
 configuration is not a seed-level comparison, the domain shift (nuclei only,
 different staining and scale) is large, and absolute PQ on this cohort is not a
 performance claim.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig_external_pannuke.pdf}
+\caption{The direction of the comparison transfers; its size does not. Per-tile
+paired difference (module minus baseline, seed 1037, zero-shot) over the
+$2{,}722$ PanNuke fold~3 tiles. $83.8\%$ of tiles improve and the mean is
+$+0.1032$ corrected PQ --- an order of magnitude larger than on CellBinDB, which
+is what a different domain and a different object scale would produce, and why
+we read this panel as a transfer check rather than as a performance claim.}
+\label{fig:external}
+\end{figure}
 
 Two observations survive that caveat. First, the ordering is preserved: the module
 is ahead under both protocols, by $+0.1032$ corrected PQ (0.3211 against 0.2179)
