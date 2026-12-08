@@ -903,6 +903,10 @@ peak spacing 3 px, and a Gaussian of $\sigma=1.0$ on the distance transform.
 Table~\ref{tab:corrected} reports, for the same prediction files, the metrics
 obtained under the pinned pipeline and under the corrected protocol. This is the
 central measurement of the paper and does not require training.
+Figure~\ref{fig:resscatter} repeats that comparison tile by tile: the corrected
+protocol moves the two configurations together, and the module sits above the
+baseline for a small but consistent majority of tiles rather than for a few
+outliers.
 
 \begin{table*}[t]
 \centering
@@ -976,6 +980,11 @@ B0FT (vanilla)         & 1038 & 0.5627 & 0.7447 & 0.7354 & 14.85 & 10.10 & 93.0/
 \end{tabular}
 \end{table*}
 
+Figure~\ref{fig:resdelta} shows the same comparison at the level of single tiles:
+the distribution of the paired difference is centred slightly above zero and is
+symmetric, which is what a broad shift of the grouping decision looks like rather
+than a handful of rescued images.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{../figures/fig_res_delta.pdf}
@@ -999,6 +1008,8 @@ the seven training seeds for which a pair exists on the fixed split. The module 
 ahead on all seven, by $+0.0069$ corrected PQ on average, with a paired
 $t(6)=2.764$ and a two-sided $p=0.0327$; the 95\% confidence interval is
 $[+0.0008,+0.0130]$ and the critical value at $\alpha=0.05$ is $2.447$.
+Figure~\ref{fig:resseeds} draws the two pairs we trained for this revision on the
+same axes so that the direction, not only the aggregate, is visible.
 
 Three caveats belong with that number, and we would rather state them than be
 asked. First, the unit of replication is the training seed, not the test image:
@@ -1191,8 +1202,12 @@ $(\text{labels}>0)=(\text{sem}\ge 0.5)$.
 The class prior is the first obstacle. On the training split $94.54\%$ of
 supervised windows are the all-same partition ($93.66\%$ on validation), so the
 only free scalar is a correction $Q_w(c)\propto P_w(c)/\pi_c^{\alpha}$ with a
-Laplace-smoothed prior $\pi_c$. At the three values of $\alpha$ we measured, none
-recovers the watershed baseline (Table~\ref{tab:assembly}). At $\alpha{=}0$ the
+Laplace-smoothed prior $\pi_c$. Figure~\ref{fig:alphacliff} traces what that
+scalar does: the two ends correspond to never and always trusting the posterior,
+and neither the ends nor the interior clears the baseline, so the rule is set
+aside rather than tuned.
+None of the tested values recovers the watershed baseline
+(Table~\ref{tab:assembly}). At $\alpha{=}0$ the
 veto stays silent over all 201 tiles and the rule over-merges; at $\alpha{=}1$ it
 over-corrects and over-splits. The predicted object counts bound the tested range
 ($82.0$, $110.8$, $467.1$ per image against $113.5$ ground-truth instances). Three
@@ -1326,7 +1341,9 @@ we read this panel as a transfer check rather than as a performance claim.}
 \label{fig:external}
 \end{figure}
 
-Two observations survive that caveat. First, the ordering is preserved: the module
+Two observations survive that caveat. Figure~\ref{fig:external} shows the
+distribution behind the mean: the shift is broad across tiles rather than carried
+by a small subset. First, the ordering is preserved: the module
 is ahead under both protocols, by $+0.1032$ corrected PQ (0.3211 against 0.2179)
 and $+0.1171$ pinned (0.3736 against 0.2566). Second, the effect of the evaluation
 path \emph{reverses sign}: on CellBinDB the pinned path scores every configuration
